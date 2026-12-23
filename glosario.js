@@ -114,6 +114,16 @@ const glosario31=[
  ['cuello33','Línea del cuello','El borde inferior de la barba. Por debajo de ella se afeita.',null,'línea del cuello'],
  ['cerrada33','Barba cerrada o con huecos','Cerrada, crece tupida y sin claros. Con huecos, hay zonas donde sale poco o nada, sobre todo en las mejillas.',null]
 ]],
+['Tallas, gafas y cuidado',[
+ ['drop35','Drop','En un traje, la diferencia entre la talla de la chaqueta y la del pantalón. Una chaqueta 50 con drop 6 trae un pantalón 44. Drop 7 u 8 es más entallado y drop 4, más cómodo.',null,'drop'],
+ ['entallar35','Entallar','Meter tela en los costados para que la prenda siga la cintura.',null,'entallar|entallarla|entalla'],
+ ['reserva35','Tela de reserva','La que queda doblada por dentro de las costuras. Sin ella, un sastre no puede ensanchar ni alargar.',null,'tela de reserva|la reserva'],
+ ['acetato35','Acetato y carey','El acetato es el plástico de calidad de las monturas gruesas. El carey es su dibujo jaspeado en marrones, que imita la concha de tortuga.','m:74','acetato|carey'],
+ ['puente35','Puente y varillas','El puente une las dos lentes y apoya en la nariz. Las varillas son las patas que van a las orejas.','m:75','varillas?|puente'],
+ ['hormas35','Hormas de cedro','Piezas de madera que se meten en el zapato al quitártelo. Absorben la humedad y evitan que se arrugue. No son lo mismo que la horma, que es la forma del zapato.',null,'hormas de cedro|hormas'],
+ ['percarbonato35','Percarbonato','Blanqueador en polvo que actúa con oxígeno. Respeta los colores más que la lejía.',null,'percarbonato'],
+ ['vapor35','Dar vapor','Pasar el vapor de la plancha o de un aparato de mano sin apoyar en la tela. Quita arrugas y olores suaves.',null,'vapor']
+]],
 ['Color y estilo',[
  ['neutros','Colores neutros','Los que combinan con casi todo: blanco, gris, azul marino, beige, marrón y negro. Son la base de un conjunto.',null,'neutr[oa]s'],
  ['marengo','Gris marengo o antracita','Un gris muy oscuro, casi negro. Es más suave que el negro y combina mejor con marrón y azul.','c:8','marengo|antracita'],
@@ -190,7 +200,7 @@ const formas31=[...terminos31].filter(([,t])=>t.formas).map(([id,t])=>[id,new Re
 function enlazar31(caja){
  const vistos=new Set([...caja.querySelectorAll('[data-t31]')].map(b=>b.dataset.t31))
  for(const p of caja.querySelectorAll('p')){
-  if(p.closest('button,a,.termino31,#leyenda,#archivo,.prendas30'))continue
+  if(p.closest('button,a,.termino31,#leyenda,#archivo,.prendas30')||caja.id==='guide8'&&p.closest('#manual35'))continue
   const paseo=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodos=[]
   while(paseo.nextNode())if(!paseo.currentNode.parentElement.closest('button,a,.palabra31'))nodos.push(paseo.currentNode)
   for(let nodo of nodos)for(;;){

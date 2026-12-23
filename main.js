@@ -176,6 +176,7 @@ function markHome(i,fromDetail=false){
   }
  }
  if(fromDetail){if(has&&homeOnly)modal.close();else detail(i)}
+ if($('fondo35'))pintarFondo35()
  if(!ok)msg('No se pudo guardar en este navegador.')
 }
 function switchHome(on){mobileView(false);
@@ -613,7 +614,7 @@ function detail(i){
   (style18[m][db[i].c]<7?'<p class="warn22">'+warning22(m,db[i].c)+'</p>':'')+
   '<div class="dos31">'+accion28(i)+homeButton(i,true)+'</div>'+
   ficha24(i)+
-  '<div class="dos31">'+examplesBtn20(i)+link19(i)+(enUso?'<button class="second" onclick="pin('+i+')">'+(locks.has(i)?'Dejar de fijar':'Fijar al variar')+'</button>':'')+
+  '<div class="dos31">'+examplesBtn20(i)+link19(i)+botones35(i)+(enUso?'<button class="second" onclick="pin('+i+')">'+(locks.has(i)?'Dejar de fijar':'Fijar al variar')+'</button>':'')+
   '<button class="second" onclick="modal.close();mobileView(false);filter('+db[i].g+');$(\'cats\').children['+db[i].g+'].scrollIntoView({block:\'nearest\',inline:\'center\'})">Ver alternativas</button>'+
   '<button class="second" onclick="shop9('+i+')">Buscar en tiendas ↗</button></div>')
 }
@@ -821,4 +822,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
 
-init19();initInterior32();initPelo33();initGlosario31()
+init19();initInterior32();initPelo33();initGlosario31();initManual35()

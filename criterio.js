@@ -254,15 +254,15 @@ const formulas30=[
 ]
 let ocasion20=null
 const conjunto30=n=>{const x=Array(14).fill(null);for(const [k,m,c] of formulas30[n][3])x[k]=tintID(m,c);return x}
-function probar30(n){
- const x=conjunto30(n)
+const probar30=n=>ponerConjunto30(conjunto30(n),formulas30[n][1],formulas30[n][2])
+function ponerConjunto30(x,plan,estacion){
  if(homeOnly&&ids(x).some(i=>!owned.has(i))){homeOnly=false;put('homeOnly',false);msg('Conjunto abierto en Catálogo. Incluye prendas que no tienes marcadas.');filter(0)}
  for(const i of ids(x)){
   const f=families[model(i)]
   if(!f.includes(i)){f.push(i);variants.push(i);put('moreColors',[...new Set([...read('moreColors',[]),i])])}
  }
  last20=look.slice();ocasion20=[occasion,season];stopRanking();locks.clear()
- occasion=formulas30[n][1];season=formulas30[n][2];put('occasion',occasion);put('season',season)
+ occasion=plan;season=estacion;put('occasion',occasion);put('season',season)
  look=x;activate(look);if(modal.open)modal.close();mobileView(true);render();goGuide('inicio')
  $('ideas').hidden=false;$('ideas').innerHTML='<button onclick="undo20()">↶ Recuperar conjunto anterior</button>'
 }
