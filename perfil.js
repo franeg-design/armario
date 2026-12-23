@@ -21,7 +21,7 @@ const perfil=leerPerfil()
 function textoPerfil(clave,neutro){return Object.hasOwn(perfil.textos,clave)?textoSeguro(perfil.textos[clave]):neutro}
 function fotosPerfil(){return Object.fromEntries(Object.entries(perfil.fotos).map(([k,v])=>[k,textoSeguro(v)]))}
 function lineaMedidas(){
- const m=Object.entries(perfil.medidas).map(([k,v])=>(k==='altura'||k==='peso'?'':camposPerfil[k]+' ')+escapar(v))
+ const m=Object.entries(perfil.medidas).map(([k,v])=>((k==='altura'||k==='peso'?'':camposPerfil[k]+' ')+escapar(v)).replaceAll(' ','\u00a0'))
  return m.length?'<p>'+m.join(' · ')+'</p>':''
 }
 function pintarPerfil(){
@@ -36,7 +36,7 @@ function panelPerfil(){
  '<details><summary>Editar iniciales y medidas</summary><form onsubmit="event.preventDefault();guardarPerfil(this)"><label>Iniciales<input name="iniciales" maxlength="3" autocomplete="off" value="'+escapar(perfil.iniciales)+'"></label>'+
  Object.entries(camposPerfil).map(([k,n])=>'<label>'+n+'<input name="'+k+'" maxlength="30" autocomplete="off" placeholder="'+(k==='peso'?'kg':'cm')+'" value="'+escapar(perfil.medidas[k]||'')+'"></label>').join('')+
  '<button class="main">Guardar</button></form><small>Las medidas son una referencia para ti. No cambian la nota.</small></details>'+
- '<button class="second full" onclick="exportarDatos()">Descargar copia de seguridad</button><button class="second full" onclick="document.getElementById(\'archivoPerfil\').click()">Importar perfil o copia</button><input type="file" id="archivoPerfil" accept=".json,application/json" hidden onchange="leerCopia(this)"><div id="resumenCopia" aria-live="polite"></div></section>'
+ '<div class="dos31"><button class="second" onclick="exportarDatos()">Descargar copia de seguridad</button><button class="second" onclick="document.getElementById(\'archivoPerfil\').click()">Importar perfil o copia</button></div><input type="file" id="archivoPerfil" accept=".json,application/json" hidden onchange="leerCopia(this)"><div id="resumenCopia" aria-live="polite"></div></section>'
 }
 function guardarPerfil(form){
  const medidas={}

@@ -80,6 +80,8 @@ function origen23(i){return fotos23[i]?'Con foto'+([0,27].includes(i)?' · provi
 function consejo23(i){return fotos23[i]||tintas[i].why}
 const temp11={f:'Frío',n:'Neutro',c:'Cálido'}
 function num11(n){return n.toFixed(1).replace('.',',')}
+let todos31=false
+function verTonos31(){todos31=!todos31;paintPalette();if(!todos31)$('samples11').scrollIntoView({block:'start'})}
 function paintPalette(){
  const q=norm($('find11').value||'').replace('vaquero oscuro','indigo oscuro').trim()
  const g=$('family11').value,t=$('temp11').value,field=$('area11').value||'near'
@@ -87,8 +89,12 @@ function paintPalette(){
  let c=tintas[i]
  return (!$('photos23').checked||fotos23[i])&&(!g||c.f===g)&&(!t||c.t===t)&&norm(c.name+' '+c.hex+' '+alias22(i)).includes(q)
  }).sort((a,b)=>tintas[b][field]-tintas[a][field]||(field==='near'?Number(!!fotos23[b])-Number(!!fotos23[a]):0)||a-b)
- $('result11').textContent=rows.length+' de '+tintas.length+' tonos · De mayor a menor nota'
- $('samples11').innerHTML=rows.map(i=>{
+ // Sin filtros se muestran primero los mejores tonos, para que el resto de la guía quede cerca.
+ const corta=!todos31&&rows.length===tintas.length,vista=corta?rows.slice(0,24):rows
+ $('todos31').hidden=rows.length<tintas.length
+ $('todos31').textContent=corta?'Ver los '+tintas.length+' tonos':'Ver solo los mejores'
+ $('result11').textContent=vista.length+' de '+tintas.length+' tonos · De mayor a menor nota'
+ $('samples11').innerHTML=vista.map(i=>{
  let c=tintas[i]
  return '<button class="sample11" onclick="toneDetails('+i+')"><span style="background:'+c.hex+'"></span><b>'+c.name+'</b><strong>'+num11(c[field])+'</strong><small>'+temp11[c.t]+' · '+c.hex.toUpperCase()+'</small>'+(field==='near'?'<small class="source23 '+(fotos23[i]?'seen23':'')+'">'+origen23(i)+'</small>':'')+'</button>'
  }).join('')||'<p>Sin coincidencias. Prueba otro tono o quita los filtros.</p>'

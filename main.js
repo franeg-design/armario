@@ -212,7 +212,8 @@ const colorsFor=i=>families[model(i)]
 const ids=(x=look)=>order.map(s=>x[s]).filter(i=>db[i]),fmt=n=>n.toFixed(1).replace('.',','),info=i=>db[i].n+' · '+colors[db[i].c],pic=i=>photo(i),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function msg(t){$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2400)}
 function show(t,b){modal.innerHTML='<div class="line"><h2>'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function profile(){show('Tu perfil',lineaMedidas()+'<p>La valoración favorece colores profundos y fríos cerca de la cara, prendas de largo contenido, pantalones rectos o ligeramente estrechados y calzado de volumen moderado.</p><p>La paleta es provisional. Las imágenes del catálogo se generaron con IA. Los colores son simulaciones. Las referencias externas se consultan por separado. La nota expresa un criterio de estilo y no predice la talla, la caída ni el ajuste real.</p><p>Las muestras se leen de izquierda a derecha, de mayor a menor afinidad personal. En los empates aparece primero el tono más versátil para la prenda. En Catálogo, Variar usa el color activo de cada modelo. En Mi armario compara todos los colores marcados. Cambia las muestras bajo las fotos para probar otros tonos. Un traje sustituye a la chaqueta y al pantalón. Los tonos son simulaciones orientativas. Ordena por nota visible y alterna prendas en los empates. Toca una foto para fijar esa prenda. Completar conserva tu selección y elige la mejor opción aunque no alcance el mínimo. Se conservan los complementos y las capas extra. Toca el contador para saltar a otra propuesta. Los conjuntos se guardan en este navegador. Cambia la vista con los dos iconos junto a Tu conjunto. Pulsa una pieza para saber por qué su color es dominante, secundario o de acento, ampliarla o retirarla.</p>'+panelPerfil())}
+function profile(){show('Tu perfil',lineaMedidas()+'<p>La valoración favorece colores profundos y fríos cerca de la cara, prendas de largo contenido, pantalones rectos o ligeramente estrechados y calzado de volumen moderado.</p>'+panelPerfil()+
+'<section class="perfil29"><h3>Ayuda</h3><details><summary>Cómo usar el combinador</summary><ul><li><b>Añadir.</b> Toca una foto del catálogo para ver su ficha o «Añadir al conjunto» para llevarla directamente. Un traje sustituye a la chaqueta y al pantalón.</li><li><b>Colores.</b> Cambia las muestras bajo cada foto para probar otros tonos. Van de mayor a menor afinidad contigo y en los empates sale primero el más versátil.</li><li><b>Variar.</b> Propone conjuntos ordenados por nota y alterna prendas en los empates. En Catálogo usa el color activo de cada modelo y en Mi armario compara todos los que hayas marcado. Toca el contador para saltar a otra propuesta.</li><li><b>Fijar.</b> Abre una pieza de tu conjunto y pulsa «Fijar al variar» para conservarla.</li><li><b>Completar.</b> Mantiene tu selección, los complementos y las capas extra, y elige la mejor opción aunque no alcance el mínimo.</li><li><b>Tu conjunto.</b> Los dos iconos cambian la vista. Toca una pieza para saber por qué su color es dominante, secundario o de acento, para ampliarla o para retirarla.</li></ul></details><details><summary>Qué significan las notas y las imágenes</summary><p>La nota expresa un criterio de estilo. No predice la talla, la caída ni el ajuste real. La paleta es provisional.</p><p>Las imágenes del catálogo se generaron con IA y los colores son simulaciones orientativas. Las referencias externas se consultan por separado.</p></details></section>')}
 function swatches(m,selected){
  const rows=homeOnly?available(m).slice().sort((a,b)=>order18(m,db[a].c,db[b].c)):quick16[m]
  const chips=rows.map(i=>'<button aria-label="'+info(i)+'" title="'+colors[db[i].c]+' · '+num11(tintas[db[i].c][field16(m)])+'/10" class="sw '+(selected===i?'marked':'')+'" style="--tone:'+hex[db[i].c]+'" onclick="paint('+i+')"></button>').join('')
@@ -270,10 +271,10 @@ function list(){
  if($('grid').dataset)$('grid').dataset.key=key
  $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':'<p>Sin coincidencias.</p>')
 }
-function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));list();$('grid').scrollTop=0}
+function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
 $('cats').innerHTML=[...tabs,'Estampados'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
 $('query').oninput=()=>{list();$('grid').scrollTop=0}
-const cuts=[[10,9.5,9.5,8.5,7,7,4,3,2,5],[10,10,9.5,9,9,8.5,9.5,9.5,9,8],[9.5,9,9,8.5,8.5,8,6,5,9,8.5],[9.5,9.5,9,9,8.5,8.5,6,5,3,2],[9,9,9,9,8.5,9,8.5,8.5],[10,10,9.5,9.5,9,9,9,8.5,8.5,5],[9.5,9.5,9.5,9,9,9,9,5,5,9],Array(10).fill(8.5),[8,9,4,9,9,9,9.5,10]]
+const cuts=[[10,9.5,9.5,8.5,7,7,4,3,2,5],[10,10,9.5,9,9,8.5,9.5,9.5,9,8],[9.5,9,9,8.5,8.5,8,6,5,9,8.5],[9.5,9.5,9,9,8.5,8.5,6,5,3,2],[9,9,9,9,8.5,9,8.5,8.5],[10,10,9.5,9.5,9,9,9,8.5,8.5,5],[9.5,9.5,9.5,9,9,9,9,5,7,9],Array(10).fill(8.5),[8,9,4,9,9,9,9.5,10]]
 const cut=i=>cuts[Math.floor(i/10)][i%10],tone=i=>[9,9.7,9.5,8.4,9.4,9.2,8.9,9,9.4,9,6.2,6.4,8.3,9][db[i].c]
 function form(i){if([9,19,39,67].includes(i))return 0;if([20,21,23,27,28,31,42,43,45,56,58,65,86].includes(i))return 3;if(i<10||[30,36,37,38,40,54,55,59,60,63,66,68,81].includes(i))return 1;return 2}
 const avg=a=>a.reduce((s,n)=>s+n,0)/a.length
@@ -398,12 +399,11 @@ const vals=Array(7).fill(null),complete=[0,1,2].every(k=>db[x[k]])
 const limit=(n,t)=>limits.push([n,t])
 const shorts=model(selection[1])===112, tie=x[11]!=null
 if(shorts&&([58,59,52].includes(outer)||[61,64,65,68,69].includes(shoe)||[12,13,17,18].includes(top)))limit(5.9,'La bermuda pide capas ligeras y calzado de verano')
-if(fullSuit&&db[top]&&(group(top)===1||top===19))limit(5.9,'Prueba una camisa o un polo de punto con el traje')
+if(fullSuit&&top===19)limit(5.9,'Prueba una camisa o un polo de punto con el traje')
 if(tie&&mode&&mode!=='Cerrada')limit(4.9,'Cierra la camisa para llevar corbata')
 if(tie&&db[top]&&group(top)!==3&&group(base)!==3)limit(4.9,'La corbata necesita una camisa')
 if(tie&&[60,63,66,67].includes(shoe))limit(5.9,'La corbata pide calzado más formal')
 if(x[13]!=null&&outer!==56)notes.push('El pañuelo de bolsillo se luce con traje o americana.')
-if(fullSuit)good.push('La chaqueta y el pantalón del traje mantienen la misma línea y el mismo tono.')
 if(f){vals[2]=f.value
 if(f.codes.length>1&&f.values[0]>=8&&f.values.some((n,k)=>k>0&&n<7))good.push('El '+colors[f.codes[0]].toLowerCase()+' junto a la cara suaviza el efecto del tono menos favorable de la otra capa.')
 
@@ -414,7 +414,6 @@ if(core.length){
 let worst=core.slice().sort((a,b)=>cut(a)-cut(b))[0]
 let continuity=db[pant]&&db[shoe]&&lightness[color(pant)]<=35&&lightness[color(shoe)]<=35&&Math.abs(lightness[color(pant)]-lightness[color(shoe)])<=17
 vals[1]=clamp(.65*avg(core.map(cut))+.35*cut(worst)+(continuity?.15:0))
-if(continuity)good.push('El pantalón y el calzado oscuros mantienen la continuidad de la pierna.')
 if(cut(worst)<7.5)notes.push(['Prueba un cuello redondo y un largo contenido.','Un corte recto o tapered moderado da espacio al muslo.','Un calzado menos voluminoso equilibra mejor el bajo.','Una cazadora corta ayuda a definir la cintura.'][slot(worst)])
 if(has(8)&&has(38,39))limit(6.9,'Desequilibrio entre largo y volumen')
 vals[5]=avg(core.map(i=>[8,38,39,67,7].includes(i)?6.8:[6,37,55].includes(i)?8.1:[3,9,26,27].includes(i)?7.8:9.2))
@@ -423,7 +422,7 @@ if([102,108,109,111,115].includes(model(selection[3]))||model(selection[0])===10
 if(shorts||model(selection[3])===103||[118,119].includes(model(selection[2])))summer=true
 let fabric=winter&&summer?6.2:has(42,43,45)&&has(11,12,13,17,56,58,61,62,65)?9.5:has(40,30)&&has(50,51,54,57,61,64)?9.3:8
 if(season===2&&winter||season===4&&summer&&!warm){fabric-=3.5;notes.push('Revisaría el grosor de las capas para la estación seleccionada.')}
-else if(season===4&&!winter&&!db[over])fabric-=2.2
+else if(season===4&&!winter&&!has(10,14,15,87,80)&&!db[over])fabric-=2.2
 else if(season===4&&winter||season===2&&summer)fabric+=.4
 vals[4]=clamp(fabric)}
 if(all.length>1){
@@ -444,7 +443,7 @@ if(outer===56&&db[over]&&![58].includes(over))limit(4.9,'El exterior no admite b
 if(outer===56&&[10,12,13,17,18,87].includes(top))notes.push('Bajo la americana elegiría punto fino para evitar volumen en las mangas.')
 if(shoe===65&&[9,16].includes(top))serious.push('Este calzado de vestir pide una parte superior más formal.')
 if(outer===56&&top===9)serious.push('Para la americana, elige camisa, polo de punto o jersey fino.')
-if(shorts&&[56,58,59,52].includes(outer))serious.push('Con bermuda elegiría una capa ligera e informal.')
+if(shorts&&[56,58,59,52].includes(outer)&&model(selection[3])!==103)serious.push('Con bermuda elegiría una capa ligera e informal.')
 if([42,43,45].includes(pant)&&[19,9].includes(top))serious.push('El pantalón de vestir pide una capa superior más cuidada.')
 if(tie&&[30,40].includes(pant)&&[60,63,66,67].includes(shoe))serious.push('Prescindiría de la corbata con vaqueros y zapatillas.')
 if(serious.length){v-=2;notes.unshift(...serious);limit(serious.length>1?4.9:5.9,'Incompatibilidad de estilos')}
@@ -456,7 +455,6 @@ if(complete){
  const match=ensemble(top,pant,shoe,outer)
  v=.28*v+.72*match+finishing(x,good,db)
  if(match<7)notes.push('La formalidad del calzado y el pantalón se aleja del estilo de la parte superior.')
- else if(match>=9&&outer!=null)good.push(['El calzado de perfil informal acompaña el carácter relajado de la chaqueta.','Los botines mantienen una línea limpia bajo el pantalón.','Los mocasines equilibran el punto informal y el corte del pantalón.','Los zapatos de vestir siguen la línea de la sastrería.','El volumen del calzado encaja con la chaqueta.'][shoeType(shoe)])
 }
 if(tie&&outer===56&&group(top)===3)v+=.18
 if(x[13]!=null&&outer===56&&color(x[13])===0)v+=.12
@@ -493,6 +491,10 @@ if(fit){
  }
 }
 if([top,outer,base].some(v=>db[v]?.m>=132||db[v]?.m===107))impact20(selection,vals,limit,notes,good)
+for(const a of avisos24(selection))limit(a.max,reglas30[a.regla][1])
+if(occasion===9&&fullSuit&&!tie)notes.push('Para completar una ceremonia añadiría corbata de seda, más oscura que la camisa.')
+if(occasion===9&&fullSuit&&db[shoe]&&!black22.includes(color(shoe)))notes.push('El marrón oscuro sirve en una ceremonia de día. De noche elegiría calzado negro.')
+if(fullSuit&&db[shoe]&&[8,70].includes(color(pant))&&!black22.includes(color(shoe)))notes.push('Con traje marengo, el zapato negro es la opción más segura.')
 vals.forEach((v,i)=>{if(v!=null)parts.push([factors[i],v,weights[i]])})
 function weighted(a){return a.length?a.reduce((s,[,v,w])=>s+v*w,0)/a.reduce((s,[,,w])=>s+w,0):null}
 let raw=weighted(parts),general=weighted(parts.filter(p=>![factors[1],factors[2]].includes(p[0])))
@@ -514,9 +516,9 @@ $('complete').hidden=complete&&(sin26||db[look[3]]!=null)
 if(!$('suggest').disabled)$('suggest').textContent='Variar'
 $('quick').textContent=n+' / 10 '+(complete?'ⓘ':'parcial')
 let choices=complete?alternatives().filter(([,v])=>+fmt(v).replace(',','.')>+n.replace(',','.')):[]
-$('report').innerHTML='<div class="eyebrow">'+(complete?'Nota personal':'Nota provisional')+'</div><div class="score">'+n+'<span> / 10</span></div><small>Estética general · '+(r.general?fmt(r.general):'—')+'</small><div class="contexts"><select class="ctx" aria-label="Ocasión" onchange="contextChange(this,\'occasion\')">'+options(occasions,occasion)+'</select><select class="ctx" aria-label="Estación" onchange="contextChange(this,\'season\')">'+options(seasonList,season)+'</select></div>'+bloque24(avisos24(look))+parts.map(([k,v,w])=>'<div class="metric"><span>'+k+' · '+w+' %</span><b>'+fmt(v)+'</b></div><div class="bar"><div style="width:'+v*10+'%"></div></div>').join('')+(r.f?'<button class="link" onclick="breakdown()">Comparar colores y ver el desglose</button>':'')+r.limits.map(([v,t])=>'<p><b>Máximo '+fmt(v)+'</b> · '+t+'</p>').join('')+'<div class="box"><h3>'+(!complete?'Selección parcial':r.limits.length?'Revisaría la combinación':total>=9?'Excelente':total>=8?'Muy favorecedor':total>=7?'Buen conjunto':'Mejorable')+'</h3>'+[...new Set([text,...r.good,...r.notes])].filter(v=>!avisos24(look).some(a=>a.msg===v)).map(v=>'<p>'+v+'</p>').join('')+'</div><button class="link" onclick="criteria()">Cómo se calcula</button><button class="second full" onclick="layers()">Añadir o cambiar capas</button>'+(choices.length?'<h3>Si cambias una pieza</h3>'+choices.map(([i,v])=>'<button class="mini" style="text-align:left;width:100%" onclick="modal.close();toggle('+i+')">'+pic(i)+'<span style="flex:1">'+info(i)+'</span><b>'+fmt(v)+'</b></button>').join(''):'')+'<h3>Selección · '+ids().length+'</h3>'+ids().map(i=>'<div class="mini">'+pic(i)+'<div>'+db[i].n+'<br><small>'+colors[db[i].c]+'</small>'+badge(i)+'</div><button aria-label="Quitar '+db[i].n+'" onclick="modal.close();toggle('+i+')">×</button></div>').join('')
+$('report').innerHTML='<div class="eyebrow">'+(complete?'Nota personal':'Nota provisional')+'</div><div class="score">'+n+'<span> / 10</span></div><small>Estética general · '+(r.general?fmt(r.general):'—')+'</small><div class="contexts"><select class="ctx" aria-label="Ocasión" onchange="contextChange(this,\'occasion\')">'+options(occasions,occasion)+'</select><select class="ctx" aria-label="Estación" onchange="contextChange(this,\'season\')">'+options(seasonList,season)+'</select></div>'+bloque24(avisos24(look))+parts.map(([k,v,w])=>'<div class="metric"><span>'+k+' · '+w+' %</span><b>'+fmt(v)+'</b></div><div class="bar"><div style="width:'+v*10+'%"></div></div>').join('')+(r.f?'<button class="link" onclick="breakdown()">Comparar colores y ver el desglose</button>':'')+r.limits.filter(([,t],k)=>r.limits.findIndex(l=>l[1]===t)===k).map(([v,t])=>'<p><b>Máximo '+fmt(v)+'</b> · '+t+'</p>').join('')+'<div class="box"><h3>'+(!complete?'Selección parcial':r.limits.length?'Revisaría la combinación':total>=9?'Excelente':total>=8?'Muy favorecedor':total>=7?'Buen conjunto':'Mejorable')+'</h3>'+textos30(r)+'</div><button class="link" onclick="criteria()">Cómo se calcula</button><button class="second full" onclick="layers()">Añadir o cambiar capas</button>'+(choices.length?'<h3>Si cambias una pieza</h3>'+choices.map(([i,v])=>'<button class="mini" style="text-align:left;width:100%" onclick="modal.close();toggle('+i+')">'+pic(i)+'<span style="flex:1">'+info(i)+'</span><b>'+fmt(v)+'</b></button>').join(''):'')+'<h3>Selección · '+ids().length+'</h3>'+ids().map(i=>'<div class="mini">'+pic(i)+'<div>'+db[i].n+'<br><small>'+colors[db[i].c]+'</small>'+badge(i)+'</div><button aria-label="Quitar '+db[i].n+'" onclick="modal.close();toggle('+i+')">×</button></div>').join('')
 }
-function criteria(){show('Criterios personales',factors.map((s,i)=>'<div class="metric">'+s+'<b>'+weights[i]+' %</b></div>').join('')+'<p>Los estampados ajustan la coherencia y la versatilidad según escala, densidad, contraste y superficie visible. Dos dibujos que compiten limitan la nota a 8,2. Para la paleta se estima el tono de fondo. Son criterios de estilo orientativos.</p><p>La versatilidad valora si el color es habitual y discreto en ese tipo de prenda. Pesa más la pieza que más llama la atención. Es una preferencia de estilo. Un color poco habitual en una prenda principal limita la nota a 7,9 y uno muy llamativo en esa prenda, a 6,5. Un tono muy vivo en una pieza principal admite hasta 8,2 y varios intensos hasta 7,5. Los detalles pequeños pesan menos. Son preferencias de estilo para ti. Las capas de tonos parecidos necesitan un contraste visible o una textura diferenciada. Comparo la prenda superior, la chaqueta, el pantalón y el calzado por parejas. Un contraste bien resuelto puede funcionar incluso entre estilos distintos.</p><p>Variar muestra primero un ejemplo por estructura con referencia que supere los filtros. Después ordena el resto por nota. La referencia no añade puntos. Si no has elegido complementos, puede añadir uno cuando mejore la nota. Se conservan los complementos que hayas elegido.</p><p>La nota personal pondera los siete criterios. La general usa estilo, armonía, tejidos, vigencia y versatilidad del color, normalizados sobre diez. Las notas parciales solo incluyen criterios disponibles.</p><p>Colorimetría por debajo de 4 limita la nota personal a 6,5. Desde 4 y por debajo de 5, a 7,5. Se aplica el límite más bajo que corresponda sin sumar penalizaciones al resultado.</p><p>Los tejidos, la temporada, el corte y la vigencia se estiman por tipo de prenda. No conocemos el ajuste real ni el gramaje. Las referencias de estilo y la paleta son orientativas. La ocasión y la estación activas también se aplican a los conjuntos guardados.</p><button class="main" onclick="profile()">Ver perfil</button>')}
+function criteria(){show('Criterios personales',factors.map((s,i)=>'<div class="metric">'+s+'<b>'+weights[i]+' %</b></div>').join('')+'<p>Los estampados ajustan la coherencia y la versatilidad según escala, densidad, contraste y superficie visible. Dos dibujos de tamaño parecido limitan la nota a 7,4. Para la paleta se estima el tono de fondo. Son criterios de estilo orientativos.</p><p>La versatilidad valora si el color es habitual y discreto en ese tipo de prenda. Pesa más la pieza que más llama la atención. Es una preferencia de estilo. Un color poco habitual en una prenda principal limita la nota a 7,9 y uno muy llamativo en esa prenda, a 6,5. Un tono muy vivo en una pieza principal admite hasta 8,2 y varios intensos hasta 7,5. Los detalles pequeños pesan menos. Son preferencias de estilo para ti. Las capas de tonos parecidos necesitan un contraste visible o una textura diferenciada. Comparo la prenda superior, la chaqueta, el pantalón y el calzado por parejas. Un contraste bien resuelto puede funcionar incluso entre estilos distintos.</p><p>Variar muestra primero un ejemplo por estructura con referencia que supere los filtros. Después ordena el resto por nota. La referencia no añade puntos. Si no has elegido complementos, puede añadir uno cuando mejore la nota. Se conservan los complementos que hayas elegido.</p><p>La nota personal pondera los siete criterios. La general usa estilo, armonía, tejidos, vigencia y versatilidad del color, normalizados sobre diez. Las notas parciales solo incluyen criterios disponibles.</p><p>Los avisos y la nota siguen las mismas reglas. Un aviso «Mejor evitar» limita la nota a 7,4 como máximo y uno «Con matices», a 8,4. Alguna regla fija un tope propio. Variar descarta los conjuntos con avisos.</p><p>Colorimetría por debajo de 4 limita la nota personal a 6,5. Desde 4 y por debajo de 5, a 7,5. Se aplica el límite más bajo que corresponda sin sumar penalizaciones al resultado.</p><p>Los tejidos, la temporada, el corte y la vigencia se estiman por tipo de prenda. No conocemos el ajuste real ni el gramaje. Las referencias de estilo y la paleta son orientativas. La ocasión y la estación activas también se aplican a los conjuntos guardados.</p><button class="second full" onclick="goGuide(\'criterio30\')">Reglas de estilo y fuentes</button><button class="main" onclick="profile()">Ver perfil</button>')}
 function layers(){show('Capas visibles','<p>Elige camisa y camiseta en el catálogo en cualquier orden. En Tu conjunto podrás abrir o cerrar la camisa. Aquí puedes cambiar las capas.</p><button class="second full" onclick="open19()">Guía de camisas y cuellos</button>'+[9,10].map(s=>'<label>'+(s===9?'Debajo · cuello visible':'Por encima · abrigo')+'<select class="ctx" onchange="setLayer('+s+',this.value)"><option value="">Sin capa extra</option>'+forSelection().filter(([i])=>i!==look[0]&&i!==look[3]&&(s===9?[1,3].includes(group(i))||[16,84].includes(model(i)):[58,59,110,111].includes(model(i)))).map(([i])=>'<option value="'+i+'" '+(look[s]===i?'selected':'')+'>'+info(i)+'</option>').join('')+'</select></label>').join('')+'<button class="main full" onclick="modal.close()">Ver conjunto</button>')}
 function setLayer(s,v){stopRanking();look[s]=v===''?null:+v;render()}
 function detailsScore(){show('Tu valoración',$('report').innerHTML)}
@@ -604,7 +606,17 @@ $('buy9').hidden=!a.length;$('verified8').hidden=sourceIndex(look)<0;const pat20
 $('strip').innerHTML=a.map(i=>'<button title="'+info(i)+'" aria-label="'+info(i)+'" onclick="detail('+i+')" style="background:'+hex[db[i].c]+'"></button>').join('')
 $('num').textContent=saved.length?'('+saved.length+')':'';list();report();put('selection',look)
 }
-function detail(i){show(label(i),ver28(i)+(style18[model(i)][db[i].c]<7?'<p class="warn22">'+warning22(model(i),db[i].c)+'</p>':'')+ficha24(i)+examplesBtn20(i)+link19(i)+(look.indexOf(i)>=0&&look.indexOf(i)<4?'<button class="second full" onclick="pin('+i+')">'+(locks.has(i)?'Dejar de fijar':'Fijar al variar')+'</button>':'')+'<div class="tones">'+swatches(model(i),i)+'</div>'+homeButton(i,true)+'<button class="second full" onclick="shop9('+i+')">Buscar en tiendas ↗</button><div class="actions"><button class="main" onclick="modal.close();mobileView(false);filter('+db[i].g+');$(\'cats\').children['+db[i].g+'].scrollIntoView({block:\'nearest\',inline:\'center\'})">Ver alternativas</button></div>')}
+function detail(i){
+ const m=model(i),enUso=look.indexOf(i)>=0&&look.indexOf(i)<4
+ show(label(i),ver28(i)+
+  '<div class="tones">'+swatches(m,i)+'</div>'+
+  (style18[m][db[i].c]<7?'<p class="warn22">'+warning22(m,db[i].c)+'</p>':'')+
+  '<div class="dos31">'+accion28(i)+homeButton(i,true)+'</div>'+
+  ficha24(i)+
+  '<div class="dos31">'+examplesBtn20(i)+link19(i)+(enUso?'<button class="second" onclick="pin('+i+')">'+(locks.has(i)?'Dejar de fijar':'Fijar al variar')+'</button>':'')+
+  '<button class="second" onclick="modal.close();mobileView(false);filter('+db[i].g+');$(\'cats\').children['+db[i].g+'].scrollIntoView({block:\'nearest\',inline:\'center\'})">Ver alternativas</button>'+
+  '<button class="second" onclick="shop9('+i+')">Buscar en tiendas ↗</button></div>')
+}
 function outfitButton(i){
  const selected=look.includes(i)
  const action=selected?'Quitar del conjunto':'Añadir al conjunto'
@@ -689,6 +701,15 @@ function eligible(r){
  return r.limits.every(l=>l[2]==='style18'&&l[0]>=minimum)&&r.f.value>=7&&r.parts[3][1]>=7&&r.parts[0][1]>=7&&r.parts[1][1]>=7
 }
 function candidate(x,result,auto){
+ // En una ceremonia la propuesta con traje sale ya con corbata lisa.
+ if(auto&&occasion===9&&suit(x[3])&&group(x[0])===3&&x[11]==null){
+  const tie=homeOnly?[...owned].find(i=>model(i)===120):120
+  if(tie!=null){
+   const trial=x.slice();trial[11]=tie
+   const r=score(trial)
+   if(r.total>=minimum&&eligible(r))return {value:r.total,x:trial}
+  }
+ }
  let best=result.total>=minimum&&eligible(result)?{value:result.total,x}:null
  if(!auto||result.limits.some(l=>l[2]!=='style18'||l[0]<minimum))return best
  const [t,p,s,j]=x.map(ref),options=[]
@@ -775,6 +796,7 @@ function batch(){
  if(!suit(x[3])&&x[1]==null)continue
  if(!sin26&&!homeOnly&&x[3]==null&&!print20[model(x[0])]&&sourceIndex(x)<0)continue
  if(!compatible(x,fill))continue
+ if(!fill&&avisos24(x).length)continue
  let result=score(x)
  if(fill){
    if(!best.length||best[0].value<result.total)best[0]={value:result.total,x}
@@ -797,6 +819,6 @@ batch()
 function save(){if(!ids().length)return msg('Elige al menos una prenda');if(saved.some(x=>ids(x).join()===ids().join()&&modo25(x)===modo25(look)))return msg('Ya está guardado');saved.unshift(look.slice());msg(put('saved',saved)?'Guardado en este navegador':'Guardado solo para esta sesión');render()}
 function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class="line"><b>'+(sourceIndex(x)>=0?'✓ Con referencia · ':'')+(score(x).total?fmt(score(x).total)+' / 10':'Sin nota')+(score(x).complete?'':' · Parcial')+'</b><button onclick="removeSaved('+j+')">Eliminar</button></div><div class="saved">'+ids(x).map(i=>'<div class="savedItem"><span class="thumb">'+pic(i)+'</span><span class="caption">'+named(i,x)+'</span></div>').join('')+'</div>'+(modo25(x)?'<p>Camisa '+modo25(x).toLowerCase()+' · '+resumen25(x)+'</p>':'')+'<button class="main" onclick="restoreSaved('+j+')">Abrir conjunto</button></section>').join('')||'<p>Pulsa Guardar para conservar tu selección en este navegador.</p>')}
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
-$('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette()
+$('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
 
 init19()
