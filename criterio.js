@@ -28,6 +28,15 @@ const fuentes30={
  camiseta:['Real Men Real Style · Traje con camiseta','https://www.realmenrealstyle.com/suit-with-tshirt/'],
  punto:['Real Men Real Style · Corbata de punto','https://www.realmenrealstyle.com/knit-tie-guide/'],
  telas:['Sid Mashburn · Combinar tejidos','https://shopmashburn.com/blogs/hey-sid-advice-column/matching-fabrics-101'],
+ marinosIO:['Inside Out Style · Mezclar marinos','https://insideoutstyleblog.com/2015/10/how-to-mix-navies.html'],
+ marinoPS:['Permanent Style · El azul marino','https://www.permanentstyle.com/2016/08/navy.html'],
+ reglaNM:['MR PORTER · ¿Marino con negro?','https://www.mrporter.com/en-ie/journal/fashion/you-asked-whats-the-rule-on-navy-and-black-539166'],
+ trioAQ:['Aquila · Marrón, marino y negro','https://www.aquila.com.au/style-guide/brown-navy-black-together'],
+ marronFB:['FashionBeans · Cómo llevar marrón','https://www.fashionbeans.com/article/how-to-wear-brown/'],
+ negrosTV:['The VOU · Vestir todo de negro','https://thevou.com/?p=89751'],
+ lucesPS:['Permanent Style · Elegir color y dibujo','https://www.permanentstyle.com/2018/08/suit-style-5-selecting-colour-and-pattern.html'],
+ cinturonPS:['Permanent Style · ¿Cinturón a juego con el zapato?','https://www.permanentstyle.com/2018/09/should-your-belt-match-your-shoes-or-bag.html'],
+ cinturonGG:['Gentleman’s Gazette · Cinturón, zapatos y metales','https://www.gentlemansgazette.com/pair-belts-shoes-metal/'],
  tonal:['FashionBeans · Vestir en un solo tono','https://www.fashionbeans.com/article/tonal-dressing-guide/'],
  abrigo:['OPUMO · Abrigos sobre traje','https://www.opumo.com/magazine/the-best-coats-to-wear-over-a-suit/'],
  panuelo:['The Tie Bar · Pañuelo y corbata','https://www.thetiebar.com/blogs/faqs/should-pocket-squares-match-your-tie'],
@@ -42,7 +51,7 @@ const fuentes30={
  escocia:['Nobile · Qué es el hilo de Escocia','https://nobileitaly.com/en-pt/pages/differenze-tra-calze-nobile-e-calze-in-filo-di-scozia'],
  tres:['The Objective · La regla de tres','https://theobjective.com/lifestyle/moda/2024-10-01/elegancia-cualquier-look-regla-tres/']
 }
-// Tema, título, por qué, cómo aplicarla, margen y fuentes.
+// Tema, título, por qué, cómo aplicarla, margen y fuentes. Las de color se muestran en Colores y el resto en Qué ponerme.
 const reglas30={
  formalidad:['Formalidad','Todo en el mismo peldaño','Las prendas forman una escala que va del traje de lana lisa a los vaqueros. Un conjunto se ve natural cuando sus piezas están en el mismo peldaño o en el de al lado.','Sube o baja el conjunto entero. La lana fría pide camisa y zapato de piel. El vaquero pide americana con textura y zapato de ante.','Una sola pieza puede salirse un peldaño si otra hace de puente. Un polo de punto une bien la americana y el chino.',['niveles','escala']],
  ocasion:['Formalidad','La ocasión marca el mínimo','El mismo conjunto puede ser perfecto para un sábado y quedarse corto en una reunión. Conviene decidir primero la ocasión y después la ropa.','Reunión, camisa y americana. Cena elegante, tonos oscuros y zapato de piel o ante. Fin de semana, vaquero o chino con punto.','Si dudas entre dos niveles, una americana sin forro se quita al llegar y resuelve los dos.',['niveles','camiseta']],
@@ -51,12 +60,16 @@ const reglas30={
  zapatillas:['Formalidad','Zapatillas, con ropa relajada','Una zapatilla lisa de piel encaja con vaqueros, chinos y trajes blandos. Bajo una lana de vestir con raya rebaja el pantalón más de lo que lo moderniza.','Blancas o neutras, de perfil bajo y limpias. Con pantalón de lana prefiero mocasín.','Un traje sin estructura con zapatilla blanca funciona en una oficina informal. Es una licencia actual y la nota la valora con prudencia.',['relajada','pantalones']],
  camiseta:['Formalidad','Traje con camiseta, solo en plan relajado','La camiseta elimina el cuello que enmarca la cara y cambia por completo el mensaje del traje.','Traje blando, camiseta lisa de cuello redondo, buen grosor y sin logotipo. Un polo de punto da un resultado más elegante con el mismo descanso.','Evítala en reuniones formales, entrevistas y ceremonias.',['relajada','camiseta']],
  corbata:['Formalidad','La corbata necesita cuello y chaqueta','El nudo se apoya en un cuello con pie firme y cobra sentido bajo una solapa. La seda lisa es formal. La de punto, con su grano y su punta recta, es informal.','Seda con traje. Punto con tweed, pana, franela o blazer. La corbata va más oscura que la camisa.','El cuello abotonado admite corbata de punto con americana. Con traje de ceremonia elegiría un cuello clásico.',['punto','escala','traje']],
+ marinos:['Color','Dos azules marinos, o iguales o bien distintos','No hace falta que sean idénticos. Lo que queda mal es el casi igual entre dos telas lisas, porque parece un traje mal emparejado.','Cambia la textura, como punto de lana con vaquero, o aclara bastante uno de los dos. También puedes separarlos con una camisa blanca o celeste. Fíjate en el fondo, porque un marino que tira a morado y otro que tira a verde se llevan peor.','En calcetines o bufanda, una diferencia leve apenas se nota. Los más clásicos evitan el jersey marino con vaquero marino y prefieren un jersey gris.',['marinosIO','separados','tonal','marinoPS']],
+ negroMarino:['Color','Negro con marino, sí, si se distinguen','La norma que los prohibía está superada. El problema llega cuando el marino es tan oscuro que parece negro, porque entonces la mezcla parece un descuido.','Americana o jersey marino con vaquero negro, y algo claro en medio, como una camiseta blanca o de rayas. Una textura visible también ayuda.','Con pantalón de vestir, los más clásicos cambian el negro por gris marengo.',['reglaNM','azulNegro','trioAQ','marinoPS']],
+ marronNegro:['Color','Marrón con negro, mejor en la ropa que en la piel','Fue una mezcla prohibida y hoy se acepta cuando parece elegida. Para eso el marrón tiene que verse marrón.','Jersey camel o marrón medio con vaquero negro y camiseta blanca. Con vaquero negro también va bien un botín marrón oscuro.','Un marrón casi negro se confunde con el negro. Con pantalón negro de vestir, elige zapato negro.',['trioAQ','marronFB','marronGG']],
  contraste:['Color','Americana y pantalón, bien distintos','Dos tonos casi iguales parecen un traje al que le falta una mitad. La diferencia tiene que verse a primera vista.','Con americana marino, gris medio o claro, piedra o crudo. Si el color se acerca, cambia mucho la textura.','El vaquero oscuro se distingue por su tejido y convive bien con el marino.',['separados','tonos','separadosAG']],
  denim:['Color','Vaquero con vaquero, o igual o muy distinto','Dos lavados parecidos sin llegar a coincidir parecen un error. Separarlos aclara la intención.','Camisa vaquera clara con vaquero índigo o negro. Una camiseta blanca en medio ayuda.','El mismo lavado arriba y abajo es un look rotundo. Para un estilo discreto separaría los tonos.',['denim']],
- cuero:['Color','Cinturón y calzado, de la misma familia','El cinturón queda en el centro del cuerpo y se compara con el zapato sin querer. Negro con negro y marrón con marrón.','Busca un tono próximo, sin obsesionarte con que sea idéntico. Acerca también la correa del reloj.','Con zapatillas esta regla no se aplica. Basta un cinturón discreto.',['marronGG','traje']],
+ cuero:['Color','Cinturón y calzado, de la misma familia','El cinturón queda en el centro del cuerpo y se compara con el zapato sin querer. Negro con negro y marrón con marrón.','Dos marrones pueden ser algo distintos, siempre que se parezcan. Con el negro no hay margen. Cuanto más formal vayas, más iguales. Acerca también la correa del reloj.','Con zapatillas esta regla no se aplica y basta un cinturón discreto. Los de tela van por libre.',['cinturonPS','cinturonGG','marronGG','traje']],
  calzado:['Color','El zapato, más oscuro que el pantalón','Un calzado oscuro asienta el conjunto. El marrón acompaña al marino, al gris medio y a los tonos tierra. El negro va con marengo, negro y ropa formal.','Ante la duda, marrón oscuro con chinos y pantalón suelto, y negro con traje formal. Con marengo, negro o el marrón más oscuro que tengas.','La zapatilla blanca juega aparte. En verano también funcionan los tonos arena con lino claro.',['marron','marengo','marronGG']],
  acentos:['Color','Un acento es suficiente','Base neutra, un segundo tono que acompañe y un toque de color. Con más colores intensos la vista no sabe dónde parar.','Marino, gris, blanco y marrón hacen de base. Elige una sola pieza burdeos, verde o de otro tono intenso.','Los tonos apagados y oscuros conviven mejor que los vivos.',['tres','weinas']],
- tonal:['Color','Un solo tono, con distintas texturas','Vestir en una gama alarga la figura y resulta elegante cuando hay diferencia de claridad o de tejido entre las capas.','Combina punto, lana y ante, y separa al menos dos intensidades. El marino con negro pide además un cuello claro o una textura visible.','El calzado puede salirse de la gama.',['tonal','azulNegro']],
+ tonal:['Color','Un solo tono, con distintas texturas','Vestir en una gama alarga la figura y resulta elegante cuando hay diferencia de claridad o de tejido entre las capas.','Combina punto, lana y ante, y separa al menos dos intensidades.','El calzado puede salirse de la gama.',['tonal']],
+ luz:['Color','Los tonos oscuros, a la luz de la ventana','Con luz artificial un marino muy oscuro parece negro, y un negro gastado parece nuevo. En la calle se nota.','Antes de salir, junta las dos prendas cerca de una ventana. Si un negro se ve verdoso, marrón o grisáceo al lado del otro, cambia uno.','Un gris marengo elegido a propósito es otro color y combina bien con el negro.',['negrosTV','lucesPS']],
  panuelo:['Color','Pañuelo que acompañe, sin copiar','Un pañuelo idéntico a la corbata parece un juego de regalo.','Blanco de lino con un pliegue recto vale casi siempre. Si lleva color, repite uno secundario del conjunto.','Solo tiene sentido con americana o traje.',['panuelo']],
  dibujos:['Dibujo y tejido','Dos dibujos, dos tamaños','Dos tramas del mismo tamaño vibran juntas. Si una es grande y la otra pequeña, cada una se lee por separado.','Raya fina con espiga, o cuadro grande con dibujo diminuto. Deja lisa al menos una de las piezas principales.','Un jersey liso entre camisa y americana calma cualquier mezcla.',['dibujos','rayas','weinas']],
  temporada:['Dibujo y tejido','Tejidos de la misma estación','El lino y el tweed cuentan cosas contrarias. El peso y el tacto de las telas deben parecerse.','Franela, pana, tweed y lana gruesa entre sí. Lino, algodón ligero y lona entre sí. Lana fría, sarga y punto fino sirven de comodín.','En primavera y otoño puedes unir tejidos de estaciones vecinas.',['telas','verano']],
@@ -236,7 +249,7 @@ function cuerpo30(id){
  const [,,por,como,margen,f]=reglas30[id]
  return '<p>'+por+'</p><p><b>Cómo aplicarla.</b> '+como+'</p><p><b>Margen.</b> '+margen+'</p><div class="fuentes30">'+enlaces30(f)+'</div>'
 }
-function regla30(id){show(reglas30[id][1],'<div class="eyebrow">'+reglas30[id][0]+'</div>'+cuerpo30(id)+'<button class="second full" onclick="goGuide(\'criterio30\')">Ver todos los criterios</button><button class="main full" onclick="modal.close()">Volver al conjunto</button>')}
+function regla30(id){show(reglas30[id][1],'<div class="eyebrow">'+reglas30[id][0]+'</div>'+cuerpo30(id)+'<button class="second full" onclick="goGuide(\'r39-'+id+'\')">Verla en su apartado</button><button class="main full" onclick="modal.close()">Cerrar</button>')}
 // Conjuntos de partida. Cada pieza es [posición, modelo, color].
 const formulas30=[
  ['Oficina',2,0,[[0,20,27],[1,45,3],[2,62,12],[3,56,1],[4,70,12]],'La base de la sastrería combinada. El gris medio se separa del marino y el ante chocolate relaja la americana.',['tonos','niveles']],
@@ -263,16 +276,22 @@ function ponerConjunto30(x,plan,estacion){
  }
  last20=look.slice();ocasion20=[occasion,season];stopRanking();locks.clear()
  occasion=plan;season=estacion;put('occasion',occasion);put('season',season)
- look=x;activate(look);if(modal.open)modal.close();mobileView(true);render();goGuide('inicio')
+ look=x;activate(look);if(modal.open)modal.close();mobileView(true);render()
  $('ideas').hidden=false;$('ideas').innerHTML='<button onclick="undo20()">↶ Recuperar conjunto anterior</button>'
 }
+// Tarjeta de una regla. Las de color llevan ejemplos con muestras.
+function tarjeta39(id){
+ const [,titulo,por,como,margen,f]=reglas30[id]
+ return '<article class="regla39" id="r39-'+id+'"><h3>'+titulo+'</h3>'+(ejemplos39[id]?muestras39(ejemplos39[id]):'')+'<p>'+por+'</p><p><b>Cómo aplicarla.</b> '+como+'</p><p><b>Margen.</b> '+margen+'</p><details class="origen35"><summary>De dónde sale</summary><div class="fuentes30">'+enlaces30(f)+'</div></details></article>'
+}
+const deTema39=tema=>Object.keys(reglas30).filter(id=>reglas30[id][0]===tema)
+const temasReglas39={Formalidad:'Que las prendas hablen el mismo idioma',Proporción:'Largos, anchos y botones','Dibujo y tejido':'Rayas, cuadros y telas de cada estación'}
 function guia30(){
- const temas=[...new Set(Object.values(reglas30).map(r=>r[0]))]
- $('criterio30').innerHTML='<h2>Combinar con criterio</h2><p>Estas son las reglas que usa la aplicación para avisarte, puntuar y proponer conjuntos. Están contrastadas con guías de sastrería y revistas de moda masculina. Cada una incluye su margen, porque una regla que se entiende también se puede romper bien.</p>'+
- '<h3>Doce conjuntos de partida</h3><p>Combinaciones clásicas adaptadas a tu paleta. Pruébalas y cambia una sola pieza cada vez.</p><div class="formulas30">'+formulas30.map((f,n)=>{
+ $('criterio30').innerHTML='<h2>Conjuntos hechos</h2><p>Doce combinaciones clásicas adaptadas a tu paleta. Pruébalas y cambia una sola pieza cada vez.</p><div class="formulas30">'+formulas30.map((f,n)=>{
   const x=conjunto30(n)
-  return '<div class="sourceCard"><b>'+f[0]+'</b><div class="fotos30">'+[0,1,2,3].map(k=>x[k]).filter(i=>i!=null).map(i=>photo(i)).join('')+'</div><p class="prendas30">'+ids(x).map(i=>label(i)+' '+tono30(db[i].c)).join(', ')+'.</p><p>'+f[4]+'</p><div class="fuentes30">'+enlaces30(f[5])+'</div><button class="second full" onclick="probar30('+n+')">Probar este conjunto</button></div>'
- }).join('')+'</div><h3 id="reglas31">Las reglas y sus porqués</h3>'+temas.map(tema=>'<div class="eyebrow">'+tema+'</div><div class="grupo31">'+Object.entries(reglas30).filter(([,r])=>r[0]===tema).map(([id,r])=>'<details class="regla30"><summary>'+r[1]+'</summary>'+cuerpo30(id)+'</details>').join('')+'</div>').join('')+'<p><small>Las guías citadas están en inglés o español y se abren en otra pestaña. El resumen y el criterio final son de la aplicación. La moda admite otras lecturas.</small></p>'
+  return '<div class="sourceCard" id="f39-'+n+'"><b>'+f[0]+'</b><div class="fotos30">'+[0,1,2,3].map(k=>x[k]).filter(i=>i!=null).map(i=>photo(i)).join('')+'</div><p class="prendas30">'+ids(x).map(i=>label(i)+' '+tono30(db[i].c)).join(', ')+'.</p><p>'+f[4]+'</p><div class="fuentes30">'+enlaces30(f[5])+'</div><button class="second full" onclick="probar30('+n+')">Probar este conjunto</button></div>'
+ }).join('')+'</div>'
+ $('reglas31').innerHTML='<h2>Reglas de estilo</h2><p>Cada una explica su porqué y su margen, porque una regla que se entiende también se puede romper bien. Son las que usa el Probador para avisarte y puntuar. Las de color están en <a href="#mezclar39">Mezclar colores</a>.</p>'+Object.entries(temasReglas39).map(([t,sub])=>'<div class="tema39" data-s39="'+t+'"><h3>'+t+'</h3><p>'+sub+'</p><div class="reglas39">'+deTema39(t).map(tarjeta39).join('')+'</div></div>').join('')+'<p><small>Las guías citadas están en inglés o español y se abren en otra pestaña. El resumen y el criterio final son de la aplicación. La moda admite otras lecturas.</small></p>'
 }
 // Reglas que conviene conocer de cada prenda.
 function reglasDe30(i){

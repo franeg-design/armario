@@ -143,7 +143,7 @@ function elegirFicha28(i){
 }
 function ver28(i){
  const f=fichas28.get(model(i))
- return '<div class="ficha28"><button type="button" class="foto28" aria-label="Ampliar imagen" onclick="ampliar28('+i+')">'+photo(i,true)+'<span>⤢ Ampliar</span></button><div class="texto28">'+chip12(i)+bloque28('Cómo es',f.como)+bloque28('De dónde viene',f.origen)+bloque28('En qué fijarte',f.fijate)+bloque28('Material habitual',f.material)+'</div></div><small class="aviso28">Imagen generada con IA. El tono y los materiales son orientativos. Comprueba la composición en la etiqueta.</small>'
+ return '<div class="ficha28"><button type="button" class="foto28" aria-label="Ampliar imagen" onclick="ampliar28('+i+')">'+photo(i,true)+'<span>⤢ Ampliar</span></button><div class="texto28">'+chip12(i)+bloque28('Cómo es',f.como)+bloque28('De dónde viene',f.origen)+bloque28('En qué fijarte',f.fijate)+bloque28('Material habitual',f.material)+'</div></div><small class="aviso28">El tono y los materiales son orientativos. Comprueba la composición en la etiqueta.</small>'
 }
 function accion28(i){
  const picked=look.includes(i),swap=look.some(k=>model(k)===model(i))

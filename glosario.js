@@ -186,12 +186,11 @@ function pintarGlosario31(){
   glosario31.map(([grupo,filas],n)=>'<details'+(n?'':' open')+'><summary>'+grupo+' <small>'+filas.length+' términos</small></summary><div class="terminos31">'+filas.map(([id])=>ficha31(id)).join('')+'</div></details>').join('')
 }
 function verGlosario31(id){
- $('glosa31').close()
- if(modal.open)modal.close()
+ for(const d of document.querySelectorAll('dialog[open]'))d.close()
  $('buscar31').value='';pintarGlosario31()
  const f=id&&$('g31-'+id)
- if(f){for(const d of document.querySelectorAll('#lista31 details'))d.open=d.contains(f);f.scrollIntoView({block:'center'})}
- else goGuide('glosario31')
+ if(f)for(const d of document.querySelectorAll('#lista31 details'))d.open=d.contains(f)
+ goGuide(f?'g31-'+id:'glosario31')
 }
 // Tira de cuellos para comparar de un vistazo los nombres que usan los consejos.
 function tiraCuellos31(){return '<div class="tira31">'+['frances','semiabierto','italiano','buttondown','puntas','pie'].map(id=>'<button onclick="glosa31(\''+id+'\')">'+imagen31(id)+'<span>'+{frances:'Francés',semiabierto:'Semiabierto',italiano:'Italiano abierto',buttondown:'Abotonado',puntas:'Largo de puntas',pie:'Partes y altura'}[id]+'</span></button>').join('')+'</div>'}
@@ -200,7 +199,7 @@ const formas31=[...terminos31].filter(([,t])=>t.formas).map(([id,t])=>[id,new Re
 function enlazar31(caja){
  const vistos=new Set([...caja.querySelectorAll('[data-t31]')].map(b=>b.dataset.t31))
  for(const p of caja.querySelectorAll('p')){
-  if(p.closest('button,a,.termino31,#leyenda,#archivo,.prendas30')||caja.id==='guide8'&&p.closest('#manual35'))continue
+  if(p.closest('button,a,.termino31,#leyenda,#archivo,.prendas30'))continue
   const paseo=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodos=[]
   while(paseo.nextNode())if(!paseo.currentNode.parentElement.closest('button,a,.palabra31'))nodos.push(paseo.currentNode)
   for(let nodo of nodos)for(;;){
@@ -223,7 +222,4 @@ function enlazar31(caja){
 function initGlosario31(){
  $('glosario31').innerHTML='<h2>Glosario</h2><p>'+terminos31.size+' conceptos explicados con palabras sencillas. En los consejos, toca cualquier palabra subrayada con puntos para ver su significado.</p><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="buscar31" placeholder="Buscar un concepto" aria-label="Buscar en el glosario" oninput="pintarGlosario31()"></div><div id="lista31"></div><p><small>Los nombres de los cuellos cambian según la marca y el país, y a veces dos tiendas llaman igual a cuellos distintos. Fíjate en el dibujo antes que en la etiqueta. Las medidas son orientativas.</small></p>'
  pintarGlosario31()
- // Cada apartado desplegable enlaza sus propios términos, aunque ya hayan salido antes.
- for(const d of document.querySelectorAll('#criterio30 details,#cuellos19 details,#interior32'))enlazar31(d)
- enlazar31($('guide8'))
 }

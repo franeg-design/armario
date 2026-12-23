@@ -1,4 +1,4 @@
-// Manual práctico. Reúne seis temas en pestañas, con buscador y consejo del día. Cada tema vive en su archivo.
+// Consejos prácticos: fuentes, piezas comunes y consejo del día. Cada tema vive en su archivo y ocupa una hoja de lugares.js.
 // El código solo lleva criterios generales. Las notas personales llegan del perfil, con claves «manual.*».
 const fuentes35={
  planPS:['Permanent Style · Crear un armario desde cero','https://www.permanentstyle.com/2020/06/video-chat-how-to-build-a-wardrobe-from-scratch.html'],
@@ -59,14 +59,14 @@ const lista35=a=>'<ul>'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>'
 const bloque35=(id,titulo,claves,cuerpo)=>'<div class="bloque35" id="m35-'+id+'" data-t35="'+titulo+'" data-k35="'+claves+'"><h3>'+titulo+'</h3>'+cuerpo+'</div>'
 const chips35=(filas,activo,fn)=>'<div class="chips35">'+filas.map(([k,n])=>'<button aria-pressed="'+(k===activo)+'" onclick="'+fn+'(\''+k+'\')">'+n+'</button>').join('')+'</div>'
 function repintar35(id,html){const c=$(id);c.innerHTML=html;enlazar31(c)}
-// Icono, pregunta, nombre corto y función que pinta cada tema.
+// Hoja, título, entrada y función que la pinta.
 const temas35={
- fondo:['<path d="M4 9h24v18H4zM4 18h24M16 9v18M13 14h-2M21 14h-2M13 23h-2M21 23h-2M9 9V5h14v4"/>','¿Qué me compro primero?','Fondo de armario',()=>fondo35()],
- tallas:['<path d="M3 11h26v10H3zM8 11v5M13 11v3M18 11v5M23 11v3"/>','¿Me queda bien?','Tallas y arreglos',()=>tallas35()],
- gafas:['<path d="M3 13h10v4a5 5 0 0 1-10 0zM19 13h10v4a5 5 0 0 1-10 0zM13 15q3-3 6 0"/>','¿Qué gafas me van?','Gafas',()=>gafas35()],
- ocasiones:['<path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M11 21l3 3 7-7"/>','¿Qué me pongo hoy?','Ocasiones',()=>ocasiones35()],
- cuidado:['<path d="M4 9q3-3 6 0t6 0 6 0 6 0l-3 17H7zM11 16v5M16 16v5M21 16v5"/>','¿Cómo lo cuido?','Cuidado de la ropa',()=>cuidado35()],
- detalles:['<path d="M11 12h10v16H11zM13 12V8h6v4M16 8V5h5M25 4v.1M27 7v.1M25 10v.1M14 19h4v4h-4z"/>','¿Y los detalles?','Perfume, bolsos, guantes y joyas',()=>detalles35()]
+ comprar:['¿Qué me compro primero?','La lista por orden, y cómo saber si una compra merece la pena.',()=>fondo35()],
+ tallas:['¿Me queda bien?','Cómo debe sentar cada prenda, tu talla y lo que arregla un sastre.',()=>tallas35()],
+ cuidado:['¿Cómo lo cuido?','Lavar, planchar, guardar y salvar una mancha.',()=>cuidado35()],
+ plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo y te propongo un conjunto completo.',()=>ocasiones35()],
+ gafas:['¿Qué gafas me van?','Pruébate monturas, aprende a leer su talla y elige bien las de sol.',()=>gafas35()],
+ complementos:['Perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()]
 }
 // Consejo del día: texto y bloque al que lleva.
 const diarios35=[
@@ -89,50 +89,16 @@ const diarios35=[
  ['Un punto en el dibujo de la plancha es poco calor. Tres, mucho.','etiquetas'],
  ['La hebilla del cinturón y la caja del reloj, del mismo tono. Es el truco más barato que hay.','joyas']
 ]
-let tema35='fondo'
-function tarjetaTema35(k){
- const [icono,pregunta,nombre]=temas35[k]
- return '<button role="tab" id="tab35-'+k+'" aria-controls="panel35-'+k+'" aria-selected="'+(k===tema35)+'" onclick="abrir35(\''+k+'\')"><svg viewBox="0 0 32 32" aria-hidden="true">'+icono+'</svg><b>'+pregunta+'</b><small>'+nombre+'</small></button>'
-}
-function abrir35(k){
- tema35=k
- for(const t of Object.keys(temas35)){
-  $('panel35-'+t).hidden=t!==k
-  $('tab35-'+t).setAttribute('aria-selected',String(t===k))
- }
-}
-// Abre el tema y baja hasta un bloque concreto.
-function ir35(id){
- const b=$('m35-'+id)
- if(modal.open)modal.close()
- abrir35(b.closest('.panel35').id.slice(8))
- b.scrollIntoView({block:'start'})
- b.classList.remove('aviso35');void b.offsetWidth;b.classList.add('aviso35')
-}
-const otras35=[['Colorimetría','colores31','color paleta tono favorece'],['Reglas para combinar','reglas31','combinar regla formalidad dibujo cinturon'],['Cuellos de camisa','cuellos19','cuello camisa jersey'],['Calcetines y ropa interior','interior32','calcetin calzoncillo boxer camiseta interior termica'],['Pelo y barba','pelo33','pelo barba corte canas bigote']]
-function buscar35(){
- const q=norm($('buscar35').value).trim(),caja=$('halla35')
- if(q.length<2){caja.innerHTML='';return}
- const palabras=q.split(/\s+/),casa=t=>palabras.every(w=>norm(t).includes(w))
- const puntos=[...document.querySelectorAll('#manual35 .bloque35')].map(b=>{
-  const t=b.dataset.t35,n=casa(t)?3:casa(t+' '+b.dataset.k35)?2:casa(t+' '+b.dataset.k35+' '+b.textContent)?1:0
-  return {n,html:'<button onclick="ir35(\''+b.id.slice(4)+'\')"><b>'+t+'</b><small>'+temas35[b.closest('.panel35').id.slice(8)][2]+'</small></button>'}
- }).filter(x=>x.n).sort((a,b)=>b.n-a.n)
- const resto=otras35.filter(([t,,k])=>casa(t+' '+k)).map(([t,id])=>'<button onclick="goGuide(\''+id+'\')"><b>'+t+'</b><small>Otra parte de la guía</small></button>')
- const terminos=[...terminos31].filter(([,t])=>casa(t.nombre)).slice(0,3).map(([id,t])=>'<button onclick="glosa31(\''+id+'\')"><b>'+t.nombre+'</b><small>Glosario</small></button>')
- caja.innerHTML=[...puntos.slice(0,6).map(x=>x.html),...resto,...terminos].join('')||'<p>No encuentro nada con esas palabras. Prueba con una prenda, un tejido o una ocasión.</p>'
-}
+const ir35=id=>goGuide('m35-'+id)
 let salto35=0
 function diario35(){
  const n=(Math.floor(Date.now()/864e5)+salto35)%diarios35.length,[t,id]=diarios35[n]
  $('diario35').innerHTML='<div><div class="eyebrow">'+(salto35?'Otro consejo':'El consejo de hoy')+'</div><p>'+t+'</p></div><div><button class="second" onclick="ir35(\''+id+'\')">Saber más</button><button class="link" onclick="salto35++;diario35()">Dame otro</button></div>'
 }
 function initManual35(){
- $('manual35').innerHTML='<h2>Manual práctico</h2><p>Seis preguntas que surgen delante del armario, con respuestas cortas. Elige una o busca lo que necesitas.</p>'+
- '<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="buscar35" placeholder="Boda, lana, mochila, mancha…" aria-label="Buscar en el manual" oninput="buscar35()"></div><div id="halla35" aria-live="polite"></div>'+
- '<div id="diario35"></div><div class="temas35" role="tablist" aria-label="Temas del manual">'+Object.keys(temas35).map(tarjetaTema35).join('')+'</div>'+
- Object.entries(temas35).map(([k,v])=>'<div class="panel35" role="tabpanel" id="panel35-'+k+'" aria-labelledby="tab35-'+k+'" hidden>'+v[3]()+'</div>').join('')
- diario35();pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35()
- for(const p of document.querySelectorAll('#manual35 .panel35'))enlazar31(p)
- abrir35('fondo')
+ for(const [k,[titulo,entrada,pinta]] of Object.entries(temas35)){
+  const hoja=$('hoja-'+k),propio=hoja.innerHTML
+  hoja.innerHTML='<h2>'+titulo+'</h2><p>'+entrada+'</p>'+pinta()+propio
+ }
+ pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35()
 }

@@ -1,6 +1,8 @@
 # Armario
 
-Combinador de ropa: catálogo, capas, conjuntos guardados y valoración con criterios de estilo.
+Combinador de ropa y guía de estilo: probador con catálogo, capas y valoración, y consejos repartidos en apartados con un buscador común.
+
+`lugares.js` define los apartados y sus hojas. `buscador.js` indexa todo el contenido al abrirse.
 
 Es una aplicación estática sin compilación. Para probarla en local, sirve la carpeta con cualquier servidor HTTP, por ejemplo `python3 -m http.server`.
 

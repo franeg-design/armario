@@ -214,7 +214,7 @@ const ids=(x=look)=>order.map(s=>x[s]).filter(i=>db[i]),fmt=n=>n.toFixed(1).repl
 function msg(t){$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2400)}
 function show(t,b){modal.innerHTML='<div class="line"><h2>'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;enlazar31(modal);if(!modal.open)modal.showModal();modal.scrollTop=0}
 function profile(){show('Tu perfil',lineaMedidas()+'<p>La valoración favorece colores profundos y fríos cerca de la cara, prendas de largo contenido, pantalones rectos o ligeramente estrechados y calzado de volumen moderado.</p>'+panelPerfil()+
-'<section class="perfil29"><h3>Ayuda</h3><details><summary>Cómo usar el combinador</summary><ul><li><b>Añadir.</b> Toca una foto del catálogo para ver su ficha o «Añadir al conjunto» para llevarla directamente. Un traje sustituye a la chaqueta y al pantalón.</li><li><b>Colores.</b> Cambia las muestras bajo cada foto para probar otros tonos. Van de mayor a menor afinidad contigo y en los empates sale primero el más versátil.</li><li><b>Variar.</b> Propone conjuntos ordenados por nota y alterna prendas en los empates. En Catálogo usa el color activo de cada modelo y en Mi armario compara todos los que hayas marcado. Toca el contador para saltar a otra propuesta.</li><li><b>Fijar.</b> Abre una pieza de tu conjunto y pulsa «Fijar al variar» para conservarla.</li><li><b>Completar.</b> Mantiene tu selección, los complementos y las capas extra, y elige la mejor opción aunque no alcance el mínimo.</li><li><b>Tu conjunto.</b> Los dos iconos cambian la vista. Toca una pieza para saber por qué su color es dominante, secundario o de acento, para ampliarla o para retirarla.</li></ul></details><details><summary>Qué significan las notas y las imágenes</summary><p>La nota expresa un criterio de estilo. No predice la talla, la caída ni el ajuste real. La paleta es provisional.</p><p>Las imágenes del catálogo se generaron con IA y los colores son simulaciones orientativas. Las referencias externas se consultan por separado.</p></details></section>')}
+'<section class="perfil29"><h3>Ayuda</h3><details><summary>Cómo usar el combinador</summary><ul><li><b>Añadir.</b> Toca una foto del catálogo para ver su ficha o «Añadir al conjunto» para llevarla directamente. Un traje sustituye a la chaqueta y al pantalón.</li><li><b>Colores.</b> Cambia las muestras bajo cada foto para probar otros tonos. Van de mayor a menor afinidad contigo y en los empates sale primero el más versátil.</li><li><b>Variar.</b> Propone conjuntos ordenados por nota y alterna prendas en los empates. En Catálogo usa el color activo de cada modelo y en Mi armario compara todos los que hayas marcado. Toca el contador para saltar a otra propuesta.</li><li><b>Fijar.</b> Abre una pieza de tu conjunto y pulsa «Fijar al variar» para conservarla.</li><li><b>Completar.</b> Mantiene tu selección, los complementos y las capas extra, y elige la mejor opción aunque no alcance el mínimo.</li><li><b>Tu conjunto.</b> Los dos iconos cambian la vista. Toca una pieza para saber por qué su color es dominante, secundario o de acento, para ampliarla o para retirarla.</li></ul></details><details><summary>Qué significan las notas y las imágenes</summary><p>La nota expresa un criterio de estilo. No predice la talla, la caída ni el ajuste real. La paleta es provisional.</p><p>Los colores de las fotos son orientativos. Las referencias externas se consultan por separado.</p></details></section>')}
 function swatches(m,selected){
  const rows=homeOnly?available(m).slice().sort((a,b)=>order18(m,db[a].c,db[b].c)):quick16[m]
  const chips=rows.map(i=>'<button aria-label="'+info(i)+'" title="'+colors[db[i].c]+' · '+num11(tintas[db[i].c][field16(m)])+'/10" class="sw '+(selected===i?'marked':'')+'" style="--tone:'+hex[db[i].c]+'" onclick="paint('+i+')"></button>').join('')
@@ -270,7 +270,7 @@ function list(){
  let key=homeOnly+':'+a.join()+':'+ids().join()
  if($('grid').dataset?.key===key)return
  if($('grid').dataset)$('grid').dataset.key=key
- $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<p>Sin coincidencias.</p>')
+ $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<div class="aviso32"><p>No hay prendas con esas palabras.</p><button class="second full" onclick="abrirBuscador39($(\'query\').value)">Buscar en toda la aplicación</button></div>')
 }
 function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
 $('cats').innerHTML=[...tabs,'Estampados'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
@@ -605,7 +605,7 @@ p.innerHTML=a.length?a.map(i=>'<div class="piece27"><button class="selectedItem"
 p.scrollTop=0
 $('buy9').hidden=!a.length;$('verified8').hidden=sourceIndex(look)<0;const pat20=printID20(look);$('verified8').textContent='✓ '+(pat20?refKind20(pat20)+' con referencia':'Con referencia')+' ↗'
 $('strip').innerHTML=a.map(i=>'<button title="'+info(i)+'" aria-label="'+info(i)+'" onclick="detail('+i+')" style="background:'+hex[db[i].c]+'"></button>').join('')
-$('num').textContent=saved.length?'('+saved.length+')':'';list();report();put('selection',look)
+$('num').textContent=saved.length||'';list();report();put('selection',look)
 }
 function detail(i){
  const m=model(i),enUso=look.indexOf(i)>=0&&look.indexOf(i)<4
@@ -642,10 +642,10 @@ else{
  let duplicate=look.findIndex(v=>model(v)===model(i))
  if(duplicate>=0)look[duplicate]=null
  if(s===0)elegir25(look,i);else look[s]=i;activate(look)
+ if($('workspace11').hidden)msg('Añadido a tu conjunto. Lo tienes en el Probador.')
 }
 render()}
 function clearLook(){stopRanking();look=[];render()}
-function resetLook(){mobileView(false);filter(0);$('grid').scrollTop=0}
 const pools=[0,1,2,3].map(s=>allModels.filter(i=>slot(i)===s))
 let ranking=null,position=-1,run=0
 function stopRanking(){busy19(false);run++;ranking=null;position=-1;$('ideas').hidden=true;$('suggest').disabled=false;$('suggest').textContent='Variar'}
@@ -822,4 +822,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();pintarComparador36();guia30()
 
-init19();initInterior32();initPelo33();initGlosario31();initManual35()
+init19();initInterior32();initPelo33();initGlosario31();initManual35();initMezclar39();initLugares39()

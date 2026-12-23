@@ -136,7 +136,6 @@ function evidence(){
  if(!e)return goGuide('archivo')
  show(printID20(look)?'✓ '+refKind20(printID20(look))+' con referencia':'✓ Con referencia','<p>Coinciden los tipos de prendas principales y el calzado. Este es el ejemplo publicado. '+(printID20(look)===133?'La escala del micropaisley es una adaptación.':'')+'</p>'+sourceCard(e)+'<h3>Tu versión</h3><p>'+look.slice(0,4).filter(i=>db[i]).map(i=>label(i)+' · '+colors[db[i].c]).join('<br>')+'</p><p>Pueden variar el color, el corte, el tejido y los accesorios. La nota es una estimación personal de la aplicación.</p><button class="link" onclick="goGuide(\'archivo\')">Todas las referencias ↓</button>')
 }
-function goGuide(id){if(modal.open)modal.close();$(id).scrollIntoView({block:'start'})}
 function guideContent(){
  $('outer9').innerHTML='<option value="">Todas las capas exteriores</option><option value="none">Sin chaqueta</option>'+[...new Set(examples.flatMap(e=>e[3]).filter(i=>i!=null))].sort((a,b)=>label(a).localeCompare(label(b),'es')).map(m=>'<option value="'+m+'">'+label(m)+'</option>').join('')
  browse9()

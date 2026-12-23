@@ -221,8 +221,8 @@ function recover17(el,i,large,hd){
  }
 }
 function productView(i,hd=true){
- if(print20[model(i)])return '<div class="product14">'+photo(i,true)+'<small>Imagen generada con IA · '+(original20(i)?'Color de origen':'Tono simulado')+' · El color indicado es el fondo.</small></div>'
- return '<div class="product14">'+photo(i,true,hd)+'<small>'+(hd?'Imagen generada con IA':'Versión anterior')+' · Tono orientativo</small><button class="second" onclick="this.parentElement.outerHTML=productView('+i+','+!hd+')">'+(hd?'Comparar con la anterior':'Volver a la nueva')+'</button></div>'
+ if(print20[model(i)])return '<div class="product14">'+photo(i,true)+'<small>'+(original20(i)?'Color de origen':'Tono simulado')+' · El color indicado es el fondo.</small></div>'
+ return '<div class="product14">'+photo(i,true,hd)+'<small>'+(hd?'':'Versión anterior · ')+'Tono orientativo</small><button class="second" onclick="this.parentElement.outerHTML=productView('+i+','+!hd+')">'+(hd?'Comparar con la anterior':'Volver a la nueva')+'</button></div>'
 }
 function chip12(i,code=false){
  const c=db[i].c

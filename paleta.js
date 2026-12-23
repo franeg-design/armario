@@ -108,7 +108,7 @@ function dot11(i){return '<i class="dot11" style="background:'+tintas[i].hex+'">
 function toneDetails(i){
  const c=tintas[i],items=ids().filter(j=>![72,73,74,75].includes(model(j)))
  const area=$('area11').value||'near',allowed=items.filter(j=>!homeOnly||available(model(j)).some(k=>db[k].c===i)).sort((a,b)=>Number(field16(model(b))===area)-Number(field16(model(a))===area))
- const choice=allowed.length?'<label>Probar en tu conjunto<select class="ctx" id="try11" onchange="preview11('+i+',+this.value)">'+allowed.map(j=>'<option value="'+j+'">'+info(j)+'</option>').join('')+'</select></label><div id="preview11"></div>':'<p>'+(homeOnly?'En Mi armario solo puedes aplicar los tonos marcados en tus prendas.':'Elige una prenda en el combinador para probar este color.')+'</p><button class="second full" onclick="goGuide(\'inicio\')">Volver al combinador</button>'
+ const choice=allowed.length?'<label>Probar en tu conjunto<select class="ctx" id="try11" onchange="preview11('+i+',+this.value)">'+allowed.map(j=>'<option value="'+j+'">'+info(j)+'</option>').join('')+'</select></label><div id="preview11"></div>':'<p>'+(homeOnly?'En Mi armario solo puedes aplicar los tonos marcados en tus prendas.':'Elige una prenda en el combinador para probar este color.')+'</p><button class="second full" onclick="ir39(\'probador\')">Volver al combinador</button>'
  show(c.name,'<div class="band11" style="background:'+c.hex+'"></div><small>'+c.hex.toUpperCase()+' · '+temp11[c.t]+'</small><div class="grades11"><div>Junto al rostro<b>'+num11(c.near)+' / 10</b></div><div>Pantalón<b>'+num11(c.far)+' / 10</b></div><div>Zapato o botín<b>'+num11(c.shoe)+' / 10</b></div><div>Zapatillas<b>'+num11(c.sport)+' / 10</b></div></div><p><b>Rostro · '+origen23(i)+'</b><br>'+consejo23(i)+'</p><h3>Combínalo con</h3><div class="matches11">'+c.pair.map(k=>'<button onclick="toneDetails('+k+')">'+dot11(k)+'</button>').join('')+'</div>'+choice)
  if(allowed.length)preview11(i,allowed[0])
 }
@@ -135,9 +135,10 @@ function apply11(c,j){
  families[m].push(id);variants.push(id)
  put('moreColors',[...new Set([...read('moreColors',[]),id])])
  }
- modal.close();paint(id);mobileView(true);goGuide('inicio')
+ modal.close();paint(id);mobileView(true);ir39('probador')
 }
 function mobileView(board){
+ if($('workspace11').hidden)ir39('probador')
  $('workspace11').classList.toggle('showBoard',board)
  $('browse11').setAttribute('aria-pressed',String(!board))
  $('look11').setAttribute('aria-pressed',String(board))
