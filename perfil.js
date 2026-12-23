@@ -52,6 +52,7 @@ const clavesCopia={
  owned:v=>Array.isArray(v)&&v.every(entero),moreColors:v=>Array.isArray(v)&&v.every(entero),
  activeTones:v=>objeto(v)===v&&Object.entries(v).every(([k,i])=>/^\d+$/.test(k)&&entero(i)),
  view:bool,homeOnly:bool,accessories:bool,sinChaqueta26:bool,
+ pelo:v=>objeto(v)===v&&Object.values(v).every(i=>typeof i==='string'&&i.length<20),
  season:v=>entero(v)&&v<5,occasion:v=>entero(v)&&v<10,minimum:v=>[7,7.5,8,8.5,9].includes(v)
 }
 function exportarDatos(){

@@ -1,5 +1,5 @@
 // Glosario. Cada término lleva nombre, explicación, imagen opcional y las formas que se enlazan solas en los textos.
-// Imagen: 'd:' es un dibujo de dibujos31 y 'm:' una o varias prendas del catálogo.
+// Imagen: 'd:' es un dibujo de dibujos31, 'p:' uno de pelo.js y 'm:' una o varias prendas del catálogo.
 const glosario31=[
 ['Cuellos de camisa',[
  ['partes','Partes del cuello','El cuello tiene dos piezas. El pie es la tira que rodea la garganta y lleva el primer botón. Encima se dobla el ala, la parte que se ve, y cada ala acaba en una punta.','d:partes'],
@@ -103,6 +103,17 @@ const glosario31=[
  ['escala','Escala de un dibujo','Lo grande o pequeño que es. Para mezclar dos estampados conviene que uno sea claramente mayor que el otro.','m:138,136','otra escala|escala parecida|escala similar|cambia la escala|misma escala'],
  ['jaspeado','Jaspeado','Mezcla de hilos de varios tonos que de lejos se ve como un solo color con vida.','m:18','jaspead[oa]s?']
 ]],
+['Pelo y barba',[
+ ['tijera33','Cortar a tijera o a máquina','A tijera el pelo conserva algo de largo y queda natural. La máquina corta a ras según un número: el 1 deja 3 mm y el 3 unos 10 mm.',null,'a tijera|con máquina|la máquina'],
+ ['degradado33','Degradado','Los lados pasan poco a poco de muy corto, abajo, a más largo, arriba. Alto o bajo indica a qué altura empieza. En inglés, «fade».','p:cortes.degradado','degradado alto'],
+ ['textura33','Pelo con textura','Cortado en mechones de largos algo distintos para que se vea despeinado y con volumen, en lugar de liso y pegado.','p:cortes.flequillo','con textura y flequillo|da la textura'],
+ ['capas33','Pelo a capas','Mechones cortados a distintas alturas. Quitan peso y dan movimiento.','p:cortes.melena','con capas'],
+ ['tupe33','Tupé','El pelo de delante, levantado y peinado hacia arriba.','p:cortes.tupe'],
+ ['cera33','Cera mate','Producto para fijar el pelo sin brillo. Basta una cantidad como un guisante, repartida en las manos.',null,'cera mate'],
+ ['patillas33','Patillas','La tira de pelo que baja por delante de la oreja y une el pelo con la barba.',null,'patillas'],
+ ['cuello33','Línea del cuello','El borde inferior de la barba. Por debajo de ella se afeita.',null,'línea del cuello'],
+ ['cerrada33','Barba cerrada o con huecos','Cerrada, crece tupida y sin claros. Con huecos, hay zonas donde sale poco o nada, sobre todo en las mejillas.',null]
+]],
 ['Color y estilo',[
  ['neutros','Colores neutros','Los que combinan con casi todo: blanco, gris, azul marino, beige, marrón y negro. Son la base de un conjunto.',null,'neutr[oa]s'],
  ['marengo','Gris marengo o antracita','Un gris muy oscuro, casi negro. Es más suave que el negro y combina mejor con marrón y azul.','c:8','marengo|antracita'],
@@ -146,6 +157,7 @@ function imagen31(id,grande){
  if(!v)return ''
  const k=v.slice(2)
  if(v[0]==='d')return '<svg class="dibujo31" viewBox="0 0 120 '+(k==='quiebre'?94:92)+'" role="img" aria-label="'+terminos31.get(id).nombre+'">'+dibujos31[k]+'</svg>'+(grande&&pie31[k]?'<small class="pie31">'+pie31[k]+'</small>':'')
+ if(v[0]==='p')return dibujo33(...k.split('.'))
  if(v[0]==='c')return '<span class="muestra31" style="background:'+hex[+k]+'"></span>'
  return k.split(',').map(m=>photo(+m)).join('')
 }

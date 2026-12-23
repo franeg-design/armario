@@ -821,4 +821,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
 
-init19();initInterior32();initGlosario31()
+init19();initInterior32();initPelo33();initGlosario31()
