@@ -29,10 +29,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 #guide8 h3{font:normal 28px Georgia;margin-top:24px}
 #guide8 small{font-size:14px;line-height:1.5}
 .feature11{background:#eeeee7;border-radius:20px;padding:22px}
-.feature11 button{font-size:15px;width:100%;display:flex;align-items:center;gap:4px;text-align:left;padding:12px 0;border-bottom:1px solid #d6d9cd}
-.feature11 button:last-child{border:0}
-.feature11 span{display:block;width:39px;height:39px;border-radius:10px;box-shadow:inset 0 0 0 1px #0001}
-.feature11 b{flex:1;margin-left:10px;font-weight:550}
 .controls11,.grades11{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .controls11 label{font-size:14px;font-weight:550}
 .controls11 select,.controls11 input{display:block;background:white;width:100%;min-width:0;min-height:44px;border:1px solid #cdd5cc;padding:8px;border-radius:10px;color:var(--ink);font-size:16px;margin-top:4px}
@@ -88,7 +84,7 @@ dialog{overscroll-behavior:contain}
  #samples11{grid-template-columns:1fr 1fr;gap:10px}
  .sample11{font-size:14px}.sample11 span{height:76px}.sample11 b{padding-left:8px}.sample11 strong{padding-right:8px}
  #guide8 .sample11 small{font-size:12px;padding-left:8px}
- .feature11{padding:16px}.feature11 span{width:30px;height:32px}
+ .feature11{padding:16px}
  #guide8 .line{flex-wrap:wrap;gap:5px}
  dialog{padding:16px;width:96vw;max-height:90dvh}
 }
@@ -535,3 +531,19 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
  #manual35 .datos32>div,#modal .datos32>div{grid-template-columns:86px minmax(0,1fr);font-size:14px}
  .filtros35{gap:5px;font-size:11px}.marcador35{gap:8px 28px;align-items:flex-start}.prendas35.mini35{grid-template-columns:repeat(2,minmax(0,1fr))}.marcador35>div:not(.bar){flex:1 1 120px}
 }
+/* Comparador de dos tonos en Colorimetría */
+#guide8 .feature11 h3{margin:6px 0 4px;font-size:26px}
+.texto36{font-size:14px;line-height:1.5}
+.pareja36{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.pareja36 select{display:block;width:100%;min-width:0;min-height:44px;padding:8px;background:white;border:1px solid #cdd5cc;border-radius:10px;color:var(--ink);font-size:16px;text-overflow:ellipsis}
+.pareja36 .muestra36{display:block;width:100%;height:84px;margin-top:8px;border-radius:12px;box-shadow:inset 0 0 0 1px #0002}
+.nota36{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;margin:8px 0 4px}
+.nota36 strong{font-size:20px;font-variant-numeric:tabular-nums}
+.nota36 .seen23{color:#205847;font-weight:650}
+.veredicto36{margin:14px 0;padding:12px 14px;background:white;border-radius:12px;line-height:1.5}
+.ejemplos36{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ejemplos36 button{display:flex;align-items:center;gap:4px;min-height:44px;padding:6px 12px;border:1px solid #cdd5cc;border-radius:22px;font-size:14px;text-align:left}
+.ejemplos36 i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.ejemplos36 i+i{margin-right:5px}
+.ejemplos36 [aria-pressed=true]{background:#e8f2ed;border-color:var(--ink);font-weight:600}
+@media(min-width:851px){#guide8 .intro11{align-items:start}}

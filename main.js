@@ -820,6 +820,6 @@ batch()
 function save(){if(!ids().length)return msg('Elige al menos una prenda');if(saved.some(x=>ids(x).join()===ids().join()&&modo25(x)===modo25(look)))return msg('Ya está guardado');saved.unshift(look.slice());msg(put('saved',saved)?'Guardado en este navegador':'Guardado solo para esta sesión');render()}
 function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class="line"><b>'+(sourceIndex(x)>=0?'✓ Con referencia · ':'')+(score(x).total?fmt(score(x).total)+' / 10':'Sin nota')+(score(x).complete?'':' · Parcial')+'</b><button onclick="removeSaved('+j+')">Eliminar</button></div><div class="saved">'+ids(x).map(i=>'<div class="savedItem"><span class="thumb">'+pic(i)+'</span><span class="caption">'+named(i,x)+'</span></div>').join('')+'</div>'+(modo25(x)?'<p>Camisa '+modo25(x).toLowerCase()+' · '+resumen25(x)+'</p>':'')+'<button class="main" onclick="restoreSaved('+j+')">Abrir conjunto</button></section>').join('')||'<p>Pulsa Guardar para conservar tu selección en este navegador.</p>')}
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
-$('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
+$('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();pintarComparador36();guia30()
 
 init19();initInterior32();initPelo33();initGlosario31();initManual35()
