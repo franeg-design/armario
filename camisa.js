@@ -51,18 +51,6 @@ function ajustar26(){
  $('sin26').checked=sin26
  put('sinChaqueta26',sin26)
 }
-function detalles26(){
- const zap=model(look[2]),p=model(look[1]),calc=model(look[8])
- const traje=suit(look[3]),botas=[61,64,68,69,125].includes(zap)
- const vestir=traje||[31,42,43,45].includes(p)||[65,117].includes(zap)
- const verano=p===112||[118,119].includes(zap)||([62,124].includes(zap)&&!vestir&&season===2)
- const pierna=look[traje?3:1],claro=db[pierna]&&lightness[db[pierna].c]>=70
- let pie=botas?'Usa calcetines de media caña o más altos que el botín para evitar el roce.':vestir?'Elige calcetines finos y largos, a tono con el pantalón. Al sentarte, procura que no se vea piel.':verano?'Para dejar limpio el tobillo, elige invisibles que queden por debajo del borde del zapato.':'Con zapatillas bajas puedes usar invisibles en verano. Con pantalón largo, me gusta el canalé fino de media caña en un tono próximo al pantalón.'
- if((vestir||botas)&&calc===79)pie='Cambiaría los invisibles. '+pie
- if(verano&&!vestir&&!botas&&[77,78].includes(calc))pie='Para un resultado discreto, cambiaría los largos. '+pie
- const ropa=(claro||[46,114].includes(p)?'Con tela clara o fina, elige un tono próximo al de tu piel y comprueba a contraluz que no se marque. ':'')+([30,36,38].includes(p)?'Con pernera estrecha, elige bóxer ajustado de costura plana o slip sin bordes gruesos. ':'Un bóxer ajustado sin apretar o un slip liso evitará pliegues. ')+(p===112?'Que la pernera quede oculta incluso al sentarte. ':'')+'Lleva la goma por debajo de la cinturilla, sin que asome al agacharte.'
- return '<div class="explain"><b>Calcetines</b><p>'+pie+'</p><b>Ropa interior</b><p>'+ropa+'</p></div>'
-}
 function quitar27(i){
  if(!look.includes(i))return
  const panel=$('pieces'),y=panel.scrollTop

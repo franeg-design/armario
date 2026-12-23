@@ -269,7 +269,7 @@ function list(){
  let key=homeOnly+':'+a.join()+':'+ids().join()
  if($('grid').dataset?.key===key)return
  if($('grid').dataset)$('grid').dataset.key=key
- $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':'<p>Sin coincidencias.</p>')
+ $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<p>Sin coincidencias.</p>')
 }
 function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
 $('cats').innerHTML=[...tabs,'Estampados'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
@@ -821,4 +821,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
 
-init19();initGlosario31()
+init19();initInterior32();initGlosario31()

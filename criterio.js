@@ -33,6 +33,13 @@ const fuentes30={
  panuelo:['The Tie Bar · Pañuelo y corbata','https://www.thetiebar.com/blogs/faqs/should-pocket-squares-match-your-tie'],
  boda:['Bodas.net · Invitado de boda','https://www.bodas.net/articulos/como-vestir-para-una-boda-hombre-invitado--c8041'],
  traje:['El Corte Inglés · Reglas del traje','https://www.elcorteingles.es/contenidos/moda-y-accesorios/como-llevar-el-traje/'],
+ largoPS:['Permanent Style · Calcetín largo o ninguno','https://www.permanentstyle.com/2011/04/long-socks-or-no-socks-at-all.html'],
+ calcetinMR:['MR PORTER · Qué calcetín y cuándo','https://www.mrporter.com/en-at/journal/fashion/mens-socks-what-to-wear-and-when-758924'],
+ calcetinMM:['The Modest Man · Tipos de calcetín','https://www.themodestman.com/types-of-socks/'],
+ interiorGG:['Gentleman’s Gazette · Ropa interior','https://www.gentlemansgazette.com/underwear-guide/'],
+ interiorAG:['Ape to Gentleman · Cortes de calzoncillo','https://www.apetogentleman.com/types-of-mens-underwear/'],
+ interiorRM:['Real Men Real Style · Camiseta interior','https://www.realmenrealstyle.com/should-undershirt-show/'],
+ escocia:['Nobile · Qué es el hilo de Escocia','https://nobileitaly.com/en-pt/pages/differenze-tra-calze-nobile-e-calze-in-filo-di-scozia'],
  tres:['The Objective · La regla de tres','https://theobjective.com/lifestyle/moda/2024-10-01/elegancia-cualquier-look-regla-tres/']
 }
 // Tema, título, por qué, cómo aplicarla, margen y fuentes.

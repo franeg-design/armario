@@ -85,6 +85,15 @@ const glosario31=[
  ['encerado','Encerado','Algodón tratado con cera para que repela el agua. Se marca con el uso y se vuelve a encerar.','m:80','encerad[oa]s?'],
  ['elastano','Elastano','Fibra elástica que se añade en pequeña cantidad para que la prenda ceda. También se llama licra.',null,'elastano']
 ]],
+['Calcetines y ropa interior',[
+ ['largocalcetin','Largos de calcetín','El alto llega bajo la rodilla. El de media caña, a media pantorrilla. El tobillero asoma por encima de la zapatilla y el invisible queda oculto dentro del zapato.','d:calcetin','media caña|tobiller[oa]s?'],
+ ['escocia','Hilo de Escocia','Algodón mercerizado. Es un tratamiento que lo deja más liso, resistente y con un brillo suave. Se usa en calcetines finos de vestir.',null,'hilo de Escocia|mercerizado'],
+ ['peinado','Algodón peinado','Algodón al que se le quitan las fibras cortas antes de hilarlo. Queda más suave y saca menos bolitas.',null,'algodón peinado|fibra larga'],
+ ['rizo','Rizo','Tejido con pequeños bucles, como una toalla. En un calcetín amortigua la pisada y absorbe el sudor.',null,'rizo'],
+ ['modal','Modal y liocel','Fibras hechas a partir de madera. El modal es muy suave y el micromodal, su versión más fina. El liocel es fresco y a menudo se vende con la marca Tencel.',null,'micromodal|modal|liocel'],
+ ['boxer','Slip y bóxer','El slip no tiene pernera. El bóxer ajustado sí, y se pega al muslo. El bóxer de tela es suelto, como un pantalón corto.','d:calzones','slip|bóxer'],
+ ['planas','Costura plana','La que une las telas sin dejar un borde que sobresalga. Roza menos y no se marca bajo la ropa.',null,'costuras? planas?']
+]],
 ['Dibujos',[
  ['espiga','Espiga','Líneas en zigzag, como una espiga de trigo. De lejos parece un tejido liso.','m:140','espiga'],
  ['pata','Pata de gallo','Cuadros pequeños con las esquinas en punta.','m:139','pata de gallo'],
@@ -119,6 +128,9 @@ const camisa31='<path class="tela31" d="M25 25 2 37V92H118V37L95 25 60 38Z"/><pa
 function cuello31(x,y,curva,extra=''){return camisa31+nuca31+ala31(x,y,curva)+boton31(60,54)+boton31(60,76)+extra}
 const flecha31=(d)=>'<path class="cota31" d="'+d+'"/>',num31=(n,x,y)=>'<circle class="num31" cx="'+x+'" cy="'+y+'" r="6"/><text x="'+x+'" y="'+(y+3)+'">'+n+'</text>'
 const dibujos31={
+ // Se dibuja en cada uso porque lleva un recorte con identificador propio.
+ get calcetin(){return ['rodilla','media','tobillera','invisible'].map((k,n)=>'<g transform="translate('+n*30+' 14) scale(.44 .6)">'+pierna32(k)+'</g>').join('')},
+ calzones:['slip','largo','tela'].map((k,n)=>'<g transform="translate('+(1+n*40)+' 24) scale(.38 .46)">'+calzon32(k)+'</g>').join('')+'<text x="20" y="80">slip</text><text x="60" y="80">ajustado</text><text x="100" y="80">de tela</text>',
  frances:cuello31(14,61),semiabierto:cuello31(26,57),italiano:cuello31(40,46),abotonado:cuello31(17,61,1,boton31(44,58)+boton31(76,58)),
  mao:camisa31+nuca31+'<path class="ala31" d="M36 10Q40 28 60 37 80 28 84 10L88 13Q84 34 60 45 36 34 32 13Z"/>'+boton31(60,41)+boton31(60,60)+boton31(60,79),
  cubano:'<path class="tela31" d="M25 25 2 37V92H118V37L95 25 60 58Z"/><path class="linea31" d="M60 58V92"/><path class="fondo31" d="M36 10Q60 3 84 10L60 58Z"/><path class="ala31" d="M36 10Q44 34 60 58L36 55 41 45 24 42 28 20ZM84 10Q76 34 60 58L84 55 79 45 96 42 92 20Z"/>'+boton31(60,68)+boton31(60,84),
@@ -190,6 +202,6 @@ function initGlosario31(){
  $('glosario31').innerHTML='<h2>Glosario</h2><p>'+terminos31.size+' conceptos explicados con palabras sencillas. En los consejos, toca cualquier palabra subrayada con puntos para ver su significado.</p><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="buscar31" placeholder="Buscar un concepto" aria-label="Buscar en el glosario" oninput="pintarGlosario31()"></div><div id="lista31"></div><p><small>Los nombres de los cuellos cambian según la marca y el país, y a veces dos tiendas llaman igual a cuellos distintos. Fíjate en el dibujo antes que en la etiqueta. Las medidas son orientativas.</small></p>'
  pintarGlosario31()
  // Cada apartado desplegable enlaza sus propios términos, aunque ya hayan salido antes.
- for(const d of document.querySelectorAll('#criterio30 details,#cuellos19 details'))enlazar31(d)
+ for(const d of document.querySelectorAll('#criterio30 details,#cuellos19 details,#interior32'))enlazar31(d)
  enlazar31($('guide8'))
 }
