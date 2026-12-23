@@ -354,3 +354,8 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .rasgo33{fill:none;stroke:#4a3a31;stroke-width:2.4;stroke-linecap:round}
 .ojo33{fill:#33413b}.nariz33{fill:none;stroke:#c1977c;stroke-width:1.5;stroke-linecap:round}
 .labio33{fill:none;stroke:#a5604f;stroke-width:1.9;stroke-linecap:round}.boca33{fill:#e2b9a6}
+
+/* Fondo gris suave tras las prendas muy claras. El recorte está en tejido.js */
+.photo:has(.claro34),.tile.sel .photo:has(.claro34),.thumb:has(.claro34),.foto28:has(.claro34),.trial11 img.claro34,.fotos30 img.claro34,.visual31 img.claro34,.product14 .enlarge.claro34{background:#d9dfda}
+.foto28 .enlarge.claro34{background:none}
+.thumb:has(.claro34),.trial11 img.claro34,.fotos30 img.claro34,.visual31 img.claro34,.product14 .enlarge.claro34{border-radius:12px}

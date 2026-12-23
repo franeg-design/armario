@@ -148,6 +148,31 @@ function renderFabric(p,w,h,m,original,colour,hd=false){
 
 }
 const fullPhotos=new Map()
+// Las prendas muy claras se pierden sobre el fondo blanco de la foto. Al mostrarlas,
+// ese fondo se vuelve transparente y deja ver el gris suave que pone diseno.css.
+function claro34(i){
+ const [r,g,b]=hex[db[i].c].slice(1).match(/../g).map(v=>parseInt(v,16))
+ return r+2*g+b>=4*224
+}
+function fondo34(p,w,h){
+ const visto=new Uint8Array(w*h),cola=new Uint32Array(w*h)
+ let fin=0
+ // Solo cuenta como fondo lo casi blanco que llega hasta el borde de la foto.
+ function mirar(k){
+  const j=4*k
+  if(!visto[k]&&p[j]+2*p[j+1]+p[j+2]>=4*247){visto[k]=1;cola[fin++]=k}
+ }
+ for(let x=0;x<w;x++){mirar(x);mirar(w*h-w+x)}
+ for(let y=0;y<h;y++){mirar(y*w);mirar(y*w+w-1)}
+ for(let n=0;n<fin;n++){
+  const k=cola[n],x=k%w
+  if(x)mirar(k-1)
+  if(x<w-1)mirar(k+1)
+  if(k>=w)mirar(k-w)
+  if(k<w*h-w)mirar(k+w)
+ }
+ return cola.subarray(0,fin)
+}
 function recolor(el,i,large,hd){
  const item=db[i];if(!item||el.dataset.ready)return
  el.dataset.ready='1';el.onload=null
@@ -158,7 +183,10 @@ function recolor(el,i,large,hd){
  cv.width=w;cv.height=h
  const ctx=cv.getContext('2d');if(!ctx)return;ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,w,h)
  const img=ctx.getImageData(0,0,w,h)
- renderFabric(img.data,w,h,item.m,db[item.m].c,hex[item.c],hd)
+ // El contorno se busca en la foto de origen, antes de aclararla.
+ const fondo=hd&&claro34(i)?fondo34(img.data,w,h):[]
+ if(!original20(i))renderFabric(img.data,w,h,item.m,db[item.m].c,hex[item.c],hd)
+ for(const k of fondo)img.data[4*k+3]=0
  ctx.putImageData(img,0,0)
  const src=cv.toDataURL('image/png')
  cv.width=cv.height=1
@@ -168,11 +196,12 @@ function recolor(el,i,large,hd){
 }
 function photo(i,large=false,hd=true){
  const m=model(i),file=file20(i)
- const mini=!paleTops.has(m)&&!large&&hd&&typeof ready17!=='undefined'&&ready17.has(i)
+ const claro=hd&&claro34(i)
+ const mini=!claro&&!paleTops.has(m)&&!large&&hd&&typeof ready17!=='undefined'&&ready17.has(i)
  const cached=(large?fullPhotos:fabricCache).get(i+':'+hd)
  const src=mini?'mini/'+i+'.webp':cached||((hd?'hd/':'')+file)
- const attrs=large?'class="enlarge" ':'loading="eager" decoding="async" '
- const load=mini||cached||original20(i)?'':'onload="recolor(this,'+i+','+large+','+hd+')" '
+ const attrs=(large||claro?'class="'+[large&&'enlarge',claro&&'claro34'].filter(Boolean).join(' ')+'" ':'')+(large?'':'loading="eager" decoding="async" ')
+ const load=mini||cached||!claro&&original20(i)?'':'onload="recolor(this,'+i+','+large+','+hd+')" '
  return '<img '+attrs+'alt="'+info(i)+'" '+load+'onerror="recover17(this,'+i+','+large+','+hd+')" src="'+src+'">'
 }
 function recover17(el,i,large,hd){
