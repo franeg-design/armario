@@ -211,7 +211,7 @@ function byModel(m){const id=active[m];return style18[m][db[id].c]<7?quick16[m][
 const colorsFor=i=>families[model(i)]
 const ids=(x=look)=>order.map(s=>x[s]).filter(i=>db[i]),fmt=n=>n.toFixed(1).replace('.',','),info=i=>db[i].n+' · '+colors[db[i].c],pic=i=>photo(i),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function msg(t){$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2400)}
-function show(t,b){modal.innerHTML='<div class="line"><h2>'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function show(t,b){modal.innerHTML='<div class="line"><h2>'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;enlazar31(modal);if(!modal.open)modal.showModal();modal.scrollTop=0}
 function profile(){show('Tu perfil',lineaMedidas()+'<p>La valoración favorece colores profundos y fríos cerca de la cara, prendas de largo contenido, pantalones rectos o ligeramente estrechados y calzado de volumen moderado.</p>'+panelPerfil()+
 '<section class="perfil29"><h3>Ayuda</h3><details><summary>Cómo usar el combinador</summary><ul><li><b>Añadir.</b> Toca una foto del catálogo para ver su ficha o «Añadir al conjunto» para llevarla directamente. Un traje sustituye a la chaqueta y al pantalón.</li><li><b>Colores.</b> Cambia las muestras bajo cada foto para probar otros tonos. Van de mayor a menor afinidad contigo y en los empates sale primero el más versátil.</li><li><b>Variar.</b> Propone conjuntos ordenados por nota y alterna prendas en los empates. En Catálogo usa el color activo de cada modelo y en Mi armario compara todos los que hayas marcado. Toca el contador para saltar a otra propuesta.</li><li><b>Fijar.</b> Abre una pieza de tu conjunto y pulsa «Fijar al variar» para conservarla.</li><li><b>Completar.</b> Mantiene tu selección, los complementos y las capas extra, y elige la mejor opción aunque no alcance el mínimo.</li><li><b>Tu conjunto.</b> Los dos iconos cambian la vista. Toca una pieza para saber por qué su color es dominante, secundario o de acento, para ampliarla o para retirarla.</li></ul></details><details><summary>Qué significan las notas y las imágenes</summary><p>La nota expresa un criterio de estilo. No predice la talla, la caída ni el ajuste real. La paleta es provisional.</p><p>Las imágenes del catálogo se generaron con IA y los colores son simulaciones orientativas. Las referencias externas se consultan por separado.</p></details></section>')}
 function swatches(m,selected){
@@ -821,4 +821,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();guia30()
 
-init19()
+init19();initGlosario31()

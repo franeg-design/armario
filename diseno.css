@@ -251,3 +251,46 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .perfil29{border-bottom:0}
 #buy9{border-radius:12px}
 @media(max-width:650px){.enlaces31{gap:0 2px}.tools8 .enlaces31 button{font-size:12.5px;padding:7px 4px}.settings{justify-content:space-between;gap:2px 6px}.settings .extras{gap:4px}}
+
+/* Glosario */
+#glosario31{scroll-margin-top:72px}
+#glosario31 .search{position:static;width:100%;max-width:520px;margin:18px 0 12px;padding:11px 14px;gap:10px}
+#lista31 details{border-bottom:1px solid #d5dad3}
+#lista31 summary{padding:15px 0;cursor:pointer;font-weight:600}
+#lista31 summary small{margin-left:6px;font-weight:400;font-size:13px}
+.terminos31{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding:4px 0 20px}
+.termino31{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid #e4e6de;border-radius:16px;background:white;scroll-margin-top:80px}
+.termino31>div:last-child{flex:1;min-width:0}
+#guide8 .termino31 p{margin:5px 0 0;font-size:14px;line-height:1.5}
+.visual31{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.termino31 .visual31{flex:0 0 96px}
+.termino31 .visual31 img{width:46px;height:62px;object-fit:contain}
+.termino31 .visual31 img:only-child{width:92px;height:92px}
+.dibujo31{display:block;width:100%;height:auto;stroke-width:1.2}
+.dibujo31 .tela31{fill:#edf2f7;stroke:#8fa0ab}
+.dibujo31 .ala31{fill:#d5e3f2;stroke:#1d4037;stroke-width:1.6}
+.dibujo31 .fondo31{fill:#b8c9db;stroke:#8fa0ab}
+.dibujo31 .linea31{stroke:#a9b6bf;fill:none}
+.dibujo31 .boton31{fill:white;stroke:#5c6d72;stroke-width:1}
+.dibujo31 .cota31{stroke:#a5571f;stroke-width:1.6;fill:none}
+.dibujo31 .zapato31{fill:#56392c;stroke:none}
+.dibujo31 .num31{fill:#1d483c;stroke:none}
+.dibujo31 text{fill:#79391d;stroke:none;font:600 8px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-anchor:middle}
+.dibujo31 .num31+text{fill:white}
+.pie31{flex-basis:100%;text-align:center;line-height:1.35}
+#guide8 .termino31 .pie31{font-size:11px}
+.muestra31{display:block;width:64px;height:64px;border-radius:16px;box-shadow:inset 0 0 0 1px #0002}
+.palabra31{cursor:pointer;text-decoration:underline dotted #4f7c6d;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.palabra31:hover{background:#e3ece5}
+.palabra31:focus-visible{outline:3px solid #977039;outline-offset:2px}
+#glosa31{width:min(440px,92vw);padding-top:0}
+#glosa31>.line{position:sticky;top:0;gap:12px;padding:16px 0 10px;background:#fdfcf9}
+#glosa31>.line h2{font-size:24px}
+#glosa31>.line button{flex:none;min-width:44px;min-height:44px}
+#glosa31 .visual31{padding:14px;border:1px solid #e7e5dc;border-radius:16px;background:white}
+#glosa31 .visual31 img{width:46%;max-width:150px;height:150px;object-fit:contain}
+#glosa31 .dibujo31{max-width:250px}
+#glosa31 p{font-size:16px}
+.tira31{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:2px 0 14px;max-width:820px}
+.tira31 button{padding:10px 8px;border:1px solid #e4e6de;border-radius:14px;background:white;font-size:13px;line-height:1.3}
+.tira31 span{display:block;margin-top:6px}
