@@ -4,7 +4,7 @@ Azul marino|19273e|A|f|9.5|9.5|8|9|0,3|Mi primera opción entre los azules. Enma
 Verde botella|193f33|V|n|9.5|7.5|6|7.5|0,8|Un verde profundo y fácil de combinar. Prueba un polo con chino gris.
 Gris medio|848489|N|n|8|9.5|6.5|9|0,1|Puede quedar plano junto al rostro. Deja asomar una camiseta blanca.
 Azul petróleo|125563|A|f|9|7.5|5.5|7|8,0|El matiz azulado aporta profundidad. Úsalo en un jersey sobre camisa blanca.
-Burdeos|742036|R|f|8.5|8|8.5|9|8,1|El burdeos es más discreto que el rojo vivo. Me gusta en bufanda o punto fino.
+Burdeos|742036|R|f|8|8|8.5|9|8,1|El burdeos es más discreto que el rojo vivo. Me gusta en bufanda o punto fino.
 Negro|191919|N|n|9|9.5|10|9|0,3|Mejor en acabado mate. Si endurece el rostro, abre el cuello con blanco. En Chelsea prolonga un pantalón oscuro.
 Azul hielo|bfd3eb|A|f|8.5|7.5|4|7.5|1,8|Aporta luz fría con menos contraste que el blanco. Ideal bajo americana marino.
 Antracita|404044|N|f|8.5|9.5|8|9|5,7|También llamado gris marengo. Suaviza el contraste del negro.
