@@ -142,9 +142,31 @@ function mobileView(board){
  $('browse11').setAttribute('aria-pressed',String(!board))
  $('look11').setAttribute('aria-pressed',String(board))
 }
-function compare11(a,b){
- show('Comparar junto al rostro','<div class="grades11">'+[a,b].map(i=>'<div><div class="band11" style="background:'+hex[i]+'"></div><b>'+colors[i]+'</b>'+num11(tintas[i].near)+' / 10<br><button class="link" onclick="toneDetails('+i+')">Probar tono</button></div>').join('')+'</div>'+[a,b].map(i=>'<p><b>'+colors[i]+' · '+origen23(i)+'</b><br>'+consejo23(i)+'</p>').join(''))
+// Comparador de dos tonos junto al rostro. Empieza con la primera pareja de ejemplo.
+const parejas36=[[2,11,'Botella u oliva'],[8,70,'Antracita o marengo lavado'],[27,0,'Azul cielo o blanco'],[66,12,'Chocolate oscuro o clásico']]
+let pareja36=parejas36[0].slice(0,2)
+function opciones36(lado){
+ const orden=tintas.map((c,i)=>i).sort((a,b)=>tintas[a].name.localeCompare(tintas[b].name,'es'))
+ const lista=l=>l.map(i=>'<option value="'+i+'"'+(i===pareja36[lado]?' selected':'')+(i===pareja36[1-lado]?' disabled':'')+'>'+tintas[i].name+'</option>').join('')
+ const vistos=orden.filter(i=>fotos23[i])
+ return vistos.length?'<optgroup label="Probados en foto">'+lista(vistos)+'</optgroup><optgroup label="Estimados">'+lista(orden.filter(i=>!fotos23[i]))+'</optgroup>':lista(orden)
 }
+function veredicto36(){
+ const [a,b]=[...pareja36].sort((x,y)=>tintas[y].near-tintas[x].near),d=tintas[a].near-tintas[b].near
+ const nota=!d?'<b>Empatan.</b> Elige el que mejor combine con el resto del conjunto.':d<=.5?'<b>'+tintas[a].name+'</b>, por muy poco.':'<b>'+tintas[a].name+'</b> sale mejor cerca de la cara.'
+ const sin=pareja36.filter(i=>!fotos23[i])
+ if(!Object.keys(fotos23).length)return nota
+ return nota+' '+(!sin.length?'Has probado los dos en foto'+(pareja36.some(i=>origen23(i).includes('provisional'))?', aunque alguna foto es provisional.':'.'):sin.length===2?'Ninguno está probado en foto, así que es una estimación.':'Solo has probado en foto '+tintas[pareja36.find(i=>fotos23[i])].name.toLowerCase()+'. La otra nota es estimada.')
+}
+function pintarComparador36(){
+ $('comparador36').innerHTML='<div class="eyebrow">Comparador</div><h3>¿Dudas entre dos colores?</h3><div class="texto36">Elige dos y mira cuál te conviene más cerca de la cara, en una camisa, un jersey o una chaqueta.</div><div class="pareja36">'+
+ pareja36.map((i,lado)=>'<div><select id="tono36'+lado+'" aria-label="'+(lado?'Segundo':'Primer')+' color" onchange="elegirTono36('+lado+',+this.value)">'+opciones36(lado)+'</select><button class="muestra36" style="background:'+tintas[i].hex+'" onclick="verTono36('+i+')" aria-label="Ver la ficha de '+tintas[i].name+'"></button><div class="nota36"><strong>'+num11(tintas[i].near)+'</strong><small class="'+(fotos23[i]?'seen23':'')+'">'+origen23(i)+'</small></div><div class="texto36">'+consejo23(i)+'</div></div>').join('')+
+ '</div><div class="veredicto36" aria-live="polite">'+veredicto36()+'</div><small>Ejemplos de tonos que se confunden</small><div class="ejemplos36">'+parejas36.map(([a,b,n],k)=>'<button onclick="ejemplo36('+k+')" aria-pressed="'+(pareja36.includes(a)&&pareja36.includes(b))+'"><i style="background:'+tintas[a].hex+'"></i><i style="background:'+tintas[b].hex+'"></i>'+n+'</button>').join('')+'</div>'
+}
+function elegirTono36(lado,i){pareja36[lado]=i;pintarComparador36();$('tono36'+lado).focus({preventScroll:true})}
+function ejemplo36(k){pareja36=parejas36[k].slice(0,2);pintarComparador36();document.querySelectorAll('.ejemplos36 button')[k].focus({preventScroll:true})}
+// La ficha se abre en «Junto al rostro», que es lo que se está comparando.
+function verTono36(i){$('area11').value='near';paintPalette();toneDetails(i)}
 
 function alias22(c){
  return ([12,53,54,55,57,66,67,68,69].includes(c)?'marrón marrones brown ':'')+({8:'marengo gris marengo',27:'azul celeste',31:'azul vaquero claro',34:'azul acero',23:'gris azulado oscuro',70:'gris marengo lavado',13:'vaquero oscuro',54:'café expreso',66:'marrón oscuro',67:'marrón grisáceo',68:'gris topo oscuro',69:'cuero'}[c]||'')
