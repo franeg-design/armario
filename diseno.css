@@ -457,6 +457,7 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .opciones35 b{font-size:15px;font-weight:600;line-height:1.3}.opciones35 small{color:#1f6a48;font-weight:600}
 #guide8 .notas35 h5{margin:20px 0 8px;padding-top:16px;border-top:1px solid #dcd7c9;font-size:15px;font-weight:600}
 .prendas35{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,165px),1fr));gap:12px}
+.plan35 .prendas35{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .prendas35 button{padding:10px;text-align:left;border:1px solid #e4e6de;border-radius:16px;background:white;display:flex;flex-direction:column}
 .prendas35 b{font-size:14px;font-weight:600;line-height:1.3;margin:8px 0 3px}
 .prendas35 .mia35{color:#1f6a48;font-weight:600}
@@ -503,7 +504,7 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .guante35 b{font:26px Georgia}
 #guide8 .guante35 p{margin:4px 0 0;font-size:14px;line-height:1.45}
 @media(max-width:1150px){.monturas35{grid-template-columns:repeat(4,minmax(0,1fr))}.bolsos35{grid-template-columns:repeat(3,minmax(0,1fr))}.basicos35{grid-template-columns:repeat(3,minmax(0,1fr))}.prendas35.mini35{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:850px){.opciones35{grid-template-columns:repeat(2,minmax(0,1fr))}.espejo35,.probador35,.plan35,.cuida35,.perfume35{grid-template-columns:minmax(0,1fr);gap:18px}.cara35 .dibujo33{max-height:320px}.cuida35>.foto35{max-width:280px}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.plan35 .prendas35{grid-template-columns:1fr 1fr}.opciones35{grid-template-columns:repeat(2,minmax(0,1fr))}.espejo35,.probador35,.plan35,.cuida35,.perfume35{grid-template-columns:minmax(0,1fr);gap:18px}.cara35 .dibujo33{max-height:320px}.cuida35>.foto35{max-width:280px}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .basicos35,.bolsos35,.monturas35{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tres35{grid-template-columns:minmax(0,1fr)}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -577,7 +578,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .barra-perchas39 svg{width:62px;margin:-11px 0 -9px;stroke:#8a6a3a;stroke-width:1.8;fill:none;position:relative}
 .barra-perchas39 em{padding:60px 0;color:#5a6b64;text-align:center;text-wrap:balance}
 .visual39 img,#inicio39 .visual39 img.enlarge{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:none;mix-blend-mode:multiply}
-.suelo39{justify-self:center;width:138px;margin-top:-14px}
+.suelo39{justify-self:center;display:flex;align-items:flex-end;gap:14px;margin-top:-14px}
+.zapato39{flex:none;width:138px}
+.detalles39{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,58px);grid-auto-columns:58px;gap:4px 8px;padding-bottom:10px}
+.detalles39.pocos39{grid-template-rows:74px;grid-auto-columns:74px;padding-bottom:16px}
+.suelo39:has(.detalles39){justify-self:start;margin-left:clamp(12px,8%,44px)}
 .nota39{position:absolute;right:16px;bottom:8px;text-align:right}
 .nota39 b{display:block;font:normal 40px/1 Georgia;color:var(--ink)}
 .h39-probador .texto39{border-top:1px solid #ddd5c3}
@@ -721,6 +726,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
  .campo39{font-size:16px;min-height:52px;padding-inline:16px}
  .hola39 .chips35{flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;scrollbar-width:none}.hola39 .chips35 button{flex:none}
  .mueble39{grid-template-columns:minmax(0,1fr);grid-template-areas:"probador" "colores" "ponerme" "llevarlo" "cara" "cuidar" "glosario";padding:9px;gap:8px;border-radius:18px}
+ .suelo39{gap:6px;margin-top:4px}.zapato39{width:92px}.nota39 b{font-size:32px}.detalles39{grid-template-rows:repeat(2,38px);grid-auto-columns:38px;gap:4px}.detalles39.pocos39{grid-template-rows:56px;grid-auto-columns:56px}
  .hueco39:not(.h39-probador){display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center}
  .hueco39:not(.h39-probador) .visual39{min-height:0;padding:12px 0 12px 12px}
  .texto39 h2{font-size:21px}.texto39{padding:12px 14px}

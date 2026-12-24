@@ -266,7 +266,13 @@ const formulas30=[
  ['Noche de verano',4,2,[[0,85,7],[1,114,10],[2,62,12],[3,103,1]],'Lino sobre lino con dos intensidades muy distintas. El mocasín oscuro ancla los tonos claros.',['verano','separados']]
 ]
 let ocasion20=null
-const conjunto30=n=>{const x=Array(14).fill(null);for(const [k,m,c] of formulas30[n][3])x[k]=tintID(m,c);return x}
+// Cinturón a juego con el calzado. Con zapatillas o calzado de verano basta uno trenzado y discreto.
+function conCinturon40(x){
+ const s=model(x[2]),c=db[x[2]].c
+ if(x[4]==null)x[4]=!piel30.concat(117).includes(s)?tintID(126,12):black22.includes(c)?tintID(71,6):tintID(70,families[70].some(i=>db[i].c===c)?c:12)
+ return x
+}
+const conjunto30=n=>{const x=Array(14).fill(null);for(const [k,m,c] of formulas30[n][3])x[k]=tintID(m,c);return conCinturon40(x)}
 const probar30=n=>ponerConjunto30(conjunto30(n),formulas30[n][1],formulas30[n][2])
 function ponerConjunto30(x,plan,estacion){
  if(homeOnly&&ids(x).some(i=>!owned.has(i))){homeOnly=false;put('homeOnly',false);msg('Conjunto abierto en Catálogo. Incluye prendas que no tienes marcadas.');filter(0)}

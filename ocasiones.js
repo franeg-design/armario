@@ -178,19 +178,19 @@ let plan35='cena',tiempo35='templado',lluvia35=false,opcion35=0
 function piezas35(plan,tiempo,lluvia,n=0){
  const x=Array(14).fill(null)
  for(const [k,m,c] of planes35[plan][2][tiempo][n][1])x[k]=tintID(m,c)
- if(!lluvia)return x
+ if(!lluvia)return conCinturon40(x)
  const s=model(x[2]),formal=suit(x[3])||blazer30.includes(model(x[3]))
  if([61,64,125].includes(s)||[62,124].includes(s)&&tiempo!=='calor')x[2]=tintID(69,12)
  else if([62,124].includes(s))x[2]=tintID(model(x[0])===16?69:65,12)
  else if(s===118)x[2]=tintID(60,0)
  if(formal)x[10]=tintID(110,1)
  else x[3]=tiempo==='frio'?tintID(planes35[plan][1]===6||planes35[plan][1]===7?59:110,1):tintID(planes35[plan][1]===5||[2,4].includes(planes35[plan][1])&&tiempo!=='calor'?110:81,1)
- return x
+ return conCinturon40(x)
 }
 function elegirPlan35(k){plan35=k;opcion35=0;pintarOcasion35()}
 function elegirTiempo35(k){tiempo35=k;opcion35=0;pintarOcasion35()}
 function elegirOpcion35(n){opcion35=n;pintarOcasion35();$('ocasion35').querySelector('.opciones35 [aria-pressed=true]').focus({preventScroll:true})}
-const orden35=x=>[10,3,0,9,11,13,1,2].map(k=>x[k]).filter(i=>i!=null)
+const orden35=x=>[10,3,0,9,11,13,1,4,2].map(k=>x[k]).filter(i=>i!=null)
 function pintarOcasion35(){
  const [plan,,,si,no,truco,f]=planes35[plan35],opciones=planes35[plan35][2][tiempo35],[nombre,,porque]=opciones[opcion35],piezas=n=>orden35(piezas35(plan35,tiempo35,lluvia35,n))
  repintar35('ocasion35','<p class="paso35">1. Elige el plan</p>'+chips35(Object.entries(planes35).map(([k,v])=>[k,v[0]]),plan35,'elegirPlan35')+'<p class="paso35">2. ¿Qué tiempo hace?</p><div class="line tiempo35">'+chips35(Object.entries(tiempos35).map(([k,v])=>[k,v[0]]),tiempo35,'elegirTiempo35')+'<label class="extras"><input type="checkbox" '+(lluvia35?'checked':'')+' onchange="lluvia35=this.checked;pintarOcasion35()"> Llueve</label></div>'+
@@ -198,7 +198,7 @@ function pintarOcasion35(){
   const x=piezas(n),mias=x.filter(i=>owned.has(i)).length
   return '<button aria-pressed="'+(n===opcion35)+'" onclick="elegirOpcion35('+n+')"><span class="fotos30">'+x.filter(i=>slot(i)<=3).map(i=>photo(i)).join('')+'</span><b>'+t+'</b>'+(mias?'<small>Tienes '+mias+' de '+x.length+'</small>':'')+'</button>'
  }).join('')+'</div>'+
- '<div class="plan35"><div class="prendas35">'+piezas(opcion35).map(i=>'<button onclick="detail('+i+')"><span class="foto35">'+photo(i)+'</span><b>'+label(i)+'</b>'+chip12(i)+(owned.has(i)?'<small class="mia35">✓ La tienes</small>':'')+'</button>').join('')+'</div>'+
+ '<div class="plan35"><div class="prendas35" style="--n:'+([,,,,4,5,3,4,4][piezas(opcion35).length]||4)+'">'+piezas(opcion35).map(i=>'<button onclick="detail('+i+')"><span class="foto35">'+photo(i)+'</span><b>'+label(i)+'</b>'+chip12(i)+(owned.has(i)?'<small class="mia35">✓ La tienes</small>':'')+'</button>').join('')+'</div>'+
  '<div class="notas35"><h4>'+nombre+'</h4><p>'+porque+'</p>'+(lluvia35?'<p><b>Con lluvia.</b> Deja en casa el ante. Lleva piel lisa, una capa que repela el agua y paraguas oscuro.</p>':'')+'<button class="main full" onclick="probarPlan35()">Probar este conjunto</button><h5>'+plan+', en general</h5><p><b class="si35">✓ Suma.</b> '+si.join('. ')+'.</p><p><b class="no35">✕ Resta.</b> '+no.join('. ')+'.</p><p><b>El detalle.</b> '+truco+'</p>'+mio35('ocasion.'+plan35)+enlaces35(f)+'</div></div>')
 }
 function probarPlan35(){

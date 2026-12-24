@@ -71,8 +71,8 @@ const etiqueta39=(t,i)=>'<span class="colgante39"><svg viewBox="0 0 32 32">'+i+'
 const mejores39=()=>tintas.map((t,i)=>i).sort((a,b)=>tintas[b].near-tintas[a].near||a-b).filter((c,n,a)=>a.findIndex(v=>family(v)===family(c))===n).slice(0,6)
 const visuales39={
  probador:()=>{
-  const x=[10,3,0,1].map(k=>look[k]).filter(i=>db[i]),z=look[2],r=score(look)
-  return '<div class="barra-perchas39">'+(x.length?x.map(i=>'<span><svg viewBox="0 0 40 26"><path d="M20 14V9a4 4 0 1 0-4-4M20 14 3 25M20 14 37 25"/></svg>'+photo(i,true)+'</span>').join(''):'<em>'+(homeOnly&&!owned.size?'Aún no has marcado prendas tuyas. Ábrelo y toca «La tengo» en el catálogo.':'Tu conjunto está vacío. Empieza por una prenda.')+'</em>')+'</div>'+(db[z]?'<div class="suelo39">'+photo(z,true)+'</div>':'')+(r.total?'<div class="nota39"><b>'+fmt(r.total)+'</b><small>'+(r.complete?'tu conjunto':'parcial')+'</small></div>':'')
+  const de=a=>a.map(k=>look[k]).filter(i=>db[i]),x=de([10,3,0,9,1]),z=look[2],extras=de([4,11,7,12,5,6,8,13]),r=score(look)
+  return '<div class="barra-perchas39">'+(x.length?x.map(i=>'<span><svg viewBox="0 0 40 26"><path d="M20 14V9a4 4 0 1 0-4-4M20 14 3 25M20 14 37 25"/></svg>'+photo(i,true)+'</span>').join(''):'<em>'+(homeOnly&&!owned.size?'Aún no has marcado prendas tuyas. Ábrelo y toca «La tengo» en el catálogo.':'Tu conjunto está vacío. Empieza por una prenda.')+'</em>')+'</div>'+(db[z]||extras.length?'<div class="suelo39">'+(db[z]?'<div class="zapato39">'+photo(z,true)+'</div>':'')+(extras.length?'<div class="detalles39'+(extras.length<3?' pocos39':'')+'">'+extras.map(i=>photo(i,true)).join('')+'</div>':'')+'</div>':'')+(r.total?'<div class="nota39"><b>'+fmt(r.total)+'</b><small>'+(r.complete?'tu conjunto':'parcial')+'</small></div>':'')
  },
  colores:()=>'<div class="pila39">'+mejores39().map(c=>'<i style="background-color:'+tintas[c].hex+'"></i>').join('')+'</div>',
  ponerme:()=>'<div class="colgantes39">'+etiqueta39('Boda','<path d="M6 8 16 13 26 8V22L16 17 6 22Z"/>')+etiqueta39('Cena','<path d="M11 4V12a3 3 0 0 0 6 0V4M14 4V28M23 28V4q-4 4-4 12h4"/>')+etiqueta39('Trabajo','<path d="M4 10h24v16H4zM12 10V6h8v4M4 17h24"/>')+'</div>',
