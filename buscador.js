@@ -1,5 +1,5 @@
 // Buscador único. Recorre las hojas, el glosario, los colores y el catálogo, y lleva al punto exacto.
-const vacias39=new Set('a al como con cual cuales cuando de del dos el ella en entre es esta este esto hay hacer la las le lo los llevar me mi mis muy no o para pero poner ponerme por puedo puede pueden que se ser si sobre son su tener tiene tienen tengo tienes tu un una uno unos unas va van vale y ya yo hago pongo pone usar uso quiero saber mismo misma ir igual iguales encima tan mas mejor cosa cosas tambien vez bien mal'.split(' '))
+const vacias39=new Set('a al como con cual cuales cuando de del dos el ella en entre es esta este esto hay hacer la las le lo los llevar me mi mis muy no o para pero poner ponerme por puedo puede pueden que se ser si sobre son su tener tiene tienen tengo tienes tu un una uno unos unas va van vale y ya yo hago pongo pone usar uso quiero saber oye irian iria tal digo queda quedan quedaria voy mismo misma ir igual iguales encima tan mas mejor cosa cosas tambien vez bien mal'.split(' '))
 // Otras formas de decir lo mismo.
 const iguales39={jeans:'vaquero',jean:'vaquero',tejano:'vaquero',denim:'vaquero',blazer:'americana',celeste:'cielo',sueter:'jersey',jersei:'jersey',pullover:'jersey',deportiva:'zapatilla',tenis:'zapatilla',sneaker:'zapatilla',playera:'camiseta',gayumbo:'calzoncillo',calzon:'calzoncillo',colonia:'perfume',mezclar:'combinar',combinar:'mezclar',pegar:'mezclar',entierro:'funeral',tanatorio:'funeral',curro:'trabajo',oficina:'trabajo',curriculo:'reunion',entrevista:'reunion',peluqueria:'pelo',peinado:'pelo',lentes:'gafas',anteojos:'gafas',zapato:'calzado',lavadora:'lavar',limpiar:'lavar',encoger:'secadora',correa:'cinturon',chubasquero:'gabardina',plumas:'acolchado',plumifero:'acolchado',tamano:'talla',medida:'talla',modista:'sastre',marengo:'antracita',granate:'burdeos',cafe:'marron',crema:'crudo'}
 // Palabras con las que se puede preguntar por cada regla, aunque su texto no las use.
@@ -116,26 +116,28 @@ function pintarHallados39(){
  const q=$('texto39').value.trim(),caja=$('hallados39')
  vistos39=[]
  if(q.length<2){
-  caja.innerHTML='<div class="eyebrow">Por ejemplo</div><div class="chips35">'+buscados39.concat('Marrón con negro','Botones de la americana','Gafas de sol').map(t=>'<button onclick="abrirBuscador39(\''+t+'\')">'+t+'</button>').join('')+'</div><div class="eyebrow">O ve a un apartado</div><div class="sitios39">'+Object.entries(lugares39).map(([k,l])=>'<a href="#/'+k+'">'+icono39(k)+'<b>'+l.nombre+'</b></a>').join('')+'</div>'
+  caja.innerHTML='<div class="eyebrow">Pregunta por lo que llevas en el Probador</div><div class="chips35">'+preguntas42.map(t=>'<button onclick="abrirBuscador39(\''+t+'\')">'+t+'</button>').join('')+'</div><div class="eyebrow">O busca cualquier otra cosa</div><div class="chips35">'+buscados39.concat('Marrón con negro','Botones de la americana','Gafas de sol').map(t=>'<button onclick="abrirBuscador39(\''+t+'\')">'+t+'</button>').join('')+'</div><div class="eyebrow">Ve a un apartado</div><div class="sitios39">'+Object.entries(lugares39).map(([k,l])=>'<a href="#/'+k+'">'+icono39(k)+'<b>'+l.nombre+'</b></a>').join('')+'</div>'
   return
  }
- const r=hallar39(q),m=(t,n,titulo)=>marcar39(t,r.raices,n,titulo)
- const consejos=mas39?r.consejos:r.consejos.slice(0,6)
+ const p=preguntar42(q),r=hallar39(p?.buscar||q),m=(t,n,titulo)=>marcar39(t,r.raices,n,titulo)
+ // Tras una respuesta, los consejos escritos quedan debajo para ampliar.
+ const frase=p?.buscar&&!p.sola,consejos=mas39?r.consejos:r.consejos.slice(0,p?.buscar?3:6)
  const partes={
-  consejos:consejos.length?'<div class="eyebrow">Consejos</div>'+consejos.map(({f})=>boton39(f,'<small>'+f.donde+'</small><b>'+m(f.titulo)+'</b>'+(f.texto?'<span>'+m(f.texto,150,f.titulo)+'</span>':''),'hallado39')).join('')+(r.consejos.length>consejos.length?'<button class="second full" onclick="mas39=true;pintarHallados39()">Ver '+(r.consejos.length-consejos.length)+' más</button>':''):'',
-  palabras:r.palabras.length?'<div class="eyebrow">Qué significa</div>'+r.palabras.map(({f})=>boton39(f,'<b>'+m(f.titulo)+'</b><span>'+m(f.texto,150)+'</span>','hallado39 palabra39')).join(''):'',
-  prendas:r.prendas.length?'<div class="eyebrow">Prendas</div><div class="fila39">'+r.prendas.map(({f})=>boton39(f,'<span class="foto35">'+photo(f.i)+'</span><b>'+f.titulo+'</b><small>'+colors[db[f.i].c]+'</small>','prenda39')).join('')+'</div>':'',
-  colores:r.colores.length?'<div class="eyebrow">Colores</div><div class="fila39 tonos39">'+r.colores.map(({f})=>boton39(f,'<i style="background:'+tintas[f.c].hex+'"></i>'+f.titulo,'')).join('')+'</div>':''
+  consejos:consejos.length?'<div class="eyebrow">'+(p?.buscar?'Para saber más':'Consejos')+'</div>'+consejos.map(({f})=>boton39(f,'<small>'+f.donde+'</small><b>'+m(f.titulo)+'</b>'+(f.texto?'<span>'+m(f.texto,150,f.titulo)+'</span>':''),'hallado39')).join('')+(r.consejos.length>consejos.length?'<button class="second full" onclick="mas39=true;pintarHallados39()">Ver '+(r.consejos.length-consejos.length)+' más</button>':''):'',
+  palabras:r.palabras.length&&!frase?'<div class="eyebrow">Qué significa</div>'+r.palabras.map(({f})=>boton39(f,'<b>'+m(f.titulo)+'</b><span>'+m(f.texto,150)+'</span>','hallado39 palabra39')).join(''):'',
+  prendas:r.prendas.length&&!frase?'<div class="eyebrow">Prendas</div><div class="fila39">'+r.prendas.map(({f})=>boton39(f,'<span class="foto35">'+photo(f.i)+'</span><b>'+f.titulo+'</b><small>'+colors[db[f.i].c]+'</small>','prenda39')).join('')+'</div>':'',
+  colores:r.colores.length&&!frase?'<div class="eyebrow">Colores</div><div class="fila39 tonos39">'+r.colores.map(({f})=>boton39(f,'<i style="background:'+tintas[f.c].hex+'"></i>'+f.titulo,'')).join('')+'</div>':''
  }
  const izquierda=r.primeroPalabra?partes.palabras+partes.consejos:partes.consejos+partes.palabras,derecha=partes.prendas+partes.colores
- caja.innerHTML=izquierda+derecha?(r.completa?'':'<p class="casi39">No hay nada con todas esas palabras. Esto es lo más parecido.</p>')+'<div class="columnas39'+(izquierda&&derecha?'':' una39')+'">'+(izquierda&&'<div>'+izquierda+'</div>')+(derecha&&'<div>'+derecha+'</div>')+'</div>':'<p>No encuentro nada con «'+escapar(q)+'». Prueba con una prenda, un color o una ocasión.</p>'
+ if(p?.general){caja.innerHTML=p.html;return}
+ caja.innerHTML=(p?.html||'')+(izquierda+derecha?(r.completa||p&&!p.perdida?'':'<p class="casi39">No hay nada con todas esas palabras. Esto es lo más parecido.</p>')+'<div class="columnas39'+(izquierda&&derecha?'':' una39')+'">'+(izquierda&&'<div>'+izquierda+'</div>')+(derecha&&'<div>'+derecha+'</div>')+'</div>':'<p>No encuentro nada con «'+escapar(q)+'». Prueba con una prenda, un color o una ocasión.</p>')
 }
 function abrirBuscador39(texto=''){
  const d=$('buscador39')
- if(!d.innerHTML)d.innerHTML='<div class="cabecera-b39"><label class="campo39"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="texto39" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca una duda, prenda o color" aria-label="Buscar en toda la aplicación" oninput="mas39=false;pintarHallados39()" onkeydown="if(event.key===\'Enter\')this.blur()"></label><button aria-label="Cerrar" onclick="$(\'buscador39\').close()">✕</button></div><div id="hallados39" aria-live="polite"></div>'
+ if(!d.innerHTML)d.innerHTML='<div class="cabecera-b39"><label class="campo39"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="texto39" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca o pregunta algo" aria-label="Buscar en toda la aplicación" oninput="mas39=false;pintarHallados39()" onkeydown="if(event.key===\'Enter\')this.blur()"></label><button aria-label="Cerrar" onclick="$(\'buscador39\').close()">✕</button></div><div id="hallados39" aria-live="polite"></div>'
  mas39=false
  if(modal.open)modal.close()
- if(!d.open)d.showModal()
+ if(!d.open){antes42=null;d.showModal()}
  $('texto39').value=texto
  pintarHallados39();d.scrollTop=0
  texto?$('texto39').blur():$('texto39').focus()

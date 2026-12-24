@@ -2,7 +2,7 @@
 
 Combinador de ropa y guía de estilo: probador con catálogo, capas y valoración, y consejos repartidos en apartados con un buscador común.
 
-`lugares.js` define los apartados y sus hojas. `buscador.js` indexa todo el contenido al abrirse.
+`lugares.js` define los apartados y sus hojas. `buscador.js` indexa todo el contenido al abrirse. `preguntar.js` responde ahí mismo a preguntas como «¿qué calcetines van con esto?» según el conjunto del Probador, con las mismas reglas y sin servicios externos.
 
 Es una aplicación estática sin compilación. Para probarla en local, sirve la carpeta con cualquier servidor HTTP, por ejemplo `python3 -m http.server`.
 
