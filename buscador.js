@@ -40,7 +40,7 @@ function crearIndice39(){
  }
  // Contenido que cambia según lo que se elige.
  looks19.forEach((a,n)=>mete('consejo',/^cuello/i.test(a[0])?a[0]:'Cuello con '+a[0].toLowerCase(),'camisa cuello puntas botones',[a[2],...a.slice(3,7)].map(t=>t.replace(/<[^>]*>/g,'').replace(/\.$/,'')).join('. ')+'.',camino('cuellos'),()=>{card19(n);goGuide('advice19')}))
- for(const [k,v] of Object.entries(planes35))mete('consejo',v[0],'ocasion plan conjunto ropa','Suma: '+v[3].join('. ')+'. Resta: '+v[4].join('. ')+'. '+v[5],camino('plan'),()=>{elegirPlan35(k);ir35('looks')})
+ for(const [k,v] of Object.entries(planes35))mete('consejo',v[0],'ocasion plan conjunto ropa','Suma: '+v[3].join('. ')+'. Resta: '+v[4].join('. ')+'. '+v[5]+' Conjuntos: '+[...new Set(Object.values(v[2]).flat().map(o=>o[0]))].join(', ')+'.',camino('plan'),()=>{elegirPlan35(k);ir35('looks')})
  for(const [k,v] of Object.entries(cuidados35))mete('consejo','Cuidar '+v[0].toLowerCase(),'lavar secar planchar guardar limpiar cuidado','Cada cuánto: '+v[3]+' Lavar: '+v[4]+' Planchar: '+v[6]+' '+v[8],camino('cuidado'),()=>{elegirCuidado35(k);ir35('prendas')})
  for(const [t,x] of manchas35)mete('consejo','Mancha de '+t.toLowerCase(),'manchas quitar',x,camino('cuidado'),()=>ir35('manchas'))
  for(const [k,v] of Object.entries(monturas35))mete('consejo','Gafas · '+v[0],'montura gafas',v[2]+' '+v[3],camino('gafas'),()=>{verGafa35(k);ir35('probador')})

@@ -1,81 +1,210 @@
-// Ocasiones. Cada conjunto es [posición, modelo, color] y se comprueba con las mismas reglas que el resto de la aplicación.
+// Ocasiones. Cuatro conjuntos por plan y tiempo: nombre, piezas [posición, modelo, color], porqué y, si no es la del plan, la ocasión con la que se puntúa.
 const tiempos35={calor:['Calor',2],templado:['Templado',3],frio:['Frío',4]}
 // Nombre, ocasión que puntúa, conjuntos, lo que suma, lo que resta, el detalle y las fuentes.
 const planes35={
  cena:['Cena con amigos',4,{
-  calor:[[0,85,7],[1,41,1],[2,62,12]],
-  templado:[[0,11,1],[1,41,10],[2,62,12],[3,50,12]],
-  frio:[[0,87,2],[9,0,0],[1,40,13],[2,61,12],[3,58,8]]},
+  calor:[
+   ['Lino y chino marino',[[0,85,7],[1,41,1],[2,62,12]],'El azul claro se despega bien del marino y el lino quita rigidez al chino.'],
+   ['Polo de punto verde',[[0,16,2],[1,41,10],[2,62,12]],'Igual de fresco que una camiseta y bastante más arreglado, gracias al cuello.'],
+   ['Lino con náutico',[[0,24,1],[1,114,10],[2,118,12]],'El más relajado. Va bien en una terraza o cerca del mar.'],
+   ['Polo y zapatilla blanca',[[0,84,1],[1,41,3],[2,60,0]],'Para cenar sin pensar mucho. La zapatilla tiene que estar limpia.']],
+  templado:[
+   ['Polo marino y ante',[[0,11,1],[1,41,10],[2,62,12],[3,50,12]],'La cazadora y el mocasín repiten el ante, y el chino claro da luz.'],
+   ['Americana de pana y vaquero',[[0,22,7],[1,40,13],[2,64,12],[3,115,12]],'La pana tiene tanto relieve como el vaquero, por eso no parece media americana de traje.'],
+   ['Camiseta blanca y ante',[[0,0,0],[1,40,13],[2,61,12],[3,83,12]],'Muy sencillo. El blanco ilumina la cara y el ante lo aleja del chándal.'],
+   ['Sobrecamisa verde',[[0,129,0],[1,41,1],[2,60,0],[3,57,2]],'La sobrecamisa hace de chaqueta y te la puedes quitar en el restaurante.']],
+  frio:[
+   ['Jersey sobre camisa',[[0,87,2],[9,0,0],[1,40,13],[2,61,12],[3,58,8]],'El abrigo recto viste un vaquero corriente. Dentro, el verde queda solo.'],
+   ['Cuello vuelto y ante',[[0,13,1],[1,43,3],[2,61,12],[3,83,12]],'El cuello vuelto abriga como una bufanda y la franela gris separa los dos tonos.'],
+   ['Cárdigan y vaquero',[[0,15,8],[9,22,7],[1,40,13],[2,64,12],[3,58,1]],'Si dentro hace calor, abres el cárdigan y la camisa sigue presentable.'],
+   ['Burdeos con pana',[[0,17,5],[1,44,1],[2,61,12],[3,80,11]],'El burdeos es el único color vivo. La pana y el encerado aguantan frío y paseo.']]},
   ['Una sola pieza con textura, como ante o punto','Zapato en lugar de zapatilla si dudas'],['Americana con corbata','Logotipos grandes'],'Si llevas camisa, remángala dos vueltas anchas, hasta debajo del codo.',['pantalones','niveles']],
  elegante:['Cena elegante',5,{
-  calor:[[0,20,0],[1,45,3],[2,62,12],[3,56,1]],
-  templado:[[0,20,7],[1,45,3],[2,69,6],[3,56,1]],
-  frio:[[0,13,6],[1,43,3],[2,69,6],[3,56,8]]},
+  calor:[
+   ['Americana marino',[[0,20,0],[1,45,3],[2,62,12],[3,56,1]],'La combinación que menos falla. Camisa blanca, gris medio y marino.'],
+   ['Polo fino y gris claro',[[0,11,1],[1,45,20],[2,62,12]],'Arreglado sin chaqueta. El contraste entre marino y gris claro hace el trabajo.'],
+   ['Americana de lino',[[0,85,0],[1,114,1],[2,62,12],[3,103,10]],'Claro arriba y oscuro abajo. El lino se arruga, y aquí queda bien.'],
+   ['Camisa y lana marino',[[0,20,7],[1,45,1],[2,65,12]],'Para una noche de mucho calor. El zapato de piel lo mantiene elegante.']],
+  templado:[
+   ['Americana y Chelsea negro',[[0,20,7],[1,45,3],[2,69,6],[3,56,1]],'El botín negro lo hace más de noche que un zapato marrón.'],
+   ['Polo negro bajo americana',[[0,11,6],[1,45,3],[2,65,6],[3,56,8]],'El cuello del polo ocupa el sitio de la camisa. El negro se repite en el zapato.'],
+   ['Traje sin corbata',[[0,20,0],[2,65,12],[3,100,1]],'Un botón abierto y ya no parece de oficina.'],
+   ['Cazadora de ante',[[0,87,1],[1,45,3],[2,61,12],[3,83,66]],'Para un sitio bueno pero no solemne. El pantalón de lana pone la seriedad.']],
+  frio:[
+   ['Cuello vuelto negro',[[0,13,6],[1,43,3],[2,69,6],[3,56,8]],'Sustituye a la camisa y la corbata. El gris evita el negro completo.'],
+   ['Cuello vuelto marino',[[0,13,1],[1,43,3],[2,69,6],[3,111,8]],'El abrigo cruzado se queda puesto hasta la mesa y viste todo el conjunto.'],
+   ['Príncipe de Gales',[[0,20,7],[1,43,1],[2,65,12],[3,141,3],[10,58,1]],'Un solo dibujo, y el resto liso para que se vea.'],
+   ['Traje con cuello alto',[[0,12,6],[2,69,6],[3,100,8],[10,58,1]],'El traje marengo pierde rigidez sin camisa ni corbata.']]},
   ['Tonos oscuros arriba y un punto de luz en el cuello','Zapato de piel o ante, limpio'],['Zapatillas, aunque sean caras','Vaquero claro'],'De noche, cuanto más oscuro y más liso, más elegante.',['cisne','niveles']],
  trabajo:['Trabajo',2,{
-  calor:[[0,20,27],[1,45,3],[2,62,12]],
-  templado:[[0,20,27],[1,45,3],[2,62,12],[3,56,1]],
-  frio:[[0,87,1],[9,22,7],[1,43,3],[2,61,12],[3,58,8]]},
+  calor:[
+   ['Celeste y gris',[[0,20,27],[1,45,3],[2,62,12]],'La lana fría transpira y no se arruga al sentarte.'],
+   ['Blanco y marino',[[0,86,0],[1,41,1],[2,62,12]],'El popelín es fino y fresco. Con chino marino queda limpio todo el día.'],
+   ['Polo marino y gris',[[0,16,1],[1,45,3],[2,62,12]],'Para oficinas sin camisa obligatoria. El pantalón de lana lo sube de nivel.'],
+   ['Lino para agosto',[[0,85,27],[1,46,10],[2,124,12]],'Lo más fresco que sigue pareciendo de trabajo.']],
+  templado:[
+   ['Americana y gris',[[0,20,27],[1,45,3],[2,62,12],[3,56,1]],'Vale para el despacho, una visita o una reunión sin cambiarte.'],
+   ['Rayas y chino',[[0,134,7],[1,41,10],[2,65,12],[3,56,1]],'La raya fina anima una americana lisa. El chino la hace más de diario.'],
+   ['Jersey sobre camisa',[[0,87,1],[9,20,0],[1,45,3],[2,65,12]],'Sin chaqueta y aun así formal. El cuello blanco asoma y da luz.'],
+   ['Oxford y ante',[[0,22,0],[1,41,1],[2,64,12],[3,50,12]],'Para un viernes o un trabajo de moverse.']],
+  frio:[
+   ['Merino y franela',[[0,87,1],[9,22,7],[1,43,3],[2,61,12],[3,58,8]],'Capas finas que te vas quitando con la calefacción.'],
+   ['Americana de tweed',[[0,22,7],[1,43,3],[2,65,12],[3,102,12],[10,58,1]],'El tweed abriga casi como un abrigo ligero y pide una camisa con cuerpo.'],
+   ['Abrigo camel',[[0,12,1],[1,43,8],[2,69,6],[3,58,14]],'Una base oscura y lisa, y el abrigo pone el color.'],
+   ['Jersey burdeos de pico',[[0,104,5],[9,20,7],[1,43,3],[2,65,12],[3,58,1]],'El pico deja ver la camisa y admite corbata si te surge algo.']]},
   ['Camisa o punto fino, que aguantan bien el día entero','Una americana en el respaldo, por si surge una reunión'],['Camiseta sola','Cargo y zapatilla deportiva'],'Ten una camisa planchada de repuesto en el trabajo.',['niveles','tonos']],
  reunion:['Reunión importante',3,{
-  calor:[[0,86,7],[2,65,12],[3,100,1]],
-  templado:[[0,20,0],[2,117,6],[3,100,8],[11,120,1]],
-  frio:[[0,20,0],[2,117,6],[3,100,8],[11,120,1],[10,58,8]]},
+  calor:[
+   ['Traje sin corbata',[[0,86,7],[2,65,12],[3,100,1]],'Suficiente en la mayoría de reuniones con calor.'],
+   ['Americana y gris',[[0,20,0],[1,45,3],[2,65,12],[3,56,1]],'Un punto menos formal que el traje. Va bien si ya os conocéis.'],
+   ['Traje gris con corbata',[[0,20,7],[2,65,12],[3,100,3],[11,120,1]],'El gris medio resulta más ligero que el marengo cuando hay sol.'],
+   ['Traje marino con burdeos',[[0,86,0],[2,117,6],[3,100,1],[11,120,5]],'El más formal de los cuatro, para cuando decides algo importante.']],
+  templado:[
+   ['Marengo y corbata marino',[[0,20,0],[2,117,6],[3,100,8],[11,120,1]],'Serio y sobrio. La corbata es bastante más oscura que la camisa.'],
+   ['Marino y corbata burdeos',[[0,20,7],[2,117,6],[3,100,1],[11,120,5]],'Algo más cercano que el marengo, con el mismo nivel de formalidad.'],
+   ['Marino con camisa de rayas',[[0,134,7],[2,117,6],[3,100,1],[11,120,1]],'La raya es el único dibujo. Por eso la corbata va lisa.'],
+   ['Americana con corbata',[[0,20,0],[1,45,3],[2,65,12],[3,56,1],[11,120,1]],'Cuando el traje parece demasiado y sin corbata te quedas corto.']],
+  frio:[
+   ['Marengo con abrigo',[[0,20,0],[2,117,6],[3,100,8],[11,120,1],[10,58,8]],'Todo en grises. El blanco y el marino evitan que quede apagado.'],
+   ['Marino con abrigo gris',[[0,20,7],[2,117,6],[3,100,1],[11,120,5],[10,58,8]],'El abrigo se distingue del traje y la corbata pone el color.'],
+   ['Franela y corbata de punto',[[0,20,0],[1,43,3],[2,65,6],[3,56,1],[11,127,5],[10,58,8]],'La corbata de punto suaviza el conjunto sin quitarle seriedad.'],
+   ['Gris con abrigo marino',[[0,20,7],[2,65,12],[3,100,3],[11,120,1],[10,58,1]],'El marino del abrigo se repite en la corbata.']]},
   ['Camisa clara y lisa','Corbata más oscura que la camisa'],['Estrenar zapatos ese día','Un dibujo que distraiga'],'Si no sabes cómo irán los demás, lleva corbata en el bolsillo. Quitársela es fácil.',['marengo','traje']],
  bodadia:['Boda de día',9,{
-  calor:[[0,20,0],[2,117,12],[3,100,23],[11,120,1],[13,122,0]],
-  templado:[[0,20,0],[2,117,12],[3,100,1],[11,120,5],[13,122,0]],
-  frio:[[0,20,0],[2,117,12],[3,100,1],[11,120,5],[13,122,0],[10,58,8]]},
+  calor:[
+   ['Pizarra y petróleo',[[0,20,0],[2,117,12],[3,100,23],[11,120,4],[13,122,0]],'El gris azulado luce con sol y el petróleo sale bien en las fotos.'],
+   ['Pizarra y burdeos',[[0,20,7],[2,117,12],[3,100,23],[11,120,5],[13,122,0]],'El mismo traje con un color más cálido junto a la cara.'],
+   ['Gris y verde botella',[[0,20,0],[2,117,12],[3,100,3],[11,120,2],[13,122,0]],'El verde es menos visto que el azul y sigue siendo discreto.'],
+   ['Marino y celeste',[[0,20,7],[2,65,12],[3,100,1],[11,120,1],[13,122,0]],'Solo azules, bien separados. Es el más fácil si ya tienes un traje marino.']],
+  templado:[
+   ['Marino y burdeos',[[0,20,0],[2,117,12],[3,100,1],[11,120,5],[13,122,0]],'El clásico de invitado. El zapato marrón lo hace de día.'],
+   ['Pizarra y marino',[[0,20,7],[2,117,12],[3,100,23],[11,120,1],[13,122,0]],'Tono sobre tono, con tres azules que se distinguen.'],
+   ['Cruzado marino',[[0,20,0],[2,117,6],[3,101,1],[11,120,2],[13,122,0]],'El traje cruzado viste más. Se lleva siempre abrochado de pie.'],
+   ['Gris medio y marino',[[0,21,7],[2,117,12],[3,100,3],[11,120,1],[13,122,0]],'Claro sin llamar la atención. Va bien al aire libre.']],
+  frio:[
+   ['Marino con abrigo gris',[[0,20,0],[2,117,12],[3,100,1],[11,120,5],[13,122,0],[10,58,8]],'El abrigo tapa la americana entera, que es lo que debe hacer.'],
+   ['Marengo y burdeos',[[0,20,7],[2,117,6],[3,100,8],[11,120,5],[13,122,0],[10,58,1]],'Si la boda empieza de día y acaba de noche, este traje sirve para las dos.'],
+   ['Gris y verde botella',[[0,20,0],[2,117,12],[3,100,3],[11,120,2],[13,122,0],[10,58,1]],'El verde oscuro es muy de invierno y no compite con nadie.'],
+   ['Cruzado y petróleo',[[0,20,0],[2,117,6],[3,101,1],[11,120,4],[13,122,0],[10,58,8]],'El más vestido para una ceremonia de mañana con frío.']]},
   ['Traje algo más claro si hace sol','Pañuelo blanco de pliegue recto'],['Ir más vestido que el novio','Blanco o crema en el traje','Negro de arriba abajo'],'La invitación manda. Si pone etiqueta, eso es esmoquin o chaqué.',['boda','panuelo']],
  bodanoche:['Boda de noche',9,{
-  calor:[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],
-  templado:[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],
-  frio:[[0,20,0],[2,117,6],[3,100,8],[11,120,6],[13,122,0],[10,58,8]]},
+  calor:[
+   ['Marino y corbata marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],'Camisa blanca y todo lo demás oscuro. No falla.'],
+   ['Marengo y corbata marino',[[0,20,0],[2,117,6],[3,100,8],[11,120,1],[13,122,0]],'Tan formal como el marino y algo menos visto.'],
+   ['Azul noche y negro',[[0,20,0],[2,117,6],[3,100,28],[11,120,6],[13,122,0]],'El azul noche parece más profundo que el negro con luz artificial.'],
+   ['Marino, celeste y burdeos',[[0,20,7],[2,117,6],[3,100,1],[11,120,5],[13,122,0]],'El menos severo. La camisa azul clara quita dureza.']],
+  templado:[
+   ['Marino completo',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],'El traje que te vale para casi todas las bodas.'],
+   ['Cruzado marengo',[[0,20,0],[2,117,6],[3,101,8],[11,120,6],[13,122,0]],'El más elegante de los cuatro. El cruzado ya llama bastante, así que lo demás va liso.'],
+   ['Azul noche y burdeos',[[0,20,0],[2,117,6],[3,100,28],[11,120,5],[13,122,0]],'Un solo color, oscuro, sobre una base casi negra.'],
+   ['Marengo y celeste',[[0,20,7],[2,117,6],[3,100,8],[11,120,1],[13,122,0]],'La camisa azul clara separa el gris de la cara.']],
+  frio:[
+   ['Marengo y negro',[[0,20,0],[2,117,6],[3,100,8],[11,120,6],[13,122,0],[10,58,8]],'Muy sobrio. El pañuelo blanco evita que parezca de luto.'],
+   ['Marino con abrigo gris',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0],[10,58,8]],'El abrigo es de otro color a propósito, para que no parezca que falla el tono.'],
+   ['Cruzado y abrigo cruzado',[[0,20,0],[2,117,6],[3,101,1],[11,120,5],[13,122,0],[10,111,8]],'Para una boda de mucho vestir. Dos piezas cruzadas con el mismo aire.'],
+   ['Marengo y abrigo negro',[[0,20,7],[2,117,6],[3,100,8],[11,120,5],[13,122,0],[10,58,6]],'La camisa azul clara y el burdeos dan vida a los oscuros.']]},
   ['Marino muy oscuro o marengo','Zapato negro recién lustrado'],['Marrón claro','Corbata más clara que la camisa'],'Afloja la corbata solo en el baile, y nunca antes que los novios.',['boda','escala']],
  funeral:['Funeral o tanatorio',9,{
-  calor:[[0,20,0],[2,117,6],[3,100,8],[11,120,6]],
-  templado:[[0,20,0],[2,117,6],[3,100,8],[11,120,6]],
-  frio:[[0,20,0],[2,117,6],[3,100,8],[11,120,6],[10,58,8]]},
+  calor:[
+   ['Traje marengo',[[0,20,0],[2,117,6],[3,100,8],[11,120,6]],'El más respetuoso y el que sirve en cualquier ceremonia.'],
+   ['Traje marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,6]],'Igual de correcto que el marengo si es un marino oscuro.'],
+   ['Americana y gris',[[0,20,0],[1,45,3],[2,65,6],[3,56,1],[11,120,1]],'Si no tienes traje. Con corbata y zapato negro cumple de sobra.',0],
+   ['Para el tanatorio',[[0,20,0],[1,45,8],[2,65,6]],'Para pasar a saludar. Camisa abrochada, sin corbata.',0]],
+  templado:[
+   ['Traje marengo',[[0,20,0],[2,117,6],[3,100,8],[11,120,6]],'El más respetuoso y el que sirve en cualquier ceremonia.'],
+   ['Traje marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,1]],'La corbata marino es menos severa que la negra y sigue siendo sobria.'],
+   ['Americana y gris',[[0,20,0],[1,45,3],[2,65,6],[3,56,1],[11,120,6]],'Si no tienes traje. Con corbata y zapato negro cumple de sobra.',0],
+   ['Para el tanatorio',[[0,87,1],[9,20,0],[1,45,8],[2,65,6]],'Para pasar a saludar. Jersey liso y cuello blanco, sin corbata.',0]],
+  frio:[
+   ['Traje marengo',[[0,20,0],[2,117,6],[3,100,8],[11,120,6],[10,58,8]],'El abrigo liso y oscuro importa, porque en el cementerio no te lo quitas.'],
+   ['Traje marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[10,58,8]],'Sobrio y algo menos severo que el gris con corbata negra.'],
+   ['Americana y franela',[[0,20,0],[1,43,3],[2,65,6],[3,56,1],[11,120,6],[10,58,8]],'Si no tienes traje. El abrigo tapa la diferencia entre las dos piezas.',0],
+   ['Para el tanatorio',[[0,87,8],[9,20,0],[1,43,8],[2,69,6],[3,58,1]],'Para pasar a saludar. Jersey gris, cuello blanco y abrigo oscuro.',0]]},
   ['Marino, gris o negro, todo liso','En el tanatorio basta pantalón oscuro, camisa o jersey sobrio y zapato'],['Vaquero y zapatillas','Pañuelo de bolsillo, brillos y colores vivos'],'Si la familia pide otra cosa, como un color, hazle caso. Quien acompaña de cerca suele ir más formal que quien pasa a saludar.',['funeral','tanatorio']],
  viaje:['Viaje',7,{
-  calor:[[0,84,1],[1,41,10],[2,60,0]],
-  templado:[[0,0,0],[1,40,13],[2,60,0],[3,51,1]],
-  frio:[[0,87,3],[9,0,0],[1,40,13],[2,61,12],[3,59,1]]},
+  calor:[
+   ['Polo y chino',[[0,84,1],[1,41,10],[2,60,0]],'Cómodo en el asiento y presentable si vas directo a una comida.'],
+   ['Camiseta blanca y oliva',[[0,0,0],[1,47,11],[2,60,0]],'La sarga oliva disimula las manchas del camino.'],
+   ['Polo de punto y mocasín',[[0,16,2],[1,41,1],[2,62,12]],'Un poco más arreglado. El mocasín se quita rápido en el control.'],
+   ['Con bermuda',[[0,0,1],[1,112,10],[2,60,0]],'Para ir en coche a la playa. En avión pasarás frío en las piernas.']],
+  templado:[
+   ['Vaquero y Harrington',[[0,0,0],[1,40,13],[2,60,0],[3,51,1]],'La cazadora ligera sirve para el avión y para la calle.'],
+   ['Sudadera y bomber',[[0,19,3],[1,40,13],[2,60,0],[3,55,1]],'El más cómodo para muchas horas sentado.'],
+   ['Jersey y gabardina',[[0,10,1],[1,41,3],[2,60,0],[3,110,10]],'Si vas a una ciudad donde puede llover.'],
+   ['Oliva y ante',[[0,129,0],[1,47,11],[2,61,12],[3,83,1]],'El Chelsea lleva elásticos y sale sin desatar nada.']],
+  frio:[
+   ['Merino y parka',[[0,87,3],[9,0,0],[1,40,13],[2,61,12],[3,59,1]],'La parka tiene bolsillos para todo y ya no ocupa maleta.'],
+   ['Sudadera y acolchado',[[0,19,3],[1,40,13],[2,60,0],[3,109,1]],'El acolchado se comprime y sirve de almohada.'],
+   ['Camisa, jersey y abrigo',[[0,87,1],[9,22,7],[1,41,3],[2,61,12],[3,58,8]],'Para bajar del tren y entrar en una reunión o una cena.'],
+   ['Media cremallera',[[0,14,2],[9,0,0],[1,40,13],[2,61,12],[3,59,8]],'Subes o bajas el cuello según la calefacción del vagón.']]},
   ['Llevar puesto lo que más abulta','Punto o algodón con algo de elasticidad'],['Zapatos que cuesta quitarse en el control','Pantalón que se arruga al sentarte'],'Una bufanda hace de manta, de almohada y de abrigo.',['maletaGG','maletaMW']],
  familia:['Comida familiar',6,{
-  calor:[[0,85,0],[1,112,1],[2,118,12]],
-  templado:[[0,22,7],[1,40,13],[2,64,12],[3,51,1]],
-  frio:[[0,18,3],[1,40,13],[2,61,12],[3,80,11]]},
+  calor:[
+   ['Lino y bermuda',[[0,85,0],[1,112,1],[2,118,12]],'Para una comida en el jardín o en la playa.'],
+   ['Polo verde y chino',[[0,84,2],[1,41,10],[2,60,0]],'El verde aguanta mejor que el blanco una comida con salsa.'],
+   ['Polo de punto y náutico',[[0,16,1],[1,114,10],[2,118,12]],'Pantalón largo, pero igual de fresco que la bermuda.'],
+   ['Cuadros Vichy',[[0,135,7],[1,41,1],[2,62,12]],'El cuadro pequeño es alegre y disimula las arrugas.']],
+  templado:[
+   ['Oxford y Harrington',[[0,22,7],[1,40,13],[2,64,12],[3,51,1]],'El azul claro sale bien en las fotos y el vaquero se lava en casa.'],
+   ['Jersey burdeos',[[0,10,5],[1,41,10],[2,64,12]],'Color cerca de la cara y nada que cuidar en exceso.'],
+   ['Polo verde y gris',[[0,11,2],[1,41,3],[2,60,0]],'Punto cómodo con zapatilla, por si hay niños o paseo después.'],
+   ['Sobrecamisa oliva',[[0,0,0],[1,40,13],[2,60,0],[3,57,11]],'El más informal. La sobrecamisa te la quitas para comer.']],
+  frio:[
+   ['Lana y encerado',[[0,18,3],[1,40,13],[2,61,12],[3,80,11]],'Para comida en casa y paseo por el campo.'],
+   ['Jersey verde y chaleco',[[0,10,2],[9,22,7],[1,40,13],[2,64,12],[3,108,1]],'El chaleco abriga el cuerpo y deja los brazos libres.'],
+   ['Media cremallera y pana',[[0,14,1],[9,22,7],[1,44,10],[2,61,12],[3,50,12]],'La pana clara da luz en invierno y es muy cómoda.'],
+   ['Jersey burdeos y camisa',[[0,18,5],[9,22,7],[1,40,13],[2,61,12],[3,59,1]],'El más navideño sin caer en el jersey de renos.']]},
   ['Tejidos que se laven en casa','Color cerca de la cara, por las fotos'],['Blanco si hay salsa','Ropa de estreno que no te deje moverte'],'Oscuro liso arriba. Disimula las manchas y sale bien en las fotos.',['telas','tres']],
  teatro:['Teatro, concierto o cita',4,{
-  calor:[[0,11,2],[1,45,3],[2,62,12]],
-  templado:[[0,87,2],[1,45,3],[2,61,12],[3,50,1]],
-  frio:[[0,12,1],[1,43,3],[2,61,12],[3,58,8]]},
+  calor:[
+   ['Polo verde botella',[[0,11,2],[1,45,3],[2,62,12]],'El verde oscuro gana con luz cálida y la lana fría no agobia sentado.'],
+   ['Blanco y marino',[[0,20,0],[1,45,1],[2,62,12]],'Sencillo y limpio. Remanga la camisa si es al aire libre.'],
+   ['Polo petróleo',[[0,16,4],[1,41,1],[2,62,12]],'El petróleo es un color con personalidad que sigue siendo oscuro.'],
+   ['Lino claro y marino',[[0,85,7],[1,114,1],[2,62,12]],'Para un concierto de verano. Cómodo de pie y sentado.']],
+  templado:[
+   ['Merino verde y ante',[[0,87,2],[1,45,3],[2,61,12],[3,50,1]],'Tacto suave y colores profundos. Muy fácil de llevar.'],
+   ['Pata de gallo y vaquero',[[0,22,7],[1,40,13],[2,61,12],[3,139,3]],'El dibujo de la americana hace todo el trabajo.'],
+   ['Marino, gris y ante',[[0,87,1],[1,41,3],[2,62,12],[3,83,12]],'Buena primera cita. Arreglado sin que se note el esfuerzo.'],
+   ['Cazadora de cuero',[[0,12,8],[1,40,6],[2,69,6],[3,53,6]],'Para un concierto. El gris de arriba rompe el negro.']],
+  frio:[
+   ['Cuello alto marino',[[0,12,1],[1,43,3],[2,61,12],[3,58,8]],'Fino por dentro, para no pasar calor en la sala.'],
+   ['Cuello vuelto verde',[[0,13,2],[1,43,8],[2,69,6],[3,58,1]],'El verde queda solo cuando te quitas el abrigo.'],
+   ['Burdeos y americana',[[0,87,5],[9,20,0],[1,43,3],[2,61,12],[3,56,1],[10,58,8]],'El más vestido, para una ópera o una cena después.'],
+   ['Americana de pana',[[0,12,1],[1,44,10],[2,61,12],[3,115,12],[10,58,1]],'Pana con pana, en dos tonos bien separados.']]},
   ['Un color profundo junto a la cara','Una prenda agradable al tacto'],['Estrenar algo que no sabes cómo se mueve','Colonia de más en un sitio cerrado'],'Vístete para estar cómodo sentado dos horas. Se nota.',['cisne','tonal']]
 }
-let plan35='cena',tiempo35='templado',lluvia35=false
+let plan35='cena',tiempo35='templado',lluvia35=false,opcion35=0
 // Con lluvia, el ante deja paso a la piel y el abrigo de lana o la cazadora, a una capa impermeable.
-function piezas35(plan,tiempo,lluvia){
+function piezas35(plan,tiempo,lluvia,n=0){
  const x=Array(14).fill(null)
- for(const [k,m,c] of planes35[plan][2][tiempo])x[k]=tintID(m,c)
+ for(const [k,m,c] of planes35[plan][2][tiempo][n][1])x[k]=tintID(m,c)
  if(!lluvia)return x
  const s=model(x[2]),formal=suit(x[3])||blazer30.includes(model(x[3]))
- if([61,64,125].includes(s)||s===62&&tiempo!=='calor')x[2]=tintID(69,12)
- else if(s===62)x[2]=tintID(65,12)
+ if([61,64,125].includes(s)||[62,124].includes(s)&&tiempo!=='calor')x[2]=tintID(69,12)
+ else if([62,124].includes(s))x[2]=tintID(model(x[0])===16?69:65,12)
  else if(s===118)x[2]=tintID(60,0)
  if(formal)x[10]=tintID(110,1)
- else x[3]=tiempo==='frio'?tintID(planes35[plan][1]===6||planes35[plan][1]===7?59:110,1):tintID([2,4].includes(planes35[plan][1])&&tiempo!=='calor'?110:81,1)
+ else x[3]=tiempo==='frio'?tintID(planes35[plan][1]===6||planes35[plan][1]===7?59:110,1):tintID(planes35[plan][1]===5||[2,4].includes(planes35[plan][1])&&tiempo!=='calor'?110:81,1)
  return x
 }
-function elegirPlan35(k){plan35=k;pintarOcasion35()}
-function elegirTiempo35(k){tiempo35=k;pintarOcasion35()}
+function elegirPlan35(k){plan35=k;opcion35=0;pintarOcasion35()}
+function elegirTiempo35(k){tiempo35=k;opcion35=0;pintarOcasion35()}
+function elegirOpcion35(n){opcion35=n;pintarOcasion35();$('ocasion35').querySelector('.opciones35 [aria-pressed=true]').focus({preventScroll:true})}
+const orden35=x=>[10,3,0,9,11,13,1,2].map(k=>x[k]).filter(i=>i!=null)
 function pintarOcasion35(){
- const [nombre,occ,,si,no,truco,f]=planes35[plan35],x=piezas35(plan35,tiempo35,lluvia35),lleva=[10,3,0,9,11,13,1,2].map(k=>x[k]).filter(i=>i!=null)
+ const [plan,,,si,no,truco,f]=planes35[plan35],opciones=planes35[plan35][2][tiempo35],[nombre,,porque]=opciones[opcion35],piezas=n=>orden35(piezas35(plan35,tiempo35,lluvia35,n))
  repintar35('ocasion35','<p class="paso35">1. Elige el plan</p>'+chips35(Object.entries(planes35).map(([k,v])=>[k,v[0]]),plan35,'elegirPlan35')+'<p class="paso35">2. ¿Qué tiempo hace?</p><div class="line tiempo35">'+chips35(Object.entries(tiempos35).map(([k,v])=>[k,v[0]]),tiempo35,'elegirTiempo35')+'<label class="extras"><input type="checkbox" '+(lluvia35?'checked':'')+' onchange="lluvia35=this.checked;pintarOcasion35()"> Llueve</label></div>'+
- '<div class="plan35"><div class="prendas35">'+lleva.map(i=>'<button onclick="detail('+i+')"><span class="foto35">'+photo(i)+'</span><b>'+label(i)+'</b>'+chip12(i)+(owned.has(i)?'<small class="mia35">✓ La tienes</small>':'')+'</button>').join('')+'</div>'+
- '<div class="notas35"><h4>'+nombre+'</h4><p><b class="si35">✓ Suma.</b> '+si.join('. ')+'.</p><p><b class="no35">✕ Resta.</b> '+no.join('. ')+'.</p><p><b>El detalle.</b> '+truco+'</p>'+(lluvia35?'<p><b>Con lluvia.</b> Deja en casa el ante. Lleva piel lisa, una capa que repela el agua y paraguas oscuro.</p>':'')+mio35('ocasion.'+plan35)+'<button class="main full" onclick="probarPlan35()">Probar este conjunto</button>'+enlaces35(f)+'</div></div>')
+ '<p class="paso35">3. Elige uno de estos '+opciones.length+' conjuntos</p><div class="opciones35">'+opciones.map(([t],n)=>{
+  const x=piezas(n),mias=x.filter(i=>owned.has(i)).length
+  return '<button aria-pressed="'+(n===opcion35)+'" onclick="elegirOpcion35('+n+')"><span class="fotos30">'+x.filter(i=>slot(i)<=3).map(i=>photo(i)).join('')+'</span><b>'+t+'</b>'+(mias?'<small>Tienes '+mias+' de '+x.length+'</small>':'')+'</button>'
+ }).join('')+'</div>'+
+ '<div class="plan35"><div class="prendas35">'+piezas(opcion35).map(i=>'<button onclick="detail('+i+')"><span class="foto35">'+photo(i)+'</span><b>'+label(i)+'</b>'+chip12(i)+(owned.has(i)?'<small class="mia35">✓ La tienes</small>':'')+'</button>').join('')+'</div>'+
+ '<div class="notas35"><h4>'+nombre+'</h4><p>'+porque+'</p>'+(lluvia35?'<p><b>Con lluvia.</b> Deja en casa el ante. Lleva piel lisa, una capa que repela el agua y paraguas oscuro.</p>':'')+'<button class="main full" onclick="probarPlan35()">Probar este conjunto</button><h5>'+plan+', en general</h5><p><b class="si35">✓ Suma.</b> '+si.join('. ')+'.</p><p><b class="no35">✕ Resta.</b> '+no.join('. ')+'.</p><p><b>El detalle.</b> '+truco+'</p>'+mio35('ocasion.'+plan35)+enlaces35(f)+'</div></div>')
 }
-function probarPlan35(){ponerConjunto30(piezas35(plan35,tiempo35,lluvia35),planes35[plan35][1],tiempos35[tiempo35][1])}
+function probarPlan35(){
+ const [,occ,tiempos]=planes35[plan35]
+ ponerConjunto30(piezas35(plan35,tiempo35,lluvia35,opcion35),tiempos[tiempo35][opcion35][3]??occ,tiempos35[tiempo35][1])
+}
 // Ocho prendas para un fin de semana largo.
 const maleta35=[[0,20,7],[0,87,1],[0,11,2],[1,40,13],[1,41,10],[2,62,12],[2,60,0],[3,51,1]]
 const capas35=[

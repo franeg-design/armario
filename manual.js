@@ -64,7 +64,7 @@ const temas35={
  comprar:['¿Qué me compro primero?','La lista por orden, y cómo saber si una compra merece la pena.',()=>fondo35()],
  tallas:['¿Me queda bien?','Cómo debe sentar cada prenda, tu talla y lo que arregla un sastre.',()=>tallas35()],
  cuidado:['¿Cómo lo cuido?','Lavar, planchar, guardar y salvar una mancha.',()=>cuidado35()],
- plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo y te propongo un conjunto completo.',()=>ocasiones35()],
+ plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo, y elige entre cuatro conjuntos completos.',()=>ocasiones35()],
  gafas:['¿Qué gafas me van?','Pruébate monturas, aprende a leer su talla y elige bien las de sol.',()=>gafas35()],
  complementos:['Perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()]
 }

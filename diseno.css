@@ -449,6 +449,13 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .tiempo35{justify-content:flex-start;flex-wrap:wrap;gap:4px 22px}
 .tiempo35 .extras{min-height:44px;font-size:15px}
 .plan35{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:8px;align-items:start}
+.opciones35{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 26px}
+.opciones35 button{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid #dfe2d9;border-radius:16px;background:white;text-align:left}
+.opciones35 button:hover{border-color:#8fa79b}
+.opciones35 [aria-pressed=true]{border-color:var(--ink);background:#eaf1ea;box-shadow:inset 0 0 0 1px var(--ink)}
+.opciones35 .fotos30{margin:0 0 6px}.opciones35 [aria-pressed=true] img:not(.claro34){mix-blend-mode:multiply}
+.opciones35 b{font-size:15px;font-weight:600;line-height:1.3}.opciones35 small{color:#1f6a48;font-weight:600}
+#guide8 .notas35 h5{margin:20px 0 8px;padding-top:16px;border-top:1px solid #dcd7c9;font-size:15px;font-weight:600}
 .prendas35{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,165px),1fr));gap:12px}
 .prendas35 button{padding:10px;text-align:left;border:1px solid #e4e6de;border-radius:16px;background:white;display:flex;flex-direction:column}
 .prendas35 b{font-size:14px;font-weight:600;line-height:1.3;margin:8px 0 3px}
@@ -496,7 +503,7 @@ header nav .avatar{display:grid;place-items:center;flex:none;padding:0;line-heig
 .guante35 b{font:26px Georgia}
 #guide8 .guante35 p{margin:4px 0 0;font-size:14px;line-height:1.45}
 @media(max-width:1150px){.monturas35{grid-template-columns:repeat(4,minmax(0,1fr))}.bolsos35{grid-template-columns:repeat(3,minmax(0,1fr))}.basicos35{grid-template-columns:repeat(3,minmax(0,1fr))}.prendas35.mini35{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:850px){.espejo35,.probador35,.plan35,.cuida35,.perfume35{grid-template-columns:minmax(0,1fr);gap:18px}.cara35 .dibujo33{max-height:320px}.cuida35>.foto35{max-width:280px}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.opciones35{grid-template-columns:repeat(2,minmax(0,1fr))}.espejo35,.probador35,.plan35,.cuida35,.perfume35{grid-template-columns:minmax(0,1fr);gap:18px}.cara35 .dibujo33{max-height:320px}.cuida35>.foto35{max-width:280px}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .basicos35,.bolsos35,.monturas35{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tres35{grid-template-columns:minmax(0,1fr)}.controls11.tres35{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
