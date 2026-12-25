@@ -84,7 +84,7 @@ const visuales39={
 const atajosProbador39=[['Catálogo','switchHome(false)'],['Mi armario','switchHome(true)'],['Mis conjuntos','savedLooks()']]
 function hueco39(k){
  const l=lugares39[k],atajos=l.hojas?Object.entries(l.hojas).map(([h,n])=>'<a href="#/'+k+'/'+h+'">'+n+'</a>'):atajosProbador39.map(([n,f])=>'<button onclick="'+f+'">'+n+'</button>')
- return '<div class="hueco39 h39-'+k+'"><div class="visual39" aria-hidden="true">'+visuales39[k]()+'</div><div class="texto39"><h2><button onclick="ir39(\''+k+'\')">'+l.nombre+'</button></h2><p>'+l.frase+'</p>'+(l.hojas?'':'<button class="main entrar39" onclick="ir39(\''+k+'\')">Entrar al '+l.nombre+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>')+'<div class="atajos39">'+atajos.join('')+'</div></div></div>'
+ return '<div class="hueco39 h39-'+k+'"><div class="visual39" aria-hidden="true">'+visuales39[k]()+'</div><div class="texto39"><h2><button onclick="ir39(\''+k+'\')">'+icono39(k)+l.nombre+'</button></h2><p>'+l.frase+'</p><div class="atajos39">'+atajos.join('')+'</div></div></div>'
 }
 const buscados39=['Dos azules marinos','Boda de día','Cuello semiabierto','Calcetines con botas','Mancha de vino']
 function pintarInicio39(){

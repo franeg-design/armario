@@ -562,15 +562,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .h39-cara{grid-area:cara}.h39-probador{grid-area:probador}.h39-colores{grid-area:colores}.h39-ponerme{grid-area:ponerme}.h39-llevarlo{grid-area:llevarlo}.h39-cuidar{grid-area:cuidar}.h39-glosario{grid-area:glosario}
 .visual39{flex:1;display:grid;min-width:0;place-items:center;min-height:88px;padding:14px 16px 0}
 .texto39{padding:10px 16px 14px}
-.texto39 h2{font-size:24px;line-height:1.15}
-.texto39 h2 button{padding:0;font:inherit;text-align:left;color:var(--ink)}
-.texto39 h2 button:hover{background:none}
+.texto39 h2{font-size:21px;line-height:1.15}
+.texto39 h2 button{display:flex;align-items:center;gap:11px;min-height:46px;padding:8px 20px 8px 14px;border-radius:23px;background:var(--ink);box-shadow:0 2px 5px #0003;font:inherit;text-align:left;color:white}
+.texto39 h2 svg{flex:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7}
+.hueco39:hover h2 button{background:#2c6452}
+.texto39 h2 button:active{transform:scale(.98)}
 .texto39 h2 button:focus-visible{outline:0}
 .texto39 h2 button:after{content:'';position:absolute;inset:0}
-.texto39 p{margin:4px 0 8px;font-size:14px;line-height:1.4;color:#4b5c55}
-.texto39 h2 button:before{content:'';float:right;width:9px;height:9px;margin:.38em 4px 0 10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.65}
-.entrar39{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin:4px 0 10px;border-radius:14px;font-size:17px;font-weight:600}
-.entrar39 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.texto39 p{margin:9px 0;font-size:14px;line-height:1.4;color:#4b5c55}
 .atajos39{position:relative;display:flex;flex-wrap:wrap;gap:6px;width:fit-content}
 .atajos39 a,.atajos39 button{display:flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid #cfd2c2;border-radius:18px;background:#fffdf8;color:#1f4a3d;font-size:13.5px;font-weight:550;text-decoration:none}
 .atajos39 :is(a,button):hover{background:var(--ink);border-color:var(--ink);color:white}
@@ -755,7 +754,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
  .suelo39{gap:6px;margin-top:4px}.zapato39{width:92px}.nota39 b{font-size:32px}.detalles39{grid-template-rows:repeat(2,38px);grid-auto-columns:38px;gap:4px}.detalles39.pocos39{grid-template-rows:56px;grid-auto-columns:56px}
  .hueco39:not(.h39-probador){display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center}
  .hueco39:not(.h39-probador) .visual39{min-height:0;padding:12px 0 12px 12px}
- .texto39 h2{font-size:21px}.texto39{padding:12px 14px}
+ .texto39 h2{font-size:19px}.texto39 h2 button{gap:8px;padding:8px 14px 8px 12px;white-space:nowrap}.texto39{padding:12px 14px}
  .atajos39 a,.atajos39 button{min-height:40px}
  .colgantes39{gap:0}.colgante39{width:64px}.colgante39:nth-child(2),.colgante39:nth-child(3){display:none}
  .trio39 span:nth-child(n+2),.cuida39 .simbolo35:nth-child(3){display:none}.cuida39{gap:4px}.cuida39 .simbolo35{width:46px;height:46px;padding:8px}
