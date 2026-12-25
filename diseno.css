@@ -568,6 +568,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .texto39 h2 button:focus-visible{outline:0}
 .texto39 h2 button:after{content:'';position:absolute;inset:0}
 .texto39 p{margin:4px 0 8px;font-size:14px;line-height:1.4;color:#4b5c55}
+.texto39 h2 button:before{content:'';float:right;width:9px;height:9px;margin:.38em 4px 0 10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.65}
+.entrar39{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin:4px 0 10px;border-radius:14px;font-size:17px;font-weight:600}
+.entrar39 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .atajos39{position:relative;display:flex;flex-wrap:wrap;gap:6px;width:fit-content}
 .atajos39 a,.atajos39 button{display:flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid #cfd2c2;border-radius:18px;background:#fffdf8;color:#1f4a3d;font-size:13.5px;font-weight:550;text-decoration:none}
 .atajos39 :is(a,button):hover{background:var(--ink);border-color:var(--ink);color:white}
