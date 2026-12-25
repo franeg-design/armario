@@ -767,3 +767,4 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(prefers-reduced-motion:reduce){.hoja39{animation:none}}
 @media(max-width:600px){.respuesta42{padding:14px}.respuesta42 h3{font-size:22px}.opciones42{grid-template-columns:1fr 1fr;gap:9px}.ver42 .foto35{height:104px}}
+@media(max-width:380px){.texto39 h2 button{white-space:normal}}
