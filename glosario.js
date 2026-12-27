@@ -28,6 +28,8 @@ const glosario31=[
  ['gramaje','Gramaje','El peso de la tela por metro cuadrado. Una camiseta de 140 g es fina y puede transparentar. A partir de 180 g ya tiene cuerpo.',null,'gramaje'],
  ['cuerpo31','Que tenga cuerpo','Un tejido con cuerpo es algo grueso y firme. Cae recto y no se pega ni se arruga con facilidad.',null,'con cuerpo|cuerpo suficiente|tiene cuerpo'],
  ['cuellovuelto','Cuello alto y cuello vuelto','El vuelto es largo y se dobla sobre sí mismo. El alto corto sube unos centímetros y no se dobla.','m:13,12','cuello vuelto|cuello alto'],
+ ['ingles48','Punto inglés','Un canalé grueso y esponjoso, con surcos por las dos caras. Abriga mucho y es típico del jersey de pescador.','m:147','punto inglés'],
+ ['barco48','Cuello barco','Escote ancho y poco profundo que va casi de hombro a hombro. Es el de la camiseta marinera.','m:145','cuello barco'],
  ['henley','Henley','Camiseta sin cuello con dos o tres botones en el pecho.','m:3','Henley'],
  ['raglan','Manga raglán','La costura de la manga va en diagonal desde el cuello hasta la axila, en lugar de quedar sobre el hombro. Da movilidad y suaviza los hombros.','m:51','raglán'],
  ['perchado','Cepillado o perchado','Acabado que levanta un poco el pelo de la tela. La deja más suave, mate y cálida, como el interior de una sudadera o la franela.',null,'(?<!superficies |brazalete )cepillad[oa]s?|perchad[oa]|afelpad[oa]']
@@ -42,6 +44,7 @@ const glosario31=[
  ['hombro','Hombro en su sitio, natural y caído','En su sitio, la costura coincide con el hueso del hombro. Natural, no lleva hombrera. Caído, la costura baja por el brazo a propósito, como en una prenda amplia.',null,'hombro natural|hombro caído|hombro algo caído'],
  ['parche','Bolsillo de parche, de tapa y de ribete','El de parche va cosido por fuera y es informal. El de tapa lleva una solapa que cubre la abertura. El de ribete es solo un corte fino y es el más formal.','m:103,102','bolsillos? de parche|bolsillos de tapa|bolsillos de ribete'],
  ['forro','Forro','La tela interior de una chaqueta. Con forro completo resbala bien y abriga más. Con poco forro resulta más fresca.',null],
+ ['trabajo48','Ropa de trabajo, o workwear','Prendas que nacieron para obreros y pescadores: chaqueta con bolsillos por fuera, vaquero, pana y tela gruesa. Hoy se llevan en la calle por lo cómodas y duraderas que son.','m:142','workwear|ropa de trabajo'],
  ['capa','Capa','Cada prenda que llevas una encima de otra. La capa interior toca la piel o la camisa, la intermedia abriga y la exterior protege.',null,'capas? exterior(?:es)?|capa interior|capa intermedia']
 ]],
 ['Pantalones',[
@@ -83,6 +86,7 @@ const glosario31=[
  ['merino','Merino, lana de cordero y cachemira','Tres lanas. El merino es fino, liso y pica poco. La de cordero es más gruesa y con pelo. La cachemira es pelo de cabra, muy suave y cálida.','m:87,18,17','merino|lana de cordero|cachemira'],
  ['lino','Lino','Fibra vegetal muy fresca. Se arruga con facilidad, y eso forma parte de su encanto.','m:85'],
  ['encerado','Encerado','Algodón tratado con cera para que repela el agua. Se marca con el uso y se vuelve a encerar.','m:80','encerad[oa]s?'],
+ ['ripstop48','Ripstop','Tela ligera con una cuadrícula de hilos más fuertes. Si se engancha, el roto no sigue corriendo.','m:144','ripstop'],
  ['elastano','Elastano','Fibra elástica que se añade en pequeña cantidad para que la prenda ceda. También se llama licra.',null,'elastano']
 ]],
 ['Calcetines y ropa interior',[

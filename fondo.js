@@ -8,18 +8,18 @@ const basicos35=[
  [1,'Pantalón gris de lana',45,3,[31,42,43,45],[3,8,20,22,23],'El gris medio admite zapato negro y marrón, y se distingue de cualquier americana azul.','Lana fría para casi todo el año, franela para el frío.'],
  [1,'Mocasín de ante marrón oscuro',62,12,[62,124],marron35,'Probablemente el zapato más versátil. Vale con lana, chino y vaquero.','El talón, sujeto. Al no llevar cordones, la talla ha de ser exacta.'],
  [1,'Zapatilla blanca de piel',60,0,[60,116],[0,17],'Resuelve el fin de semana y aligera un conjunto cuidado.','De perfil bajo, lisa y sin letras grandes. Limpia siempre.'],
- [1,'Camiseta blanca',0,0,[0,1,2,129],[0],'Sola, bajo una cazadora o asomando por un jersey.','Con cuerpo, de 180 g o más, para que no transparente.'],
+ [1,'Camiseta blanca',0,0,[0,1,2,129,146],[0],'Sola, bajo una cazadora o asomando por un jersey.','Con cuerpo, de 180 g o más, para que no transparente.'],
  [1,'Americana azul marino',56,1,[56,103],[1,28,35],'Es la primera chaqueta que recomiendan los especialistas. Sube de nivel todo lo que tiene debajo.','Con textura y poca estructura parece menos de uniforme. Mira el hombro antes que el precio.'],
  [2,'Camisa blanca',20,0,[20,21,22,23,26,27,28,86,131],[0],'La más formal. Necesaria en ceremonias y perfecta bajo cualquier tono oscuro.','Comprueba a contraluz que la tela no transparente.'],
  [2,'Polo de punto oscuro',11,2,[11,84,16],oscuro35,'Tiene cuello como una camisa y la comodidad de un jersey. Ideal para cenas.','De manga larga y punto fino para usarlo con americana.'],
- [2,'Chino claro',41,10,[32,33,34,35,41,47,46,114],[10,17,20,24,58],'Da luz a todo lo oscuro que ya tienes y descansa al vaquero.','Algodón firme. El beige piedra resulta más discreto que el amarillento.'],
+ [2,'Chino claro',41,10,[32,33,34,35,41,47,46,114,148],[10,17,20,24,58],'Da luz a todo lo oscuro que ya tienes y descansa al vaquero.','Algodón firme. El beige piedra resulta más discreto que el amarillento.'],
  [2,'Botín de ante oscuro',61,12,[61,64,125],marron35,'Hace en otoño e invierno lo que el mocasín en verano.','Chelsea si quieres línea limpia, chukka si prefieres cordones.'],
  [2,'Cazadora corta',50,12,[50,51,52,53,55,83,128],[1,6,8,11,12,13,28,54,66,67,68],'El punto medio entre americana y ropa deportiva.','Que termine en la cadera. Ante, lana o algodón mate, sin adornos.'],
  [2,'Abrigo recto',58,8,[58,111],[1,3,6,8,23,28],'En invierno es lo que más se ve. Tapa la americana y ordena lo demás.','Largo cerca de la rodilla y sitio para una chaqueta debajo.'],
  [3,'Traje oscuro',100,1,[100,101],[1,8,28],'Bodas, funerales y reuniones importantes. La chaqueta y el pantalón de un traje liso no siempre funcionan por separado.','Marino o marengo, de lana lisa y sin brillo.'],
  [3,'Zapato negro de cordones',117,6,[65,117],[6,9],'El compañero del traje. Sin él, el traje se queda a medias.','Piel lisa. Oxford para ceremonia, Derby si también lo usarás con pantalón de lana.'],
- [3,'Gabardina o chaqueta de lluvia',110,1,[80,110],[1,6,8,10,11,28,38],'El abrigo de lana y el ante sufren con la lluvia. Esta pieza los salva.','Con hueco para una americana si la vas a llevar encima.'],
- [3,'Jersey gris de lana gruesa',18,3,[13,14,15,18],[3,8,20,22,23],'Añade textura al vaquero y al chino en los meses fríos.','Lana de cordero. Es más resistente que la cachemira y se cuida mejor.']
+ [3,'Gabardina o chaqueta de lluvia',110,1,[80,110,144],[1,6,8,10,11,28,38],'El abrigo de lana y el ante sufren con la lluvia. Esta pieza los salva.','Con hueco para una americana si la vas a llevar encima.'],
+ [3,'Jersey gris de lana gruesa',18,3,[13,14,15,18,147],[3,8,20,22,23],'Añade textura al vaquero y al chino en los meses fríos.','Lana de cordero. Es más resistente que la cachemira y se cuida mejor.']
 ]
 const tramos35=['','La base','Lo que multiplica','Para lo importante']
 const muestra35=n=>tintID(basicos35[n][2],basicos35[n][3])

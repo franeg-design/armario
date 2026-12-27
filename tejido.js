@@ -195,6 +195,7 @@ function recolor(el,i,large,hd){
  cache.set(key,src);el.src=src
 }
 function photo(i,large=false,hd=true){
+ if(dibujada48(model(i)))return imagen48(i,large)
  const m=model(i),file=file20(i)
  const claro=hd&&claro34(i)
  const mini=!claro&&!paleTops.has(m)&&!large&&hd&&typeof ready17!=='undefined'&&ready17.has(i)
@@ -221,6 +222,7 @@ function recover17(el,i,large,hd){
  }
 }
 function productView(i,hd=true){
+ if(dibujada48(model(i)))return '<div class="product14">'+photo(i,true)+'<small>Dibujo orientativo</small></div>'
  if(print20[model(i)])return '<div class="product14">'+photo(i,true)+'<small>'+(original20(i)?'Color de origen':'Tono simulado')+' · El color indicado es el fondo.</small></div>'
  return '<div class="product14">'+photo(i,true,hd)+'<small>'+(hd?'':'Versión anterior · ')+'Tono orientativo</small><button class="second" onclick="this.parentElement.outerHTML=productView('+i+','+!hd+')">'+(hd?'Comparar con la anterior':'Volver a la nueva')+'</button></div>'
 }

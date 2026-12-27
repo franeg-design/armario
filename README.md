@@ -4,7 +4,7 @@ Combinador de ropa y guía de estilo: probador con catálogo, capas y valoració
 
 `lugares.js` define los apartados y sus hojas. `buscador.js` indexa todo el contenido al abrirse. `preguntar.js` responde ahí mismo a preguntas como «¿qué calcetines van con esto?» según el conjunto del Probador, con las mismas reglas y sin servicios externos.
 
-`estilos.js` explica las maneras de vestir y reparte entre ellas los conjuntos hechos. `ocasiones.js` tiene los conjuntos de cada plan y `propio.js` los monta solo con la ropa marcada como propia. `guias.js` reúne las guías cortas con dibujos. `mistallas.js` guarda la talla de cada marca y compara la tabla de una tienda, y `deseos.js` lleva la lista de deseos.
+`estilos.js` explica las maneras de vestir y reparte entre ellas los conjuntos hechos. `ocasiones.js` tiene los conjuntos de cada plan y `propio.js` los monta solo con la ropa marcada como propia. `guias.js` reúne las guías cortas con dibujos. `cantabrico.js` añade las prendas del estilo cantábrico, sus dibujos en cada color y las tiendas de Donostia. `mistallas.js` guarda la talla de cada marca y compara la tabla de una tienda, y `deseos.js` lleva la lista de deseos.
 
 Es una aplicación estática sin compilación. Para probarla en local, sirve la carpeta con cualquier servidor HTTP, por ejemplo `python3 -m http.server`.
 

@@ -1,5 +1,5 @@
 // Preguntas sobre el conjunto puesto. El buscador reconoce la prenda por la que se pregunta y aquí se eligen las opciones con la misma nota y los mismos avisos del Probador.
-const punto42=[10,12,13,14,15,17,18,87,104],deportivas42=[19,105],polos42=[11,16,84],abrigos42=[58,59,110,111]
+const punto42=[10,12,13,14,15,17,18,87,104,147],deportivas42=[19,105],polos42=[11,16,84],abrigos42=[58,59,110,111]
 const de42=(...g)=>allModels.filter(m=>g.includes(db[m].g))
 // Nombre, palabras con las que se pregunta, hueco del conjunto, modelos y regla que lo explica. «clase» une los nombres de una misma prenda.
 const prendas42={

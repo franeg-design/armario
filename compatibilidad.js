@@ -1,10 +1,10 @@
 // Consejos de estilo independientes de la puntuación y de los colores.
 const guias24=[
-[[0,1,2,4,129],'Con traje de ceremonia resulta demasiado informal. Con americana blanda y chinos sí funciona si es lisa y el cuello queda plano.'],
+[[0,1,2,4,129,145,146],'Con traje de ceremonia resulta demasiado informal. Con americana blanda y chinos sí funciona si es lisa y el cuello queda plano.'],
 [[3,7],'Bajo un jersey de pico se ven dos aberturas superpuestas. Mejor una camiseta redonda o lleva esta sola.'],
 [[5,6,8,9],'Bajo una americana entallada puede sobrar tela o quedar la sisa a la vista. Mejor una cazadora informal.'],
 [[10,17,87,104],'Evitaría un polo grueso debajo, porque el cuello doble levanta el punto. Un polo fino sí cabe si queda plano. Recoge las puntas bajo el jersey.'],
-[[18],'Bajo una americana ajustada puede hacer bolsas en hombros y brazos. Prueba merino fino o un abrigo con holgura.'],
+[[18,147],'Bajo una americana ajustada puede hacer bolsas en hombros y brazos. Prueba merino fino o un abrigo con holgura.'],
 [[11,16,84],'Evitaría otro polo, cuello alto o camisa debajo. Si lo llevas bajo un jersey, elige un polo fino y un jersey redondo o de pico poco profundo.'],
 [[12,13],'El cuello de una camisa o un polo queda atrapado debajo. Usa una camiseta fina oculta si necesitas otra capa.'],
 [[14],'Con un polo rígido, las puntas chocan con la cremallera. Mejor camiseta o camisa con las puntas recogidas.'],
@@ -22,14 +22,15 @@ const guias24=[
 [[37,39,113],'Una parte superior larga y amplia oculta la cintura, y una suela gruesa suma más peso. Elige una cazadora corta y un zapato fino.'],
 [[36,38],'Las botas robustas y suelas gruesas destacan demasiado bajo una pernera ceñida. Prueba calzado de perfil bajo.'],
 [[46,114,118,119],'Con franela, tweed o cuello vuelto se mezclan estaciones opuestas. Mejor algodón ligero, lino o punto fino.'],
+[[148,149],'Evitaría la americana de lana lisa y el zapato de vestir. Es ropa de faena o de monte y el salto se nota. Con el de escalada sobra otro cinturón.'],
 [[32,33,34,35,41,44,47],'Evitaría la chaqueta suelta de un traje liso y el Oxford de vestir, porque ambos piden lana. Una americana con textura y un mocasín se integran mejor.'],
 [[56,102,103,115,139,140,141],'Evitaría sudaderas y punto grueso debajo. Si el hombro se levanta o tira de la manga, cambia a merino fino.'],
 [[100,101],'Evitaría sudadera, zapatillas de lona y botas de suela gruesa, porque borran la caída del traje. Tampoco separaría la chaqueta para llevarla suelta si la lana es lisa y fina.'],
 [[130],'Con camiseta o sudadera pierde la línea de sastrería. Usa camisa metida y pantalón que alcance el chaleco.'],
-[[57,82],'Dos cuellos de camisa rígidos compiten. Mejor camiseta o cuello alto fino. Si usas camisa, lleva la sobrecamisa abierta.'],
+[[57,82,142,143],'Dos cuellos de camisa rígidos compiten. Mejor camiseta o cuello alto fino. Si usas camisa, lleva la sobrecamisa abierta.'],
 [[58,110,111],'Sobre americana, evita que asome el bajo de la chaqueta. Con bermudas el peso del abrigo queda descompensado.'],
 [[59,80,108,109],'Sobre americana puede aplastar las solapas. Con sastrería prefiero abrigo o gabardina con espacio en hombros.'],
-[[50,51,52,53,54,55,81,83,128],'Sobre americana suele quedar corta y tirante. Mejor sobre camiseta, camisa informal o punto fino.'],
+[[50,51,52,53,54,55,81,83,128,144],'Sobre americana suele quedar corta y tirante. Mejor sobre camiseta, camisa informal o punto fino.'],
 [[60,63,66,67,116],'Con corbata o traje de ceremonia resultan demasiado informales. Mejor chinos o vaqueros.'],
 [[61,64,68,69,125],'Evita bermudas y bajos tan estrechos que se enganchen en la caña. Prueba una pernera recta o ligeramente entallada.'],
 [[62,124],'Con pantalón deportivo o cargo voluminoso se pierde la línea fina del mocasín. Mejor chinos de bajo limpio.'],
@@ -64,15 +65,15 @@ function avisos24(x){
  else if(polo.includes(b)&&[14,19].includes(t))add(9,0,'Las puntas del polo pueden levantarse. Si el cuello no queda plano, cambia a camiseta.',matiz('punto'))
  if(formal&&[19,105,9].includes(t))add(0,3,'La parte superior es muy deportiva para esta chaqueta. Prueba una camisa Oxford o un jersey fino.')
  if(suit(x[3])&&camiseta30.includes(t)&&t!==9)[2,3,5,8,9].includes(occasion)?add(0,3,'Para esta ocasión el traje pide camisa o, como mínimo, polo de punto.',{regla:'camiseta',max:5.9}):add(0,3,'Traje con camiseta es una licencia relajada. Una camisa o un polo de punto resultan más elegantes.',matiz('camiseta',7.9))
- if(formal&&t===18)add(0,3,'Si el punto tensa las mangas de la chaqueta, cambia a merino fino.',matiz('punto'))
+ if(formal&&[18,147].includes(t))add(0,3,'Si el punto tensa las mangas de la chaqueta, cambia a merino fino.',matiz('punto'))
  if(formal&&o===59)add(3,10,'La parka puede comprimir las solapas. Elegiría un abrigo que cubra la chaqueta.',{regla:'abrigo'})
  if([58,59,110,111].includes(j)&&o!=null)add(3,10,'Dos abrigos restan movilidad. Deja uno y sustituye el interior por punto fino.',{regla:'abrigo'})
- if([57,82].includes(j)&&group(x[0])===3)add(0,3,'Los dos cuellos pueden competir. Abre la sobrecamisa o cambia la camisa por una camiseta.',matiz('punto'))
+ if([57,82,142,143].includes(j)&&group(x[0])===3)add(0,3,'Los dos cuellos pueden competir. Abre la sobrecamisa o cambia la camisa por una camiseta.',matiz('punto'))
  if(p===112){
  if([61,64,65,68,69,117,125].includes(s))add(1,2,'El calzado pesa demasiado para la pierna descubierta. Prueba náuticos o zapatillas bajas.',{regla:'bermudas'})
  if([52,58,59,108,109,110,111,100,101,102,115,56,139,140,141].includes(j))add(1,3,'La capa exterior resulta pesada con bermudas. Prueba una camisa de lino abierta.',{regla:'bermudas'})
  else if(j===103)add(1,3,'Americana de lino con bermuda funciona en vacaciones. En la ciudad elegiría pantalón largo.',matiz('bermudas',7.9))
- if([12,13,18].includes(t))add(0,1,'El cuello o el tejido abrigan demasiado para unas bermudas. Prueba un polo ligero.',{regla:'bermudas'})
+ if([12,13,18,147].includes(t))add(0,1,'El cuello o el tejido abrigan demasiado para unas bermudas. Prueba un polo ligero.',{regla:'bermudas'})
  }
  if([31,42,43,45].includes(p)||suit(x[3])){
  const k=suit(x[3])?3:1

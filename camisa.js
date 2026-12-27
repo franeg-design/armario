@@ -66,6 +66,6 @@ function pareja27(x){
  if([20,21,23,27,28,86].includes(camisa))return {max:abierta?7.5:8.2,msg:'Con este cuello de vestir prefiero la camiseta oculta. Para enseñarla, elige una Oxford informal, vaquera o de franela.'}
  if([3,6,7,8].includes(tee))return {max:8.2,msg:[6,8].includes(tee)?'Una camiseta larga o muy amplia puede sobresalir y abultar. Prueba una de largo contenido.':'Las dos aberturas compiten. Prueba una camiseta lisa de cuello redondo.'}
  if([56,102,103,115,139,140,141].includes(model(x[3]))&&abierta)return {max:8.2,msg:'Bajo una americana, abrocha la camisa o deja solo la camiseta para evitar solapas superpuestas.'}
- if([22,24,29,85,106,107,131,138].includes(camisa)&&[0,1,2,129].includes(tee))return {plus:true,msg:'La camiseta redonda visible encaja con el aire informal de la camisa. Evita que el bajo de la camiseta sobresalga.'}
+ if([22,24,29,85,106,107,131,138].includes(camisa)&&[0,1,2,129,146].includes(tee))return {plus:true,msg:'La camiseta redonda visible encaja con el aire informal de la camisa. Evita que el bajo de la camiseta sobresalga.'}
  return null
 }

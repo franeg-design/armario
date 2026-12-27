@@ -77,7 +77,7 @@ function try20(j,m){
 function undo20(){if(last20){stopRanking();if(ocasion20){[occasion,season]=ocasion20;put('occasion',occasion);put('season',season);ocasion20=null}look=last20;activate(look);render();last20=null}}
 function file20(i){const m=model(i),c=db[i].c;return (m===132&&c===5?'132b':m===133&&c===0?'133w':m)+'.webp'}
 function original20(i){const m=model(i);return !!print20[m]&&(db[m].c===db[i].c||/[bw]\.webp$/.test(file20(i)))}
-function examplesBtn20(i){const m=model(i);return print20[m]?'<button class="ex20" onclick="gallery20('+m+')">Ver ejemplos ↗</button>':''}
+function examplesBtn20(i){const m=model(i);return print20[m]&&m!==145?'<button class="ex20" onclick="gallery20('+m+')">Ver ejemplos ↗</button>':''}
 function wearText19(i){
  let t=wearBase20(i),m=model(i)
  if(!print20[m])return t

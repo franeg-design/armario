@@ -9,6 +9,12 @@ const fuentes30={
  calcetin:['Permanent Style · Calcetines y pantalón','https://www.permanentstyle.com/2009/04/the-rules-and-how-to-break-them-your-socks-should-match-your-trousers'],
  quiebre:['Permanent Style · El largo del pantalón','https://www.permanentstyle.com/2008/09/the-rules-and-how-to-break-them-no-1.html'],
  weinas:['Permanent Style · Combinar dibujos con Andreas Weinås','https://www.permanentstyle.com/2016/11/combining-colours-and-patterns-how-to-dress-like-andreas-weinas'],
+ chore:['MR PORTER · La chaqueta de trabajo francesa','https://www.mrporter.com/en-us/journal/fashion/the-storied-history-of-the-french-workwear-jacket-555802'],
+ bretona:['The Modest Man · La camiseta marinera','https://www.themodestman.com/breton-stripe-guide/'],
+ faena:['Heddels · El pantalón de faena','https://www.heddels.com/2023/05/the-heddels-fatigue-pant-guide-2023'],
+ escalada:['Field Mag · Historia de Gramicci','https://www.fieldmag.com/articles/complete-history-of-gramicci'],
+ anorak:['Napapijri · Guía del anorak','https://www.napapijri.com/en-be/blogs/product-guides/napapijri-guide-to-anoraks'],
+ pescador:['Paul James · El jersey de pescador','https://www.pauljamesknitwear.com/blogs/journal/the-history-of-fishermans-jumpers'],
  escala:['Gentleman’s Gazette · La escala de formalidad','https://gentlemansgazette.com/the-formality-scale-how'],
  marronGG:['Gentleman’s Gazette · Zapatos marrones','https://www.gentlemansgazette.com/how-to-wear-brown-shoes-boots-men/'],
  botones:['Gentleman’s Gazette · Cómo abrochar la chaqueta','https://www.gentlemansgazette.com/how-to-button-your-suits/'],
@@ -82,11 +88,11 @@ const reglas30={
  botones:['Proporción','Qué botones se abrochan','La chaqueta está cortada para cerrarse en la cintura. El último botón suelto deja caer bien el delantero.','Dos botones, cierra el de arriba. Tres, el central. Al sentarte, desabrocha. La cruzada se lleva cerrada.','En el chaleco sencillo se deja libre el último.',['botones']]
 }
 const liso30=[56,103],textura30=[102,115,139,140,141],blazer30=[...liso30,...textura30]
-const vestir30=[31,42,43,45],vaquero30=[30,38,39,40],chino30=[32,33,34,35,36,37,41,47]
-const camiseta30=[0,1,2,3,4,5,6,7,8,9,129],vestirCamisa30=[20,21,23,26,27,28,86]
+const vestir30=[31,42,43,45],vaquero30=[30,38,39,40],chino30=[32,33,34,35,36,37,41,47,148,149]
+const camiseta30=[0,1,2,3,4,5,6,7,8,9,129,145,146],vestirCamisa30=[20,21,23,26,27,28,86]
 const zapatilla30=[60,63,66,67,116],piel30=[61,62,64,65,69,117,124,125]
-const corta30=[50,51,52,53,54,55,81,83,128]
-const frio30=[13,18,29,43,44,52,58,59,68,76,102,107,109,111,115,121,123],calor30=[9,24,46,85,103,112,114,118,119]
+const corta30=[50,51,52,53,54,55,81,83,128,144]
+const frio30=[13,18,29,43,44,52,58,59,68,76,102,107,109,111,115,121,123,143,147],calor30=[9,24,46,85,103,112,114,118,119]
 const tierra30=[10,12,14,17,24,25,53,54,55,56,57,58,66,67,68,71],marronClaro30=[14,53,55,57,58,63,69,71]
 const cuadros30=[107,135,138,139,141]
 const lab30=hex=>{
@@ -100,10 +106,10 @@ const distancia30=(a,b)=>Math.hypot(...labs30[a].map((v,k)=>v-labs30[b][k]))
 const tono30=c=>colors[c].toLowerCase()
 // Mínimos por ocasión. Cada fila indica posición, modelos que no encajan y consejo.
 const ocasion30={
- 2:[[0,[3,5,6,7,8,9,19,24,105],'Para trabajar elegiría una camisa, un polo o un jersey fino.'],[1,[39,112,113],'Para trabajar es más seguro un chino o un pantalón de lana.'],[2,[67,68,119],'Para trabajar preferiría mocasín, Derby o una zapatilla lisa de piel.']],
- 3:[[0,[...camiseta30,19,24,29,105,106,107,132,137,138],'En una reunión, una camisa lisa da más autoridad.'],[1,[30,38,39,40,46,112,113,114],'En una reunión cambiaría a pantalón de lana o chino oscuro.'],[2,[60,63,66,67,68,116,118,119],'En una reunión, mejor Derby, Oxford o mocasín oscuro.'],[3,[50,51,53,54,55,57,59,80,81,82,83,108,109,128],'En una reunión, la americana o el traje encajan mejor.']],
- 5:[[0,[...camiseta30,19,24,29,105,106,107,138],'Para una cena elegante, camisa, polo de punto o cuello alto fino.'],[1,[39,112,113],'Para una cena elegante, pantalón de lana o vaquero oscuro liso.'],[2,[60,63,66,67,68,116,118,119],'Para una cena elegante, zapato o botín de piel o ante.'],[3,[54,55,57,59,80,81,82,108,109],'Para una cena elegante, americana, abrigo o una cazadora de ante o piel.']],
- 8:[[0,[3,5,6,7,8,9,19,105,107,138],'En una celebración luce más una camisa o un polo de punto.'],[1,[39,112,113],'En una celebración, pantalón largo de línea limpia.'],[2,[63,67,68,116,118,119],'En una celebración, mocasín, Derby o Chelsea.'],[3,[54,57,59,80,82,108,109],'En una celebración, americana o traje.']]
+ 2:[[0,[3,5,6,7,8,9,19,24,105],'Para trabajar elegiría una camisa, un polo o un jersey fino.'],[1,[39,112,113,149],'Para trabajar es más seguro un chino o un pantalón de lana.'],[2,[67,68,119],'Para trabajar preferiría mocasín, Derby o una zapatilla lisa de piel.']],
+ 3:[[0,[...camiseta30,19,24,29,105,106,107,132,137,138],'En una reunión, una camisa lisa da más autoridad.'],[1,[30,38,39,40,46,112,113,114,148,149],'En una reunión cambiaría a pantalón de lana o chino oscuro.'],[2,[60,63,66,67,68,116,118,119],'En una reunión, mejor Derby, Oxford o mocasín oscuro.'],[3,[50,51,53,54,55,57,59,80,81,82,83,108,109,128,142,143,144],'En una reunión, la americana o el traje encajan mejor.']],
+ 5:[[0,[...camiseta30,19,24,29,105,106,107,138],'Para una cena elegante, camisa, polo de punto o cuello alto fino.'],[1,[39,112,113,148,149],'Para una cena elegante, pantalón de lana o vaquero oscuro liso.'],[2,[60,63,66,67,68,116,118,119],'Para una cena elegante, zapato o botín de piel o ante.'],[3,[54,55,57,59,80,81,82,108,109,142,143,144],'Para una cena elegante, americana, abrigo o una cazadora de ante o piel.']],
+ 8:[[0,[3,5,6,7,8,9,19,105,107,138],'En una celebración luce más una camisa o un polo de punto.'],[1,[39,112,113,148,149],'En una celebración, pantalón largo de línea limpia.'],[2,[63,67,68,116,118,119],'En una celebración, mocasín, Derby o Chelsea.'],[3,[54,57,59,80,82,108,109,142,143,144],'En una celebración, americana o traje.']]
 }
 // Añade a los avisos los criterios que dependen del color, la estación, la ocasión y el volumen.
 function avisos30(x,m,add){
@@ -126,7 +132,7 @@ function avisos30(x,m,add){
  if(s===117){
   if([...vaquero30,44,46,113,114].includes(p))add(1,2,'El Oxford es demasiado formal para este pantalón. Un Derby, un mocasín o un botín de ante encajan mejor.',{regla:'oxford'})
   else if(chino30.includes(p))add(1,2,'Con chino resulta algo rígido. Un Derby o un mocasín baja el tono sin perder elegancia.',{regla:'oxford',soft:true,max:8.2})
-  if([...corta30.filter(v=>v!==52),57,59,80,82,108,109].includes(j))add(2,3,'El Oxford pide americana, traje o abrigo. Con esta chaqueta elegiría Derby o botín.',{regla:'oxford'})
+  if([...corta30.filter(v=>v!==52),57,59,80,82,108,109,142,143].includes(j))add(2,3,'El Oxford pide americana, traje o abrigo. Con esta chaqueta elegiría Derby o botín.',{regla:'oxford'})
  }
  // Piel de cinturón y calzado.
  if(belt!=null&&piel30.concat(117).includes(s)&&!sameLeather22(c(4),c(2))){
@@ -155,6 +161,8 @@ function avisos30(x,m,add){
  if([36,38].includes(p)&&([67,68].includes(s)||t===6))add(1,t===6?0:2,'La pernera ceñida exagera el volumen de la otra pieza. Prueba un corte recto o ligeramente entallado.',{regla:'volumen',soft:true})
  // Prendas utilitarias junto a sastrería.
  if(blazer&&p===113)add(1,3,'Los bolsillos de carga chocan con la solapa. Con americana elegiría chino, lana o vaquero oscuro.',{regla:'formalidad'})
+ if((blazer||traje)&&[148,149].includes(p))add(1,3,p===149?'El cinturón de cinta y el corte de monte quedan lejos de la solapa. Con americana elegiría chino o vaquero oscuro.':'Los bolsillos por fuera le quitan seriedad a la americana. Funciona mejor con chaqueta de trabajo o cazadora.',{regla:'formalidad',soft:p===148})
+ if(p===149&&belt!=null)add(4,1,'Este pantalón ya trae su cinturón de cinta. Quita el otro.',{regla:'cuero',soft:true})
  if(blazer&&[5,6,8].includes(t))add(0,3,'El largo o la amplitud de la camiseta asoma bajo la americana. Una redonda entallada queda limpia.',{regla:'formalidad',soft:true,max:8.2})
  if(p===113&&[65,117,62,124].includes(s))add(1,2,'El cargo pide zapatilla o botín. Este zapato es de otro registro.',{regla:'formalidad',soft:s!==117})
  if(p!=null&&vestir30.includes(p)&&[68,116,118,119,67].includes(s))add(1,2,'La lana de vestir necesita un calzado de línea fina. Prueba mocasín, Derby o Chelsea.',{regla:'formalidad'})
@@ -167,7 +175,7 @@ function avisos30(x,m,add){
   if(p!=null&&!vestir30.includes(p))add(1,3,'El chaleco de sastre acompaña mejor a un pantalón de lana. Con chino o vaquero queda a medio camino.',{regla:'formalidad',soft:true,max:8.2})
  }
  // Calzado de verano con capas de abrigo.
- if([118,119].includes(s)&&[50,52,53,57,58,59,80,82,83,108,109,110,111,128].includes(j))add(2,3,'Calzado de verano con una capa de abrigo. Prueba zapatilla de piel, mocasín o botín.',{regla:'temporada'})
+ if([118,119].includes(s)&&[50,52,53,57,58,59,80,82,83,108,109,110,111,128,143,144].includes(j))add(2,3,'Calzado de verano con una capa de abrigo. Prueba zapatilla de piel, mocasín o botín.',{regla:'temporada'})
  else if(s===119&&j!=null&&j!==103)add(2,3,'La alpargata se lleva sin chaqueta o con una americana de lino.',{regla:'temporada',soft:true,max:8.2})
  if([108,109].includes(j)&&(calor30.includes(t)||calor30.includes(p)))add(3,calor30.includes(t)?0:1,'El acolchado abriga y esta prenda es de calor. Una cazadora ligera o una sobrecamisa las equilibra.',{regla:'temporada',soft:true,max:8.2})
  if(p===113&&[58,111].includes(j))add(1,3,'El abrigo de paño es de vestir y el cargo, de batalla. Una parka o una chaqueta encerada le van mejor.',{regla:'formalidad',soft:true,max:8.2})
@@ -195,7 +203,7 @@ function avisos30(x,m,add){
  if(vivos.length>2)add(vivos[0],vivos[1],'Hay '+vivos.length+' colores con carácter a la vez. Quédate con uno y pasa el resto a marino, gris, blanco o marrón.',{regla:'acentos'})
  // Ocasión.
  for(const [k,no,msg] of ocasion30[occasion]||[])if(no.includes(m[k]))add(k,k,msg,{regla:'ocasion'})
- if(occasion===2&&[0,1,2,4,129].includes(t)&&!blazer&&!traje)add(0,0,'Para trabajar, la camiseta gana bajo una americana. Sin ella elegiría camisa o polo de punto.',{regla:'ocasion',soft:true})
+ if(occasion===2&&[0,1,2,4,129,145,146].includes(t)&&!blazer&&!traje)add(0,0,'Para trabajar, la camiseta gana bajo una americana. Sin ella elegiría camisa o polo de punto.',{regla:'ocasion',soft:true})
  if(occasion===8&&([0,1,2,4].includes(t)&&!blazer&&!traje||t===129))add(0,0,'En una celebración, una camisa o un polo de punto queda más cuidado.',{regla:'ocasion',soft:true})
  if([5,8].includes(occasion)&&vaquero30.includes(p)&&(!blazer||claro(1)>32))add(1,1,'Si llevas vaquero, que sea oscuro, liso y con americana. Un pantalón de lana resulta más seguro.',{regla:'ocasion',soft:true})
  if(occasion===8&&s===60)add(2,2,'Una zapatilla impecable puede pasar. Un mocasín o un Chelsea viste más.',{regla:'ocasion',soft:true})
@@ -238,7 +246,7 @@ function porque30(x){
  else if([58,110,111].includes(j)||[58,110,111].includes(m[10]))out.push(['Proporción','El abrigo dibuja una vertical larga y ordena las capas.'])
  else if([37,39].includes(p))out.push(['Proporción','Con pernera amplia, mantén contenida la parte de arriba.'])
  else if([31,42,43,45].includes(p)||traje)out.push(['Proporción','La raya y la caída de la lana estilizan la pierna.'])
- const mateZ=[61,62,64,66,124,125].includes(s),mateR=[0,1,3].find(k=>[43,44,102,115,17,18,10,12,13,87,50,83,128].includes(m[k]))
+ const mateZ=[61,62,64,66,124,125].includes(s),mateR=[0,1,3].find(k=>[43,44,102,115,17,18,10,12,13,87,50,83,128,143,147].includes(m[k]))
  if(mateZ&&mateR!=null)out.push(['Tejido','El ante del calzado comparte el acabado mate de '+nombre(mateR)+'.'])
  else if([65,69,117].includes(s)&&(traje||[31,45].includes(p)))out.push(['Tejido','La piel lisa acompaña el acabado limpio de la lana.'])
  return out
@@ -265,13 +273,21 @@ const formulas30=[
  ['Verano de día',6,2,[[0,85,0],[1,112,1],[2,118,12]],'Lino, sarga ligera y náutico. El blanco y el marino bastan y el calzado bajo aligera la pierna.',['bermuda','verano']],
  ['Noche de verano',4,2,[[0,85,7],[1,114,10],[2,62,12],[3,103,1]],'Lino sobre lino con dos intensidades muy distintas. El mocasín oscuro ancla los tonos claros.',['verano','separados']],
  ['Paseo con lluvia',6,3,[[0,10,3],[1,40,13],[2,68,6],[3,81,1],[12,121,1]],'La Harrington técnica para el agua y el punto abriga debajo. Marino, gris e índigo no se estorban y la bota aguanta el suelo mojado.',['tres']],
- ['Pana y lana de cordero',1,4,[[0,18,3],[1,44,10],[2,64,12],[3,57,1]],'Pana, lana y ante son mates y con relieve. El marino y el gris enfrían los tonos tierra de abajo.',['telas','tres']]
+ ['Pana y lana de cordero',1,4,[[0,18,3],[1,44,10],[2,64,12],[3,57,1]],'Pana, lana y ante son mates y con relieve. El marino y el gris enfrían los tonos tierra de abajo.',['telas','tres']],
+ ['Pana y camiseta blanca',6,3,[[0,146,0],[1,40,13],[2,63,3],[3,143,1]],'La pana pone la textura y la camiseta gruesa, la luz junto a la cara. El vaquero, con una vuelta pequeña.',['telas']],
+ ['Día de viento y agua',6,3,[[0,19,1],[1,149,11],[2,63,3],[3,144,4]],'El anorak corta el viento y el pantalón de escalada deja moverse. Los dos son de monte y se entienden sin esfuerzo.',['anorak','escalada']],
+ ['Paseo por el puerto',6,4,[[0,147,1],[1,40,13],[2,125,12],[3,80,11]],'Encerado por fuera y lana gruesa por dentro. Es el conjunto para una mañana de invierno junto al mar.',['pescador','telas']],
+ ['Harrington burdeos',6,3,[[0,146,0],[1,41,3],[2,66,1],[3,51,5]],'El burdeos es el único color. Camiseta blanca y chino gris lo dejan hablar solo.',['tres']],
+ ['Chaleco y camisa de rayas',1,3,[[0,134,7],[1,40,13],[2,125,12],[3,108,2]],'La raya fina asoma por el chaleco liso y el vaquero oscuro calma los dos. Es la versión más arreglada para diario.',['dibujos']],
+ ['Cuadros y vaquero con vuelta',6,3,[[0,138,2],[1,40,13],[2,125,12]],'Los cuadros van solos, sin nada más con dibujo. La vuelta del vaquero deja ver el botín.',['dibujos']],
+ ['Pescador y sarga',6,3,[[0,147,2],[1,148,10],[2,125,12]],'El jersey grueso hace de chaqueta en días secos. El pantalón recto compensa su volumen.',['pescador','faena']],
+ ['Cena en la Parte Vieja',4,3,[[0,11,1],[1,44,12],[2,62,12],[3,51,1]],'Polo de punto, pana y ante. Conserva el aire del norte y ya no parece ropa de monte.',['telas']]
 ]
 let ocasion20=null
 // Cinturón a juego con el calzado. Con zapatillas o calzado de verano basta uno trenzado y discreto.
 function conCinturon40(x){
  const s=model(x[2]),c=db[x[2]].c
- if(x[4]==null)x[4]=!piel30.concat(117).includes(s)?tintID(126,12):black22.includes(c)?tintID(71,6):tintID(70,families[70].some(i=>db[i].c===c)?c:12)
+ if(x[4]==null&&model(x[1])!==149)x[4]=!piel30.concat(117).includes(s)?tintID(126,12):black22.includes(c)?tintID(71,6):tintID(70,families[70].some(i=>db[i].c===c)?c:12)
  return x
 }
 const conjunto30=n=>{const x=Array(14).fill(null);for(const [k,m,c] of formulas30[n][3])x[k]=tintID(m,c);return conCinturon40(x)}
@@ -314,7 +330,7 @@ function reglasDe30(i){
  if(zapatilla30.includes(m))r.push('zapatillas')
  if([61,62,64,65,69,124,125].includes(m))r.push('calzado')
  if([58,59,110,111].includes(m))r.push('abrigo')
- if([10,12,13,17,18,87,104].includes(m))r.push('punto')
+ if([10,12,13,17,18,87,104,147].includes(m))r.push('punto')
  if([102,103,115,43,44,46,85,114].includes(m))r.push('temporada')
  if(g===4&&m!==112&&r.length<2)r.push('bajo')
  return r.length?'<div class="saber30"><b>Para saber más</b>'+r.slice(0,2).map(k=>'<button class="porque30" onclick="regla30(\''+k+'\')">'+reglas30[k][1]+'</button>').join('')+'</div>':''

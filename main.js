@@ -24,7 +24,7 @@ const additions=[
 ['Corbata de seda',7,120,'51824i'],['Gorro de lana',7,121,'81526'],['Pañuelo de bolsillo',7,122,'07152'],['Bufanda lisa',7,76,'53128i'],
 ['Mocasín de ante con antifaz',6,62,'c16a5'],['Botín desert de cordones',6,64,'ac183'],['Cinturón trenzado',7,70,'c1a6b'],['Corbata de punto',7,127,'15268'],
 ['Cazadora de ante con botones',5,50,'c18b6'],['Camiseta de manga larga',1,1,'01823'],['Chaleco de vestir',5,56,'3816c'],['Camisa Oxford',3,22,'70138']]
-additions.push(...models20)
+additions.push(...models20,...nuevas48)
 const modelRows=catalog.slice(),families={},active=read('activeTones',{})
 const extraSlots={120:11,121:12,122:13,127:11}
 const special={10:'18305264i',11:'2158364',12:'813652',13:'618352',17:'51823ei',19:'13862',56:'1835c',57:'2138b',84:'51024',87:'21853',41:'a138b',58:'18ec6',76:'81523',60:'01635',40:'d1867'}
@@ -69,8 +69,8 @@ function paletteRule22(ms,classic,more=[]){
 const knit22=[1,8,2,5,3,6,54,66,4,23,37,18,35,67,68,45,28,38,47,22,10,17,20,24,7,0,14,57,12,11,34,58,13,9,64]
 const casual22=[0,1,6,3,8,2,5,7,4,13,17,20,22,23,28,30,31,34,35,37,38,40,58,64,65,11,10,12,54,66,67,24,27,45]
 const extra22=[14,18,19,21,25,26,29,32,36,39,41,42,44,46,48,49,50,51,52,56,57,63,68,9]
-paletteRule22([0,1,2,3,4,5,6,7,8,9,129],casual22,extra22)
-paletteRule22([10,12,13,14,15,17,18,87,104],knit22,extra22.concat([26,30,32,39,40,48,49,52,56,65]))
+paletteRule22([0,1,2,3,4,5,6,7,8,9,129,145,146],casual22,extra22)
+paletteRule22([10,12,13,14,15,17,18,87,104,147],knit22,extra22.concat([26,30,32,39,40,48,49,52,56,65]))
 paletteRule22([11,16,84],[1,0,2,5,7,8,6,3,35,4,37,13,27,30,34,38,17,20,23,54,66,12],extra22)
 paletteRule22([19,105],[3,1,6,8,2,5,0,13,20,37,38,64,65,17,11,4,28,30,34,35,40,10,54],extra22)
 paletteRule22([20,21,23,27,86],[0,7,27,21,49,34,1,6,48,20],[3,5,8,13,17,25,26,28,30,31,35,42,58])
@@ -81,16 +81,16 @@ paletteRule22([132,133,136,137],[1,5,0,7,13,2,6,8,35,28,4,18,45,37],[17,20,22,23
 paletteRule22([30,38,39,40,54,106],[13,30,6,64,31,65,1,8,28,9],[0,3,17,20,22,23,34,35])
 paletteRule22([54,106],[13,30,6,64,31,65,1,8,28,9],[3,20,22,23,34,35])
 paletteRule22([31,42,43,45],[8,3,1,23,6,28,20,22,54,66,67,68,24,58,35,9],[10,11,12,13,17,21,37,38,57])
-paletteRule22([32,33,34,35,36,37,41,47],[1,8,3,10,58,11,6,20,23,13,24,28,38,41,54,66,67,68,56,64,65,12,22,17],[0,2,5,7,14,21,25,30,31,34,35,37,40,45,53,57])
+paletteRule22([32,33,34,35,36,37,41,47,148,149],[1,8,3,10,58,11,6,20,23,13,24,28,38,41,54,66,67,68,56,64,65,12,22,17],[0,2,5,7,14,21,25,30,31,34,35,37,40,45,53,57])
 paletteRule22([44,113],[11,1,8,6,38,41,12,54,66,68,10,24,58,57],[2,3,5,13,14,17,20,23,37,45,52,53,56,64,67])
 paletteRule22([46,112,114],[1,10,58,20,17,0,3,11,56,7,8,25,31,34,40,41,24,6,68],[2,5,12,13,21,27,30,35,38,49,54,66])
 paletteRule22([50,83,115,128],[12,54,66,1,67,68,57,53,55,69,11,14,24,58,8,6],[2,3,5,10,13,23,28,37,38,41,56])
-paletteRule22([51,52,55,81,108,109],[1,8,6,2,11,13,3,23,28,38,37,5,54,66,24,10,58],[4,12,14,17,20,22,30,34,35,40,41,45,57,64,67,68])
+paletteRule22([51,52,55,81,108,109,144],[1,8,6,2,11,13,3,23,28,38,37,5,54,66,24,10,58],[4,12,14,17,20,22,30,34,35,40,41,45,57,64,67,68])
 paletteRule22([53],[6,12,54,66,64,9,57,55,69],[1,5,8,11,28,45,53,67])
 paletteRule22([56,102,130,139,140,141],[1,8,3,23,28,22,35,54,66,67,68,24,12,13,20,38],[2,5,6,10,11,14,17,34,37,45,57,58])
 paletteRule22([100,101],[1,8,3,28,23,22,6,9,35,20,13],[10,11,17,24,38,54,58,66,67,68])
 paletteRule22([103],[1,10,58,3,20,17,7,34,11,24,56,68],[0,2,8,12,13,21,25,28,30,31,35,38,40,54,66,67])
-paletteRule22([57,82],knit22,[30,31,34,40,41,52,56,65])
+paletteRule22([57,82,142,143],knit22,[30,31,34,40,41,52,56,65])
 paletteRule22([58,110,111],[1,8,6,3,14,10,58,28,23,54,66,68,24,11,38],[2,5,12,13,17,20,22,35,37,41,56,57,67])
 paletteRule22([59,80],[11,1,38,6,8,2,37,41,54,12,66,24],[3,5,10,13,14,23,28,40,57,58,68])
 paletteRule22([60,63,66,67],[0,1,6,3,20,17,8,21,13,10,58,5,11,22,23,24,30,31,34,38,64,65],[2,4,7,12,14,25,26,27,28,35,37,40,45,53,54,56,57,67,68])
@@ -261,9 +261,9 @@ function list(){
  $('boardTitle').textContent=homeOnly?'Mi armario':'Tu conjunto'
  const words=norm($('query').value).replace(/pasley|cachemira persa/g,'paisley').split(/\s+/)
  const a=[]
- for(const m of allModels){
-  if(tab===9?!print20[m]:tab&&db[m].g!==tab)continue
-  const matches=available(m).filter(i=>words.every(w=>norm(label(i)+' '+alias22(db[i].c)+' '+(print20[m]?'estampados ':'')+colors[db[i].c]+' '+tabs[group(i)]+' '+(db[i].c===0?'blanca puro':db[i].c===8?'marengo':db[i].c===12?'marrón oscuro':'')+' '+(jeans16(m)?'jeans denim':'')).includes(w)))
+ for(const m of tab===pestana48?prendas48.keys():allModels){
+  if(tab===9?!print20[m]:tab&&tab!==pestana48&&db[m].g!==tab)continue
+  const matches=available(m).filter(i=>words.every(w=>norm(label(i)+' '+alias22(db[i].c)+' '+(print20[m]?'estampados ':'')+(esCantabrica48(m)?'cantabrico donosti donostia ':'')+colors[db[i].c]+' '+tabs[group(i)]+' '+(db[i].c===0?'blanca puro':db[i].c===8?'marengo':db[i].c===12?'marrón oscuro':'')+' '+(jeans16(m)?'jeans denim':'')).includes(w)))
   if(homeOnly)a.push(...matches);else if(matches.length)a.push(matches.includes(active[m])?active[m]:matches[0])
  }
  $('count').textContent=homeOnly?(a.length===1?'1 prenda propia':a.length+' prendas propias'):a.length+(a.length===1?' modelo':' modelos')+' · '+tintas.length+' tonos en la paleta'
@@ -273,7 +273,7 @@ function list(){
  $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<div class="aviso32"><p>No hay prendas con esas palabras.</p><button class="second full" onclick="abrirBuscador39($(\'query\').value)">Buscar en toda la aplicación</button></div>')
 }
 function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
-$('cats').innerHTML=[...tabs,'Estampados'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
+$('cats').innerHTML=[...tabs,'Estampados','Cantábrico'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
 $('query').oninput=()=>{list();$('grid').scrollTop=0}
 const cuts=[[10,9.5,9.5,8.5,7,7,4,3,2,5],[10,10,9.5,9,9,8.5,9.5,9.5,9,8],[9.5,9,9,8.5,8.5,8,6,5,9,8.5],[9.5,9.5,9,9,8.5,8.5,6,5,3,2],[9,9,9,9,8.5,9,8.5,8.5],[10,10,9.5,9.5,9,9,9,8.5,8.5,5],[9.5,9.5,9.5,9,9,9,9,5,7,9],Array(10).fill(8.5),[8,9,4,9,9,9,9.5,10]]
 const cut=i=>cuts[Math.floor(i/10)][i%10],tone=i=>[9,9.7,9.5,8.4,9.4,9.2,8.9,9,9.4,9,6.2,6.4,8.3,9][db[i].c]
@@ -419,7 +419,7 @@ if(cut(worst)<7.5)notes.push(['Prueba un cuello redondo y un largo contenido.','
 if(has(8)&&has(38,39))limit(6.9,'Desequilibrio entre largo y volumen')
 vals[5]=avg(core.map(i=>[8,38,39,67,7].includes(i)?6.8:[6,37,55].includes(i)?8.1:[3,9,26,27].includes(i)?7.8:9.2))
 let winter=has(12,13,17,18,28,29,43,44,52,58,59,76),summer=has(9,24,46,85),warm=has(50,51,52,53,56,57,58,59,80,81,82,83)
-if([102,108,109,111,115].includes(model(selection[3]))||model(selection[0])===107||x[12]!=null)winter=true
+if([102,108,109,111,115,143].includes(model(selection[3]))||model(selection[0])===107||x[12]!=null)winter=true
 if(shorts||model(selection[3])===103||[118,119].includes(model(selection[2])))summer=true
 let fabric=winter&&summer?6.2:has(42,43,45)&&has(11,12,13,17,56,58,61,62,65)?9.5:has(40,30)&&has(50,51,54,57,61,64)?9.3:8
 if(season===2&&winter||season===4&&summer&&!warm){fabric-=3.5;notes.push('Revisaría el grosor de las capas para la estación seleccionada.')}
@@ -656,7 +656,7 @@ const [t,p,s,j,,,,,,base,over]=x.map((v,k)=>k===1&&suit(x[3])?31:ref(v))
 if(doble25(x)&&x[11]!=null&&modo25(x)!=='Cerrada')return false
 if(t===base||j!=null&&j===over)return false
 if(!fill){
- if(season===2&&[102,108,109,111,115].includes(model(x[3])))return false
+ if(season===2&&[102,108,109,111,115,143].includes(model(x[3])))return false
  if(season===4&&[112,114,118,119].some(m=>x.some(i=>model(i)===m)))return false
  if(!sin26&&season===4&&over==null){
    if([9,16,24,84,85].includes(t)||p===46||[55,54,57].includes(j))return false

@@ -4,6 +4,13 @@ function pairing(i){
  // Modelos, versión más vestida, versión más informal y motivo.
  const tips=[
  [[0,1,2,5,129],'Bajo una americana blanda o una cazadora de ante, con chinos y mocasines. Elige una camiseta lisa y con cuerpo.','Con sobrecamisa abierta, vaqueros oscuros y zapatillas bajas.','El cuello redondo queda por encima de la solapa y dibuja una línea limpia junto a la cara.'],
+ [[146],'Bajo una sobrecamisa de pana, con pantalón de pinzas y botín de ante.','Sola, con vaquero recto y zapatilla retro.','El tejido grueso cae recto y no parece ropa interior, así que puede ir sin nada encima.'],
+ [[147],'Con pantalón de sarga recto y botín de ante. Encima, un abrigo amplio.','Con vaquero recto, chaqueta encerada y bota.','Es una prenda con mucho cuerpo. Un pantalón recto y liso la equilibra.'],
+ [[142],'Sobre un jersey fino o un polo de punto, con chino y botín de ante.','Abierta sobre camiseta lisa o marinera, con pantalón recto y zapatilla baja.','Tiene el corte de una chaqueta y el peso de una camisa. Una sola prenda de trabajo por conjunto es suficiente.'],
+ [[143],'Sobre cuello alto fino, con pantalón de lana gris y Chelsea de ante.','Abierta sobre camiseta gruesa, con vaquero oscuro y zapatilla retro.','La pana aporta relieve. Se luce junto a telas lisas y mates.'],
+ [[144],'Sobre jersey liso, con chino oscuro y zapatilla de ante.','Con sudadera, pantalón de escalada y zapatilla retro.','Es una prenda técnica. En un tono oscuro y mate se ve urbana, no de excursión.'],
+ [[148],'Con polo de punto o jersey fino por dentro y botín de ante.','Con marinera o camiseta gruesa, chaqueta corta y zapatilla baja.','Es recto y amplio. Con algo corto o recogido arriba, la silueta se ordena.'],
+ [[149],'Con jersey liso y zapatilla de ante. No lo llevaría más arreglado.','Con anorak o sudadera y zapatilla retro.','Es cómodo y se estrecha un poco en el tobillo, así que la zapatilla se ve entera.'],
  [[4],'Bajo un cárdigan o una cazadora ligera, con chinos y mocasines.','Sola, con vaqueros rectos y zapatillas bajas.','Un pico corto aligera el cuello sin enseñar demasiado pecho.'],
  [[3,7],textoPerfil('henley','Con vaqueros rectos y una cazadora corta. Lleva la abertura poco profunda.'),null,'La tapeta o el pico ya dan interés, así que el resto puede ser liso.'],
  [[6,8,9],'Reserva esta prenda para planes informales. Una cazadora corta encima la ordena.','Con vaquero recto y zapatillas sencillas. Vigila que el bajo no te acorte visualmente las piernas.','Su forma es la protagonista. El pantalón y el calzado deben ser tranquilos.'],

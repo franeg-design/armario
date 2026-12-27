@@ -1,6 +1,6 @@
 // «Según el plan» con la ropa marcada como propia. Usa la misma nota y los mismos avisos que el Probador.
 let solo46=false,mios46={clave:'',filas:null},turno46=0
-const ante46=[50,61,62,64,66,83,118,119,124,125,128],agua46=[59,80,81,110],largos46=[58,59,110,111]
+const ante46=[50,61,62,64,66,83,118,119,124,125,128],agua46=[59,80,81,110,144],largos46=[58,59,110,111]
 // Nota mínima, cuántos se enseñan y cuánto resta repetir prenda de arriba, pantalón, calzado o chaqueta.
 const minimo46=8.5,opciones46=4,peso46=[.4,.2,.12,.3]
 function cambiarSolo46(v){solo46=v;put('planMio',v);opcion35=0;pintarOcasion35()}
@@ -11,7 +11,7 @@ const clases46=[
  ['alto','Cuello alto',[12,13]],['polo','Polo',[11,16,84]],['punto','Jersey',punto42],['sudadera','Sudadera',[19,105]],['camiseta','Camiseta',camiseta30],
  ['vaquero','Vaquero',vaquero30],['chino','Chino',chino30],['vestir','Pantalón de lana',vestir30],['pana','Pantalón de pana',[44]],['lino','Pantalón de lino',[46,114]],['bermuda','Bermuda',[112]],
  ['zapatilla','Zapatilla',zapatilla30],['zapato','Zapato',[65,117]],['mocasin','Mocasín',[62,124]],['botin','Botín',[61,64,68,69,125]],['nautico','Náutico',[118,119]],
- ['traje','Traje',[100,101]],['americana','Americana',blazer30],['sobrecamisa','Sobrecamisa',[57,82]],['cazadora','Cazadora',[...corta30,80,109,108]],['largo','Abrigo',largos46]
+ ['traje','Traje',[100,101]],['americana','Americana',blazer30],['sobrecamisa','Sobrecamisa',[57,82,142,143]],['cazadora','Cazadora',[...corta30,80,109,108]],['largo','Abrigo',largos46]
 ]
 const clase46=i=>clases46.find(c=>c[2].includes(model(i)))||[group(i)===3?'camisa':'otra',group(i)===3?'Camisa':label(i)]
 function admite46(){

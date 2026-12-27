@@ -1,7 +1,9 @@
 const commerce={
- s:['Suitsupply','suitsupply.com/es-es/men'],d:['Massimo Dutti','massimodutti.com/es/hombre'],p:['Pedro del Hierro','pedrodelhierro.com/es/es/hombre'],u:['Uniqlo','uniqlo.com/es/es/men'],m:['Mirto','mirto.com'],z:['Meermin','eu.meermin.com/es'],v:['Vans','vans.com/es-es'],c:['El Corte Inglés','elcorteingles.es'],l:['Scalpers','scalperscompany.com'],g:['Multiópticas','multiopticas.com/es'],r:['Joyería Suárez','joyeriasuarez.com'],o:['Óptica Universitaria','opticauniversitaria.es'],k:['Loreak Mendian','loreakmendian.com/es']
+ s:['Suitsupply','suitsupply.com/es-es/men'],d:['Massimo Dutti','massimodutti.com/es/hombre'],p:['Pedro del Hierro','pedrodelhierro.com/es/es/hombre'],u:['Uniqlo','uniqlo.com/es/es/men'],m:['Mirto','mirto.com'],z:['Meermin','eu.meermin.com/es'],v:['Vans','vans.com/es-es'],c:['El Corte Inglés','elcorteingles.es'],l:['Scalpers','scalperscompany.com'],g:['Multiópticas','multiopticas.com/es'],r:['Joyería Suárez','joyeriasuarez.com'],o:['Óptica Universitaria','opticauniversitaria.es'],k:['Loreak Mendian','loreakmendian.com/es'],e:['Dela Store','delastore.com/es'],b:['BLAW','blawstore.com/es'],a:['Atlas Stoked','atlasstoked.com']
 }
-function stores9(i){
+// Las prendas del estilo cantábrico empiezan por las tiendas de Donostia.
+function stores9(i){return [...new Set((prendas48.get(model(i))?.[0]||'')+tiendasDe9(i))].join('')}
+function tiendasDe9(i){
  const m=model(i)
  if([72,73].includes(m))return 'cr'
  if([74,75].includes(m))return 'goc'
@@ -10,10 +12,10 @@ function stores9(i){
  if(group(i)===6)return 'zdsc'
  if(group(i)===3)return 'msdpc'
  if([56,58,100,101,102,103,110,111,115,120,122,127,130,42,43,45].includes(m))return 'spdc'
- if([57,81,82].includes(m))return 'kdusc'
+ if([57,81,82,142,143,144].includes(m))return 'kdusc'
  if([19,105].includes(m)||group(i)===1)return 'udlkc'
  if([30,40].includes(m))return 'udlc'
- if([10,14,17,18,34,59,87].includes(m))return 'dpusck'
+ if([10,14,17,18,34,59,87,147,148,149].includes(m))return 'dpusck'
  return 'dpusc'
 }
 function searchTerm(i){
