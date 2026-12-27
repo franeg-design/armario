@@ -32,7 +32,7 @@ function pintarPerfil(){
  document.querySelector('.filter23').hidden=document.getElementById('notaFotos').hidden=!n
 }
 function panelPerfil(){
- return '<section class="perfil29"><h3>Mis datos</h3><p>Se guardan solo en este navegador. La copia de seguridad reúne tu perfil, las prendas marcadas y los conjuntos guardados en un archivo que descargas tú.</p>'+
+ return '<section class="perfil29"><h3>Mis datos</h3><p>Se guardan solo en este navegador. La copia de seguridad reúne tu perfil, las prendas marcadas, los conjuntos guardados, tus tallas y la lista de deseos en un archivo que descargas tú.</p>'+
  '<details><summary>Editar iniciales y medidas</summary><form onsubmit="event.preventDefault();guardarPerfil(this)"><label>Iniciales<input name="iniciales" maxlength="3" autocomplete="off" value="'+escapar(perfil.iniciales)+'"></label>'+
  Object.entries(camposPerfil).map(([k,n])=>'<label>'+n+'<input name="'+k+'" maxlength="30" autocomplete="off" placeholder="'+(k==='peso'?'kg':'cm')+'" value="'+escapar(perfil.medidas[k]||'')+'"></label>').join('')+
  '<button class="main">Guardar</button></form><small>Las medidas son una referencia para ti. No cambian la nota.</small></details>'+
@@ -53,6 +53,7 @@ const clavesCopia={
  activeTones:v=>objeto(v)===v&&Object.entries(v).every(([k,i])=>/^\d+$/.test(k)&&entero(i)),
  view:bool,homeOnly:bool,accessories:bool,sinChaqueta26:bool,
  pelo:v=>objeto(v)===v&&Object.values(v).every(i=>typeof i==='string'&&i.length<20),
+ tallas:v=>Array.isArray(v)&&v.length<=500&&v.every(tallaValida46),deseos:v=>Array.isArray(v)&&v.length<=200&&v.every(deseoValido46),planMio:bool,
  season:v=>entero(v)&&v<5,occasion:v=>entero(v)&&v<10,minimum:v=>[7,7.5,8,8.5,9].includes(v)
 }
 function exportarDatos(){
@@ -74,7 +75,7 @@ async function leerCopia(input){
   if(d?.app!=='armario'||d.version!==1)throw 0
   const armario=Object.fromEntries(Object.entries(objeto(d.armario)).filter(([k,v])=>Object.hasOwn(clavesCopia,k)&&clavesCopia[k](v)))
   copiaPendiente={perfil:d.perfil?limpiarPerfil(d.perfil):null,armario}
-  const partes=[copiaPendiente.perfil&&'tu perfil',armario.owned&&armario.owned.length+' prendas marcadas',armario.saved&&armario.saved.length+' conjuntos guardados'].filter(Boolean)
+  const partes=[copiaPendiente.perfil&&'tu perfil',armario.owned&&armario.owned.length+' prendas marcadas',armario.saved&&armario.saved.length+' conjuntos guardados',armario.tallas&&armario.tallas.length+' tallas apuntadas',armario.deseos&&armario.deseos.length+' cosas en tu lista de deseos'].filter(Boolean)
   if(!partes.length)throw 0
   caja.innerHTML='<div class="explain"><p>El archivo contiene '+partes.join(', ')+'. Al importarlo sustituye esos mismos datos en este navegador.</p><button class="main full" onclick="aplicarCopia()">Importar</button></div>'
  }catch{caja.innerHTML='<div class="explain"><p>Este archivo no es un perfil ni una copia de Armario.</p></div>'}

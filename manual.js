@@ -17,6 +17,19 @@ const fuentes35={
  arreglosHSS:['He Spoke Style · Arreglos de chaqueta','https://hespokestyle.com/suit-jacket-alterations-tailoring-guide/'],
  hombrosPS:['Permanent Style · Cambia todo menos los hombros','https://www.permanentstyle.com/2008/01/change-anything-but-the-shoulders.html'],
  camisaAom:['The Art of Manliness · El ajuste de la camisa','https://www.artofmanliness.com/style/clothing/how-a-mens-dress-shirt-should-fit/'],
+ holguraCYC:['Craft Yarn Council · Holgura del jersey según el ajuste','https://craftyarncouncil.com/standards/body-sizing'],
+ holguraSCF:['Size Chart Finder · Medir la prenda y restar tu pecho','https://sizechartfinder.com/clothing/garment-measurements-fit-check/'],
+ dentroAom:['The Art of Manliness · Cuándo meter la camisa','https://www.artofmanliness.com/style/clothing/how-tuck-in-shirt/'],
+ interiorVou:['The VOU · Camiseta interior, cuello y color','https://thevou.com/blog/undershirt-styling-guide-men/'],
+ interiorSN:['Real Men Real Style · Camiseta interior, sí o no','https://www.realmenrealstyle.com/undershirts-yes-no/'],
+ cachemiraRM:['Real Men Real Style · Si compensa la cachemira','https://www.realmenrealstyle.com/mens-cashmere-sweaters/'],
+ nudoGG:['Gentleman’s Gazette · Nudo simple','https://www.gentlemansgazette.com/how-to-tie-four-in-hand-knot/'],
+ windsorGG:['Gentleman’s Gazette · Medio Windsor','https://www.gentlemansgazette.com/half-windsor-knot-how-to-tie/'],
+ bufandaGG:['Gentleman’s Gazette · Siete nudos de bufanda','https://www.gentlemansgazette.com/7-best-scarf-knots/'],
+ lluviaRM:['Real Men Real Style · Vestir con lluvia y frío','https://www.realmenrealstyle.com/dress-sharp-cold-rain/'],
+ bautizo:['InviteDrop · Cómo vestir en bautizos y comuniones','https://www.invitedrop.com/es/blog/codigo-vestimenta-bautizos-comuniones'],
+ entrevista:['The Art of Manliness · Vestir para una entrevista','https://artofmanliness.com/career-wealth/career/how-to-dress-for-job-interview'],
+ nochevieja:['Demócrata · Cómo vestir en Nochevieja','https://www.democrata.es/actualidad/como-vestir-nochevieja-2026-hombre-looks-tendencias-edad/'],
  drop:['Lanificio Angelico · Qué es el drop','https://angelico.it/en/pages/drop-angelico-vestibilita'],
  zapatoGG:['Gentleman’s Gazette · Cómo debe quedar un zapato','https://www.gentlemansgazette.com/how-a-dress-shoe-should-fit/'],
  zapatoPS:['Permanent Style · Cómo debe quedar un zapato','https://www.permanentstyle.com/2015/05/how-shoes-should-fit.html'],
@@ -62,11 +75,13 @@ function repintar35(id,html){const c=$(id);c.innerHTML=html;enlazar31(c)}
 // Hoja, título, entrada y función que la pinta.
 const temas35={
  comprar:['¿Qué me compro primero?','La lista por orden, y cómo saber si una compra merece la pena.',()=>fondo35()],
- tallas:['¿Me queda bien?','Cómo debe sentar cada prenda, tu talla y lo que arregla un sastre.',()=>tallas35()],
+ tallas:['¿Me queda bien?','Tus tallas en cada marca, cuál pedir por internet, cómo debe sentar cada prenda y lo que arregla un sastre.',()=>tallas35()],
  cuidado:['¿Cómo lo cuido?','Lavar, planchar, guardar y salvar una mancha.',()=>cuidado35()],
  plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo, y elige entre cuatro conjuntos completos.',()=>ocasiones35()],
  gafas:['¿Qué gafas me van?','Pruébate monturas, aprende a leer su talla y elige bien las de sol.',()=>gafas35()],
- complementos:['Perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()]
+ complementos:['Perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()],
+ guias:['Guías con dibujos','Dudas de cada día, resueltas en un minuto.',()=>guias46()],
+ deseos:['Lista de deseos','Lo que te gustaría comprar, con su enlace o una foto.',()=>deseosHoja46()]
 }
 // Consejo del día: texto y bloque al que lleva.
 const diarios35=[
@@ -96,9 +111,10 @@ function diario35(){
  $('diario35').innerHTML='<div><div class="eyebrow">'+(salto35?'Otro consejo':'El consejo de hoy')+'</div><p>'+t+'</p></div><div><button class="second" onclick="ir35(\''+id+'\')">Saber más</button><button class="link" onclick="salto35++;diario35()">Dame otro</button></div>'
 }
 function initManual35(){
+ solo46=read('planMio',false)===true;leerTallas46();leerDeseos46()
  for(const [k,[titulo,entrada,pinta]] of Object.entries(temas35)){
   const hoja=$('hoja-'+k),propio=hoja.innerHTML
   hoja.innerHTML='<h2>'+titulo+'</h2><p>'+entrada+'</p>'+pinta()+propio
  }
- pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35()
+ pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35();pintarTallas46();pintarComparar46();pintarDeseos46()
 }

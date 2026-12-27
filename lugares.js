@@ -3,10 +3,10 @@
 const lugares39={
  probador:{nombre:'Probador',frase:'Combina prendas y mira qué nota sacan.',icono:'<path d="M16 9a3 3 0 1 1 3-3c0 2-3 2-3 5L4 21q-2 3 2 3h20q4 0 2-3L16 11"/>'},
  colores:{nombre:'Colores',frase:'Cuáles te favorecen y cómo mezclarlos.',icono:'<circle cx="12" cy="12" r="7"/><circle cx="20" cy="12" r="7"/><circle cx="16" cy="19" r="7"/>',hojas:{paleta:'Mi paleta',mezclar:'Mezclar colores'}},
- ponerme:{nombre:'Qué ponerme',frase:'Conjuntos para cada plan y las reglas para montarlos.',icono:'<path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M11 21l3 3 7-7"/>',hojas:{plan:'Según el plan',conjuntos:'Conjuntos hechos',reglas:'Reglas de estilo',referencias:'Fotos de referencia'}},
- llevarlo:{nombre:'Cómo llevarlo',frase:'Cuellos, calcetines y los detalles que rematan.',icono:'<path d="M9 6 16 11 23 6M9 6 5 10 12 19 16 11 20 19 27 10 23 6M16 11V28"/>',hojas:{cuellos:'Camisas y cuellos',calcetines:'Calcetines e interior',complementos:'Perfume y complementos'}},
+ ponerme:{nombre:'Qué ponerme',frase:'Conjuntos para cada plan y las reglas para montarlos.',icono:'<path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M11 21l3 3 7-7"/>',hojas:{plan:'Según el plan',conjuntos:'Estilos',reglas:'Reglas de estilo',referencias:'Fotos de referencia'}},
+ llevarlo:{nombre:'Cómo llevarlo',frase:'Cuellos, calcetines, nudos y los detalles que rematan.',icono:'<path d="M9 6 16 11 23 6M9 6 5 10 12 19 16 11 20 19 27 10 23 6M16 11V28"/>',hojas:{cuellos:'Camisas y cuellos',calcetines:'Calcetines e interior',complementos:'Perfume y complementos',guias:'Guías con dibujos'}},
  cara:{nombre:'Cara y pelo',frase:'El corte, la barba y las gafas que te van.',icono:'<path d="M3 13h10v4a5 5 0 0 1-10 0zM19 13h10v4a5 5 0 0 1-10 0zM13 15q3-3 6 0"/>',hojas:{pelo:'Pelo y barba',gafas:'Gafas'}},
- cuidar:{nombre:'Comprar y cuidar',frase:'Qué comprar, tu talla y cómo hacer que dure.',icono:'<path d="M4 9q3-3 6 0t6 0 6 0 6 0l-3 17H7zM11 16v5M16 16v5M21 16v5"/>',hojas:{comprar:'Qué comprar',tallas:'Tallas y arreglos',cuidado:'Cuidado de la ropa'}},
+ cuidar:{nombre:'Comprar y cuidar',frase:'Qué comprar, tu talla y cómo hacer que dure.',icono:'<path d="M4 9q3-3 6 0t6 0 6 0 6 0l-3 17H7zM11 16v5M16 16v5M21 16v5"/>',hojas:{comprar:'Qué comprar',deseos:'Lista de deseos',tallas:'Tallas y arreglos',cuidado:'Cuidado de la ropa'}},
  glosario:{nombre:'Glosario',frase:'Qué significa cada palabra, con dibujos.',icono:'<path d="M16 8Q10 4 4 6V25Q10 23 16 27 22 23 28 25V6Q22 4 16 8ZM16 8V27"/>',hojas:{palabras:'Palabras',etiquetas:'Etiquetas del conjunto'}}
 }
 const icono39=k=>'<svg viewBox="0 0 32 32" aria-hidden="true">'+lugares39[k].icono+'</svg>'

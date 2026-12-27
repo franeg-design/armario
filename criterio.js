@@ -250,7 +250,7 @@ function cuerpo30(id){
  return '<p>'+por+'</p><p><b>Cómo aplicarla.</b> '+como+'</p><p><b>Margen.</b> '+margen+'</p><div class="fuentes30">'+enlaces30(f)+'</div>'
 }
 function regla30(id){show(reglas30[id][1],'<div class="eyebrow">'+reglas30[id][0]+'</div>'+cuerpo30(id)+'<button class="second full" onclick="goGuide(\'r39-'+id+'\')">Verla en su apartado</button><button class="main full" onclick="modal.close()">Cerrar</button>')}
-// Conjuntos de partida. Cada pieza es [posición, modelo, color].
+// Conjuntos de partida, repartidos por estilo en estilos.js. Cada pieza es [posición, modelo, color].
 const formulas30=[
  ['Oficina',2,0,[[0,20,27],[1,45,3],[2,62,12],[3,56,1],[4,70,12]],'La base de la sastrería combinada. El gris medio se separa del marino y el ante chocolate relaja la americana.',['tonos','niveles']],
  ['Reunión importante',3,0,[[0,20,0],[2,117,6],[3,100,8],[4,71,6],[11,120,1]],'Marengo, blanco y negro transmiten seriedad sin esfuerzo. La corbata marino es más oscura que la camisa.',['marengo','traje']],
@@ -293,10 +293,6 @@ function tarjeta39(id){
 const deTema39=tema=>Object.keys(reglas30).filter(id=>reglas30[id][0]===tema)
 const temasReglas39={Formalidad:'Que las prendas hablen el mismo idioma',Proporción:'Largos, anchos y botones','Dibujo y tejido':'Rayas, cuadros y telas de cada estación'}
 function guia30(){
- $('criterio30').innerHTML='<h2>Conjuntos hechos</h2><p>Doce combinaciones clásicas adaptadas a tu paleta. Pruébalas y cambia una sola pieza cada vez.</p><div class="formulas30">'+formulas30.map((f,n)=>{
-  const x=conjunto30(n)
-  return '<div class="sourceCard" id="f39-'+n+'"><b>'+f[0]+'</b><div class="fotos30">'+[0,1,2,3].map(k=>x[k]).filter(i=>i!=null).map(i=>photo(i)).join('')+'</div><p class="prendas30">'+ids(x).map(i=>label(i)+' '+tono30(db[i].c)).join(', ')+'.</p><p>'+f[4]+'</p><div class="fuentes30">'+enlaces30(f[5])+'</div><button class="second full" onclick="probar30('+n+')">Probar este conjunto</button></div>'
- }).join('')+'</div>'
  $('reglas31').innerHTML='<h2>Reglas de estilo</h2><p>Cada una explica su porqué y su margen, porque una regla que se entiende también se puede romper bien. Son las que usa el Probador para avisarte y puntuar. Las de color están en <a href="#mezclar39">Mezclar colores</a>.</p>'+Object.entries(temasReglas39).map(([t,sub])=>'<div class="tema39" data-s39="'+t+'"><h3>'+t+'</h3><p>'+sub+'</p><div class="reglas39">'+deTema39(t).map(tarjeta39).join('')+'</div></div>').join('')+'<p><small>Las guías citadas están en inglés o español y se abren en otra pestaña. El resumen y el criterio final son de la aplicación. La moda admite otras lecturas.</small></p>'
 }
 // Reglas que conviene conocer de cada prenda.

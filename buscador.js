@@ -1,7 +1,7 @@
 // Buscador único. Recorre las hojas, el glosario, los colores y el catálogo, y lleva al punto exacto.
-const vacias39=new Set('a al como con cual cuales cuando de del dos el ella en entre es esta este esto hay hacer la las le lo los llevar me mi mis muy no o para pero poner ponerme por puedo puede pueden que se ser si sobre son su tener tiene tienen tengo tienes tu un una uno unos unas va van vale y ya yo hago pongo pone usar uso quiero saber oye irian iria tal digo queda quedan quedaria voy mismo misma ir igual iguales encima tan mas mejor cosa cosas tambien vez bien mal'.split(' '))
+const vacias39=new Set('quitar quito quita a al como con cual cuales cuando de del dos el ella en entre es esta este esto hay hacer la las le lo los llevar me mi mis muy no o para pero poner ponerme por puedo puede pueden que se ser si sobre son su tener tiene tienen tengo tienes tu un una uno unos unas va van vale y ya yo hago pongo pone usar uso quiero saber oye irian iria tal digo queda quedan quedaria voy mismo misma ir igual iguales encima tan mas mejor cosa cosas tambien vez bien mal'.split(' '))
 // Otras formas de decir lo mismo.
-const iguales39={jeans:'vaquero',jean:'vaquero',tejano:'vaquero',denim:'vaquero',blazer:'americana',celeste:'cielo',sueter:'jersey',jersei:'jersey',pullover:'jersey',deportiva:'zapatilla',tenis:'zapatilla',sneaker:'zapatilla',playera:'camiseta',gayumbo:'calzoncillo',calzon:'calzoncillo',colonia:'perfume',mezclar:'combinar',combinar:'mezclar',pegar:'mezclar',entierro:'funeral',tanatorio:'funeral',curro:'trabajo',oficina:'trabajo',curriculo:'reunion',entrevista:'reunion',peluqueria:'pelo',peinado:'pelo',lentes:'gafas',anteojos:'gafas',zapato:'calzado',lavadora:'lavar',limpiar:'lavar',encoger:'secadora',correa:'cinturon',chubasquero:'gabardina',plumas:'acolchado',plumifero:'acolchado',tamano:'talla',medida:'talla',modista:'sastre',marengo:'antracita',granate:'burdeos',cafe:'marron',crema:'crudo'}
+const iguales39={jeans:'vaquero',jean:'vaquero',tejano:'vaquero',denim:'vaquero',blazer:'americana',celeste:'cielo',sueter:'jersey',jersei:'jersey',pullover:'jersey',deportiva:'zapatilla',tenis:'zapatilla',sneaker:'zapatilla',playera:'camiseta',gayumbo:'calzoncillo',calzon:'calzoncillo',colonia:'perfume',mezclar:'combinar',combinar:'mezclar',pegar:'mezclar',entierro:'funeral',tanatorio:'funeral',curro:'trabajo',oficina:'trabajo',curriculo:'reunion',entrevista:'reunion',peluqueria:'pelo',peinado:'pelo',lentes:'gafas',anteojos:'gafas',zapato:'calzado',lavadora:'lavar',limpiar:'lavar',encoger:'secadora',correa:'cinturon',chubasquero:'gabardina',plumas:'acolchado',plumifero:'acolchado',tamano:'talla',medida:'talla',modista:'sastre',violeta:'morado',lila:'lavanda',malva:'lavanda',purpura:'morado',impermeable:'gabardina',gorra:'gorro',sombrero:'gorro',cashmere:'cachemira',cachemir:'cachemira',comunion:'bautizo',padrino:'bautizo',cotillon:'nochevieja',navidad:'nochevieja',finde:'viaje',pelotilla:'bolita',pilling:'bolita',marengo:'antracita',granate:'burdeos',cafe:'marron',crema:'crudo'}
 // Palabras con las que se puede preguntar por cada regla, aunque su texto no las use.
 const clavesRegla39={
  marinos:'azul azules marino dos mismo tono distinto diferente parecido juntar',negroMarino:'marino negro juntar',marronNegro:'marron negro camel juntar',contraste:'americana chaqueta blazer pantalon mismo color parecido traje suelto',denim:'vaquero vaquera doble camisa cazadora',cuero:'cinturon zapato zapatos hebilla juego correa',calzado:'zapato zapatos marron negro pantalon',acentos:'cuantos colores vivos llamativos',tonal:'mismo color monocromatico gama entero',luz:'luz natural dia ventana negro gastado desteñido marino',panuelo:'pañuelo bolsillo corbata',
@@ -16,18 +16,18 @@ const raicesIguales39=Object.fromEntries(Object.entries(iguales39).map(([a,b])=>
 let indiceB39=null
 function crearIndice39(){
  const filas=[],mete=(tipo,titulo,claves,texto,donde,abrir,extra={})=>filas.push({tipo,titulo,texto:texto.replace(/\s+/g,' ').trim(),donde,abrir,...extra,campos:[titulo,claves,texto].map(t=>[...new Set(palabras39(t).map(raiz39))])})
- const claves={mezclar:'combinar juntar colores pegan',paleta:'favorecen colorimetria sientan tono mejores comparar',plan:'ocasion evento hoy',conjuntos:'ideas ejemplos looks outfits',reglas:'normas consejos formalidad proporcion dibujos',referencias:'fotos ejemplos lookastic',cuellos:'camisa jersey',calcetines:'calcetin calzoncillo ropa interior boxer',complementos:'colonia bolso mochila guantes reloj joyas',pelo:'corte barba peluquero',gafas:'montura sol',comprar:'compras basicos fondo armario',tallas:'medidas sastre ajuste corte',cuidado:'lavar planchar manchas',palabras:'significado concepto diccionario',etiquetas:'dominante secundario acento leyenda'}
+ const claves={mezclar:'combinar juntar colores pegan',paleta:'favorecen colorimetria sientan tono mejores comparar',plan:'ocasion evento hoy',conjuntos:'ideas ejemplos looks outfits conjuntos hechos estilo estilos vestir casual',guias:'dudas dibujos paso a paso',deseos:'deseo comprar quiero capricho enlace foto guardar pendiente rebajas',reglas:'normas consejos formalidad proporcion dibujos',referencias:'fotos ejemplos lookastic',cuellos:'camisa jersey',calcetines:'calcetin calzoncillo ropa interior boxer',complementos:'colonia bolso mochila guantes reloj joyas',pelo:'corte barba peluquero',gafas:'montura sol',comprar:'compras basicos fondo armario',tallas:'medidas sastre ajuste corte',cuidado:'lavar planchar manchas',palabras:'significado concepto diccionario',etiquetas:'dominante secundario acento leyenda'}
  const camino=(h,...r)=>[lugares39[lugarDe39(h)].nombre,lugares39[lugarDe39(h)].hojas[h],...r].join(' › ')
- const limpio=el=>{const c=el.cloneNode(true);for(const q of c.querySelectorAll('.origen35,.fuentes30,select,button,svg,summary,.salto39,.muestras39,h3,h4'))q.remove();for(const p of c.querySelectorAll('p,li,div,figcaption,dd,dt,b'))p.append(' ');return c.textContent}
+ const limpio=el=>{const c=el.cloneNode(true);for(const q of c.querySelectorAll('.origen35,.fuentes30,.otros46,#mistallas46,#comparar46,#deseos46,select,button,svg,summary,.salto39,.muestras39,h3,h4'))q.remove();for(const p of c.querySelectorAll('p,li,div,figcaption,dd,dt,b'))p.append(' ');return c.textContent}
  for(const hoja of document.querySelectorAll('.hoja39')){
   const h=hoja.id.slice(5),l=lugarDe39(h),intro=hoja.querySelector('h2').nextElementSibling
   mete('consejo',lugares39[l].hojas[h],claves[h]+' '+hoja.querySelector('h2').textContent,intro?.tagName==='P'?intro.textContent:'',lugares39[l].nombre,()=>ir39(l,h),{hoja:true})
   // Tarjetas y bloques con título propio.
-  for(const b of hoja.querySelectorAll('.regla39,.bloque35,.carta33,#criterio30 .sourceCard,#pelo33 .regla30,#cuellos19 details,#leyenda .trip8>div')){
+  for(const b of hoja.querySelectorAll('.regla39,.bloque35,.carta33,#criterio30 .sourceCard,#criterio30 .mas46,#pelo33 .regla30,#cuellos19 details,#leyenda .trip8>div')){
    const t=(b.querySelector('h3,h4,summary')||b.querySelector('b')).textContent,id=b.id,tema=b.closest('.tema39')?.dataset.s39
    const volver=()=>{ir39(l,h);senalar39(id?$(id):[...hoja.querySelectorAll(b.tagName+'.'+[...b.classList].filter(c=>c!=='aviso35').join('.'))].find(x=>x.textContent.includes(t))||b)}
    const suelto=b.matches('#cuellos19 details,#leyenda .trip8>div')
-   mete('consejo',t,(b.dataset.k35||clavesRegla39[id.slice(4)]||'')+(h==='mezclar'?' mezclar combinar color':h==='pelo'?' pelo barba':h==='conjuntos'?' conjunto':''),limpio(b),camino(h,...(tema&&h==='reglas'?[tema]:[])),suelto?()=>{ir39(l,h);senalar39(b)}:volver,{tenue:h==='conjuntos'})
+   mete('consejo',t,(b.dataset.k35||clavesRegla39[id.slice(4)]||'')+(h==='mezclar'?' mezclar combinar color':h==='pelo'?' pelo barba':h==='conjuntos'?' conjunto':''),limpio(b),camino(h,...(tema&&h==='reglas'?[tema]:[])),suelto?()=>{ir39(l,h);senalar39(b)}:volver,{tenue:b.matches('.mas46')})
   }
  }
  // Calcetines y ropa interior: cada título, con el apartado al que pertenece.
@@ -40,13 +40,17 @@ function crearIndice39(){
  }
  // Contenido que cambia según lo que se elige.
  looks19.forEach((a,n)=>mete('consejo',/^cuello/i.test(a[0])?a[0]:'Cuello con '+a[0].toLowerCase(),'camisa cuello puntas botones',[a[2],...a.slice(3,7)].map(t=>t.replace(/<[^>]*>/g,'').replace(/\.$/,'')).join('. ')+'.',camino('cuellos'),()=>{card19(n);goGuide('advice19')}))
- for(const [k,v] of Object.entries(planes35))mete('consejo',v[0],'ocasion plan conjunto ropa','Suma: '+v[3].join('. ')+'. Resta: '+v[4].join('. ')+'. '+v[5]+' Conjuntos: '+[...new Set(Object.values(v[2]).flat().map(o=>o[0]))].join(', ')+'.',camino('plan'),()=>{elegirPlan35(k);ir35('looks')})
+ const mas={cena:'amigos restaurante cumpleaños',elegante:'gala aniversario',nochevieja:'fin de año uvas fiesta navidad',entrevista:'curriculum puesto empleo',bautizo:'comunion padrino primera',familia:'domingo barbacoa cumpleaños navidad',viaje:'avion tren escapada',teatro:'opera cine primera',funeral:'luto velatorio'}
+ for(const [k,v] of Object.entries(planes35))mete('consejo',v[0],'ocasion plan conjunto ropa que me pongo '+(mas[k]||''),'Suma: '+v[3].join('. ')+'. Resta: '+v[4].join('. ')+'. '+v[5]+' Conjuntos: '+[...new Set(Object.values(v[2]).flat().map(o=>o[0]))].join(', ')+'.',camino('plan'),()=>{elegirPlan35(k);ir35('looks')})
  for(const [k,v] of Object.entries(cuidados35))mete('consejo','Cuidar '+v[0].toLowerCase(),'lavar secar planchar guardar limpiar cuidado','Cada cuánto: '+v[3]+' Lavar: '+v[4]+' Planchar: '+v[6]+' '+v[8],camino('cuidado'),()=>{elegirCuidado35(k);ir35('prendas')})
  for(const [t,x] of manchas35)mete('consejo','Mancha de '+t.toLowerCase(),'manchas quitar',x,camino('cuidado'),()=>ir35('manchas'))
  for(const [k,v] of Object.entries(monturas35))mete('consejo','Gafas · '+v[0],'montura gafas',v[2]+' '+v[3],camino('gafas'),()=>{verGafa35(k);ir35('probador')})
  for(const [id,t] of terminos31)mete('palabra',t.nombre,(t.formas||'').replace(/[^\p{L} ]+/gu,' '),t.texto,'Glosario',()=>glosa31(id))
  tintas.forEach((t,c)=>mete('color',t.name,alias22(c)+' color tono','','',()=>toneDetails(c),{c}))
  for(const m of allModels)for(const i of families[m])if(!filas.some(f=>f.i===i)){const c=db[i].c;mete('prenda',label(i),colors[c]+' '+alias22(c)+' '+tabs[group(i)]+(jeans16(m)?' vaquero':'')+(blazer30.includes(m)?' americana chaqueta':'')+(print20[m]?' estampado':''),'','',()=>detail(i),{i,m})}
+ // Lo que ha apuntado la persona: sus tallas y su lista de deseos.
+ for(const x of tallas46)mete('consejo',x.m+' · '+x.p+' · '+x.t,'talla tallas marca uso gasto',x.n||'',camino('tallas','Mis tallas'),()=>ir35('mistallas'))
+ deseos46.forEach((v,n)=>mete('consejo',v.t||(v.u?tienda46(v.u):'Foto guardada'),'lista deseos comprar '+(v.u?tienda46(v.u):''),v.n||'',camino('deseos'),()=>v.f?(ir39('cuidar','deseos'),verDeseo46(n)):ir39('cuidar','deseos')))
  const df=new Map()
  for(const f of filas)if(f.tipo==='consejo'||f.tipo==='palabra')for(const w of new Set(f.campos.flat()))df.set(w,(df.get(w)||0)+1)
  return {filas,df,vocabulario:[...new Set(filas.flatMap(f=>f.campos.flat()))]}
@@ -128,8 +132,11 @@ function pintarHallados39(){
   prendas:r.prendas.length&&!frase?'<div class="eyebrow">Prendas</div><div class="fila39">'+r.prendas.map(({f})=>boton39(f,'<span class="foto35">'+photo(f.i)+'</span><b>'+f.titulo+'</b><small>'+colors[db[f.i].c]+'</small>','prenda39')).join('')+'</div>':'',
   colores:r.colores.length&&!frase?'<div class="eyebrow">Colores</div><div class="fila39 tonos39">'+r.colores.map(({f})=>boton39(f,'<i style="background:'+tintas[f.c].hex+'"></i>'+f.titulo,'')).join('')+'</div>':''
  }
+ // Si se busca solo un color, primero van sus tonos.
+ const soloColor=r.colores.length&&palabras39(q).every(w=>porColor42[raiz39(w)]||raicesIguales39[raiz39(w)]&&porColor42[raicesIguales39[raiz39(w)]]||/^(oscur|clar|color|tono)/.test(w))
  const izquierda=r.primeroPalabra?partes.palabras+partes.consejos:partes.consejos+partes.palabras,derecha=partes.prendas+partes.colores
  if(p?.general){caja.innerHTML=p.html;return}
+ if(soloColor){caja.innerHTML=(p?.html||'')+'<div class="columnas39 una39"><div>'+partes.colores+partes.prendas+partes.consejos+partes.palabras+'</div></div>';return}
  caja.innerHTML=(p?.html||'')+(izquierda+derecha?(r.completa||p&&!p.perdida?'':'<p class="casi39">No hay nada con todas esas palabras. Esto es lo más parecido.</p>')+'<div class="columnas39'+(izquierda&&derecha?'':' una39')+'">'+(izquierda&&'<div>'+izquierda+'</div>')+(derecha&&'<div>'+derecha+'</div>')+'</div>':'<p>No encuentro nada con «'+escapar(q)+'». Prueba con una prenda, un color o una ocasión.</p>')
 }
 function abrirBuscador39(texto=''){

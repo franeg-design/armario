@@ -96,7 +96,7 @@ const frases35=[
 ]
 function tallas35(){
  const m=k=>perfil.medidas[k]?escapar(perfil.medidas[k]):''
- return mio35('tallas')+
+ return misTallas46()+mio35('tallas')+
  bloque35('espejo','La prueba del espejo','ajuste queda bien hombro manga largo talla probador camisa americana pantalon jersey cazadora zapato','<p>Elige una prenda y toca los números. Verde tiene fácil arreglo, ámbar depende y rojo significa que busques otra.</p><div id="espejo35"></div><p><small>Ponte de pie y relajado, con los brazos caídos y los zapatos puestos. Siéntate y levanta los brazos antes de decidir.</small></p>'+enlaces35(['trajeGG','trajeAom','trajeSS','camisaAom','quiebre','zapatoGG','zapatoPS']))+
  bloque35('calculadora','Tu talla de partida','medidas talla pecho cintura drop calcular vaquero w l','<div class="controls11 tres35">'+[['pecho','Pecho (cm)'],['cintura','Cintura (cm)'],['entrepierna','Entrepierna (cm)']].map(([k,n])=>'<label>'+n+'<input id="t35-'+k+'" inputmode="decimal" autocomplete="off" value="'+m(k)+'" oninput="pintarTalla35()"></label>').join('')+'</div><div id="talla35" class="cifras35 tallas35" aria-live="polite"></div><p>El drop es la diferencia entre la talla de la chaqueta y la del pantalón de un traje. El de serie suele ser 6 o 7. Cuanto más alto, más entallado.</p><p><small>Lo que cambies aquí no se guarda. Tus medidas se editan en el icono de perfil.</small></p>'+enlaces35(['drop','trajeGG','arreglosGG']))+
  bloque35('semaforo','El semáforo del sastre','sastre arreglo modista coser entallar acortar bajo','<div class="tres35 semaforo35">'+arreglos35.map(([c,t,a])=>'<div class="lado35 '+semaforo35[c][1]+'"><b>'+t+'</b>'+lista35(a)+'</div>').join('')+'</div>'+enlaces35(['arreglosGG','arreglosHSS','hombrosPS']))+

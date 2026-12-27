@@ -34,13 +34,13 @@ const preguntas42=['¿Qué me pongo con esto?','¿Qué calcetines van con esto?'
 const porPalabra42={}
 for(const [k,p] of Object.entries(prendas42))for(const w of p.w.split(' '))porPalabra42[raiz39(w)]=k
 // Si se pregunta por cuidarla, medirla o comprarla, contesta el buscador de siempre.
-const otroTema42=new Set('lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo'.split(' '))
+const otroTema42=new Set('lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo atar ato anudar hacer dentro fuera meter meto debajo deseos cachemira merino diferencia'.split(' '))
 const senales42=new Set('esto conjunto puesto puesta llevo'.split(' ')),propias42=new Set('este esta estos estas mi mis'.split(' '))
 const pregunta42=new Set('que cual cuales puedo debo necesito combina combinan van pega pegan voy'.split(' '))
 // Ocasión y estación nombradas en la pregunta. Solo cuentan para esa respuesta.
-const planes42={trabajo:2,trabajar:2,oficina:2,curro:2,reunion:3,entrevista:3,boda:9,ceremonia:9,funeral:9,bautizo:8,comunion:8,celebracion:8,fiesta:8,cena:4,cenar:4,finde:6,viaje:7,viajar:7}
+const planes42={trabajo:2,trabajar:2,oficina:2,curro:2,reunion:3,entrevista:3,boda:9,ceremonia:9,funeral:9,bautizo:8,comunion:8,celebracion:8,fiesta:8,cena:4,cenar:4,nochevieja:5,padrino:8,finde:6,viaje:7,viajar:7}
 const epocas42={verano:2,calor:2,invierno:4,frio:4,otono:3,primavera:1}
-const colores42={blanco:[0],negro:[6,9],gris:[3,20,21,22,23,8,70],antracita:[8],marengo:[8,70],marino:[1,28],celeste:[7,27],cielo:[27],verde:[2,37,38,36,40],botella:[2],oliva:[11],caqui:[41],burdeos:[5,45],granate:[45,5],rojo:[19,44],marron:marrones39,chocolate:[12,66],camel:[14],beige:[10,58,56],crudo:[17,25],topo:[24,68],mostaza:[15],rosa:[49,50],morado:[18,46,47],lavanda:[48],naranja:[16],amarillo:[60,61],azul:[1,28,13,35,7,27,30,31,34,4]}
+const colores42={blanco:[0],negro:[6,9],gris:[3,20,21,22,23,8,70],antracita:[8],marengo:[8,70],marino:[1,28],celeste:[7,27],cielo:[27],verde:[2,37,38,36,40],botella:[2],oliva:[11],caqui:[41],burdeos:[5,45],granate:[45,5],rojo:[19,44],marron:marrones39,chocolate:[12,66],camel:[14],beige:[10,58,56],crudo:[17,25],topo:[24,68],mostaza:[15],rosa:[49,50],morado:[18,46,47,48],violeta:[18,46,47,48],lila:[48],lavanda:[48],naranja:[16],amarillo:[60,61],azul:[1,28,13,35,7,27,30,31,34,4]}
 const porColor42=Object.fromEntries(Object.entries(colores42).map(([w,c])=>[raiz39(w),c]))
 const enumera42=(a,y='y')=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+y+' '+a.at(-1)
 const minus42=t=>t[0].toLowerCase()+t.slice(1)
@@ -73,11 +73,13 @@ function entender42(texto){
  })
  // La prenda por la que se pregunta: la que sigue a «qué», si no la primera que no es «esta», si no la primera.
  const trasQue=h=>h.tras.some((w,n)=>['que','cual','cuales'].includes(w)&&h.tras.slice(n+1).every(v=>['color','tipo','de','los','las','el','la'].includes(v)))
- const h=hay.find(trasQue)||hay.find(v=>!v.propia)||hay[0]
+ let h=hay.find(trasQue)||hay.find(v=>!v.propia)||hay[0]
  if(!h){
   const general=senal&&ws.some(w=>['esto','conjunto','puesto','puesta','asi'].includes(w))&&!ws.some(w=>porColor42[raiz39(w)])
   return general?{general:true,...plan}:null
  }
+ // «Encima del polo» pide la capa exterior.
+ if(ws.includes('encima')&&hay.length===1&&prendas42[h.k].k===0&&ws.indexOf('encima')<h.i){h={k:'chaqueta',i:0,tras:[]};hay.unshift(h)}
  const sola=ws.filter(w=>!vacias39.has(w)).length===1
  if(!senal&&!sola&&!(interroga&&(hay.length>1||trasQue(h)||/\b(me pongo|me pondria|puedo|necesito|debo|van?|voy)\b/.test(norm(texto)))))return null
  // Si nombra otra prenda que no lleva puesta, la respuesta por conjunto no serviría.
@@ -291,8 +293,31 @@ function respuesta42(q){
  }finally{[occasion,season]=guarda}
  return abre+cabeza42()+(antes42?'<button class="deshacer42" onclick="deshacer42()">↶ Deshacer el último cambio</button>':'')+html+'</section>'
 }
+// «¿Qué me pongo debajo del polo?» pregunta por la capa de dentro, no por otro polo. Titular, explicación, ejemplos [modelo, color], guía y qué buscar.
+const debajo46={
+ polo:['Nada, o una camiseta que no se vea','El polo ya tiene cuello, así que no lleva camisa debajo. Si quieres una capa, que sea fina, de pico y de un tono parecido a tu piel o gris claro.',[[4,20]],'m35-debajopolo','camiseta interior'],
+ camisa:['Una camiseta interior de pico','Fina, pegada y de un tono parecido a tu piel, para que no asome ni se transparente. Si llevas la camisa abierta como una chaqueta, una camiseta lisa de cuello redondo.',[[4,20],[0,0]],'interior32','camiseta interior'],
+ jersey:['Una camisa o una camiseta fina','Con cuello redondo o de pico, la camisa asoma y da luz a la cara. Con cuello alto, solo una camiseta fina.',[[20,7],[22,0],[2,0]],'cuellos19','camisa bajo jersey'],
+ sudadera:['Una camiseta lisa','Que no asome por abajo. Blanca o gris si se ve por el cuello.',[[0,0],[2,3]],'interior32','camiseta interior'],
+ americana:['Camisa, polo de punto o jersey fino','La camisa es lo más formal. El polo y el cuello alto fino la relajan. El punto grueso no cabe.',[[20,7],[11,1],[12,8]],'r39-punto','americana jersey fino'],
+ chaqueta:['Camisa, polo de punto o jersey fino','Cuanto más vestida sea la chaqueta, más lisa y fina la capa de dentro.',[[20,7],[11,1],[87,2]],'m35-capas','capas'],
+ cazadora:['Camiseta, camisa o jersey fino','Que no sobresalga por debajo de la cazadora, porque termina en la cadera.',[[0,0],[22,7],[87,1]],'m35-capas','capas'],
+ abrigo:['Jersey o americana','El abrigo tiene que ser más largo que lo que tapa. Un jersey fino abriga más de lo que parece.',[[87,1],[12,8],[56,1]],'r39-abrigo','abrigo'],
+ camiseta:['Nada','La camiseta ya es la primera capa. Con mucho frío, una térmica fina que no se vea.',[],'m35-capas','capas grados']
+}
+function capaDebajo46(texto){
+ indiceB39??=crearIndice39()
+ const ws=palabras39(texto),n=ws.findIndex(w=>w==='debajo'||w==='bajo')
+ if(n<0)return null
+ const antes=ws.slice(0,n).map(prendaDe42).filter(Boolean),k=ws.slice(n+1).map(prendaDe42).find(Boolean)
+ if(antes.some(a=>a!=='camiseta')||!debajo46[k])return null
+ const [t,p,ms,guia,buscar]=debajo46[k]
+ return {buscar,html:'<section class="respuesta42" tabindex="-1" aria-label="Respuesta"><h3 class="e2">'+t+'</h3><p>'+p+'</p>'+(ms.length?'<div class="opciones42">'+ms.map(([m,c])=>tintID(m,c)).map(i=>'<div class="opcion42"><button class="ver42" onclick="detail('+i+')" aria-label="Ver '+info(i)+'"><span class="foto35">'+photo(i)+'</span><b>'+label(i).replace(/^(Camiseta|Camisa) · /,'')+'</b><small>'+colors[db[i].c]+(owned.has(i)?' · La tienes':'')+'</small></button></div>').join('')+'</div>':'')+'<button class="link" onclick="goGuide(\''+guia+'\')">Verlo con más detalle</button></section>'}
+}
 // Decide si lo escrito es una pregunta sobre el conjunto. Devuelve la respuesta y qué buscar para ampliar.
 function preguntar42(texto){
+ const bajo=capaDebajo46(texto)
+ if(bajo)return bajo
  const q=entender42(texto)
  if(q?.ajena)return {aviso:q,html:'<p class="casi39">Preguntas por una prenda que no llevas en el Probador ('+minus42(prendas42[q.ajena].n)+'). Esto es lo que hay escrito. <button class="link" onclick="abrirBuscador39(\'¿Qué '+minus42(prendas42[q.k].n)+' con esto?\')">Preguntar por '+minus42(prendas42[q.k].n)+' para lo que llevas</button></p>'}
  if(q?.sola&&!ids().length)return null

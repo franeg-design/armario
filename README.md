@@ -4,10 +4,12 @@ Combinador de ropa y guía de estilo: probador con catálogo, capas y valoració
 
 `lugares.js` define los apartados y sus hojas. `buscador.js` indexa todo el contenido al abrirse. `preguntar.js` responde ahí mismo a preguntas como «¿qué calcetines van con esto?» según el conjunto del Probador, con las mismas reglas y sin servicios externos.
 
+`estilos.js` explica las maneras de vestir y reparte entre ellas los conjuntos hechos. `ocasiones.js` tiene los conjuntos de cada plan y `propio.js` los monta solo con la ropa marcada como propia. `guias.js` reúne las guías cortas con dibujos. `mistallas.js` guarda la talla de cada marca y compara la tabla de una tienda, y `deseos.js` lleva la lista de deseos.
+
 Es una aplicación estática sin compilación. Para probarla en local, sirve la carpeta con cualquier servidor HTTP, por ejemplo `python3 -m http.server`.
 
 ## Datos personales
 
-El repositorio no contiene datos personales. El perfil, las prendas marcadas y los conjuntos se guardan en el `localStorage` del navegador y no se envían a ningún servidor. Desde el icono de perfil se puede editar el perfil, descargar una copia de seguridad e importarla en otro dispositivo.
+El repositorio no contiene datos personales. El perfil, las prendas marcadas, los conjuntos, las tallas y la lista de deseos con sus fotos se guardan en el `localStorage` del navegador y no se envían a ningún servidor. Desde el icono de perfil se puede editar el perfil, descargar una copia de seguridad e importarla en otro dispositivo.
 
 No subas aquí los archivos `mi-perfil*.json` ni `armario-copia*.json`. Están excluidos en `.gitignore`.

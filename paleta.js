@@ -170,5 +170,5 @@ function ejemplo36(k){pareja36=parejas36[k].slice(0,2);pintarComparador36();docu
 function verTono36(i){$('area11').value='near';paintPalette();toneDetails(i)}
 
 function alias22(c){
- return ([12,53,54,55,57,66,67,68,69].includes(c)?'marrón marrones brown ':'')+({8:'marengo gris marengo',27:'azul celeste',31:'azul vaquero claro',34:'azul acero',23:'gris azulado oscuro',70:'gris marengo lavado',13:'vaquero oscuro',54:'café expreso',66:'marrón oscuro',67:'marrón grisáceo',68:'gris topo oscuro',69:'cuero'}[c]||'')
+ return ([12,53,54,55,57,66,67,68,69].includes(c)?'marrón marrones brown ':'')+({8:'marengo gris marengo',27:'azul celeste',31:'azul vaquero claro',34:'azul acero',23:'gris azulado oscuro',70:'gris marengo lavado',13:'vaquero oscuro',54:'café expreso',66:'marrón oscuro',67:'marrón grisáceo',68:'gris topo oscuro',69:'cuero',18:'morado violeta oscuro',46:'violeta',47:'morado violeta',48:'morado violeta lila malva claro'}[c]||'')
 }

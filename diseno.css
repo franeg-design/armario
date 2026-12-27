@@ -768,3 +768,77 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @media(prefers-reduced-motion:reduce){.hoja39{animation:none}}
 @media(max-width:600px){.respuesta42{padding:14px}.respuesta42 h3{font-size:22px}.opciones42{grid-template-columns:1fr 1fr;gap:9px}.ver42 .foto35{height:104px}}
 @media(max-width:380px){.texto39 h2 button{white-space:normal}}
+.estilos46{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.estilos46 .sourceCard{align-items:flex-start}
+.estilos46 .fotos30{width:100%}
+.estilos46 h3{font:26px Georgia;margin:12px 0 8px}
+.estilos46 .full{margin-top:4px}
+.estilos46 ul{margin:0 0 12px;padding-left:20px;line-height:1.55;font-size:14px}
+.muestra46{display:flex;gap:6px;margin:4px 0 8px}
+.muestra46 i{width:44px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px #0002}
+.otros46{margin-top:14px;width:100%}
+.mas46{border-top:1px solid #dfe3da}
+#guide8 .mas46 summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink);cursor:pointer}
+.mas46 summary:after{content:'+';margin-left:auto;font-size:20px;color:#48635a}.mas46[open] summary:after{content:'−'}
+.mas46 .second{margin:8px 0 14px}
+.form46{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.5fr auto;gap:12px;align-items:end;margin:12px 0;padding:16px;border-radius:18px;background:#f2efe7}
+.form46 label,.campo46{display:block;min-width:0;font-size:14px;font-weight:550}
+.form46 input:not([type=file]),.form46 select,.campo46 input,.tabla46 input{display:block;width:100%;min-width:0;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #cdd5cc;border-radius:10px;background:white;color:var(--ink);font-size:16px;cursor:text}
+.form46 .main{min-height:44px;margin:0;padding:8px 20px}
+.tarjetas46{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.tarjetas46>div{padding:12px 16px 6px;border:1px solid #e4e6de;border-radius:16px;background:white}
+#guide8 .manual35 .tarjetas46 h4{margin:2px 0 4px;font:22px Georgia;overflow-wrap:anywhere}
+#guide8 .manual35 .tarjetas46 ul{list-style:none;margin:0;padding:0}
+#guide8 .manual35 .tarjetas46 li{display:flex;align-items:center;gap:4px;margin:0;padding:6px 0;border-top:1px solid #ecede6}
+.tarjetas46 li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tarjetas46 li small{display:block;font-size:13px}.tarjetas46 li b{font-size:18px;color:var(--ink)}
+.tarjetas46 em{display:block;font-size:13px;font-style:normal;color:#55665f}
+.tarjetas46 li button,.pie46 button{min-width:44px;min-height:44px;padding:8px;font-size:13.5px;color:#2d5a4b}
+#guide8 .nada46{padding:14px 16px;border-radius:14px;background:#f1f0ea}
+.comparar46{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:8px 0}
+#guide8 .manual35 .comparar46 h4,#guide8 .manual35 .resultado46 h4,#guide8 .manual35 .vacio46 h4{margin:4px 0 8px;font:22px Georgia}
+.tabla46{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.tabla46 input:first-child{text-align:center;font-weight:600;background:#eaf0e9}
+.resultado46,.vacio46{padding:16px 18px;border-radius:18px;background:#f2efe7;margin:10px 0}
+.barras46{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.barras46>div{padding:12px 14px;border-radius:14px;background:white;border:1px solid #e4e6de}
+.barras46 b{display:block;font:24px Georgia;margin-bottom:6px}.barras46 small{display:block;margin-top:7px}
+.barras46 .mejor46{box-shadow:inset 0 0 0 2px var(--ink)}
+.resultado46 .second,.vacio46 .second{padding:12px 18px;background:white;border:1px solid #cdd5cc}
+.vacio46 .prendas35{margin:10px 0 14px}.vacio46 .main{padding:12px 20px}
+.deseo46{grid-template-columns:repeat(3,minmax(0,1fr))}
+.foto46{display:flex;align-items:center;gap:14px;grid-column:1/3}
+.foto46 .second{padding:10px 18px;min-height:44px;background:white;border:1px solid #cdd5cc}
+#vista46{display:flex;align-items:center;gap:8px}
+#guide8 #vista46 img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.lista46{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin:18px 0}
+.lista46 article{display:flex;flex-direction:column;padding:12px;border:1px solid #e4e6de;border-radius:18px;background:white;min-width:0}
+.ver46{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden;background:#f1f0ea}
+#guide8 .manual35 .ver46 img{width:100%;height:100%;object-fit:contain;background:none}
+.sin46 svg{width:64px;height:64px;fill:none;stroke:#8fa79b;stroke-width:1.4}
+#guide8 .manual35 .lista46 h4{margin:10px 0 4px;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+#guide8 .lista46 p{margin:0 0 6px;font-size:14px;overflow-wrap:anywhere}
+.lista46 a{padding:8px 0;font-size:14px;overflow-wrap:anywhere}
+.pie46{display:flex;justify-content:space-between;margin-top:auto}
+.grande46{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:14px}
+.figuras46{display:grid;gap:16px;margin:14px 0}
+.dos46{grid-template-columns:repeat(2,minmax(0,1fr))}.tres46{grid-template-columns:repeat(3,minmax(0,1fr))}.cuatro46{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figuras46 figure{margin:0;padding:14px;border:1px solid #e4e6de;border-top:5px solid #d5dad3;border-radius:16px;background:white}
+.figuras46 .e2{border-top-color:#4b8f6c}.figuras46 .e0{border-top-color:#c4634a}
+.dibujo46{display:block;width:100%;height:190px;margin-bottom:10px;border-radius:12px;background:#f1f0ea;fill:none;stroke:#33413b;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#guide8 .figuras46 p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.tela46{fill:#cfdeea}.azul46{fill:#33475c}.blanco46{fill:#fff}.verde46{fill:#2f5a45}.gris46{fill:#5b6266}.piel46{fill:#e9cdb8}.cuero46{fill:#6b4430}.goma46{fill:#2b2b2b}.metal46{fill:#d9d9d4}.lana46{fill:#8c2f3c}
+.cuello46{fill:#3a6b53}.linea46{fill:none;opacity:.7}.azul46+.linea46{stroke:#d5dde4}.oculta46{stroke:#c9ccd1;stroke-width:1.6;stroke-dasharray:3 3}
+.agua46{stroke:#5f8fb4;stroke-width:2.2}
+.pasos46 .dibujo46{height:210px}
+#guide8 .manual35 .pasos46{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:0;list-style-position:inside}
+#guide8 .manual35 .pasos46 li{margin:0;font-weight:600}
+#guide8 .pasos46 p{margin:4px 0 0;font-size:14px;font-weight:400;line-height:1.45}
+.dibujo46 .borde46,.dibujo46 .ancha46,.dibujo46 .reves46,.dibujo46 .estrecha46{fill:none;stroke-linecap:butt}
+.borde46{stroke:#3a1319}.ancha46{stroke:#8c2f3c}.reves46{stroke:#c98f96}.estrecha46{stroke:#a9505c}.pala46{fill:#8c2f3c;stroke:#3a1319}
+.dibujo46 .flecha46{stroke:#1f6a48;stroke-width:2.6}.dibujo46 .punta46{fill:#1f6a48;stroke:none}
+.fibras46{max-width:640px;margin:12px 0 18px}
+.fibras46>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;align-items:center;min-height:40px;border-bottom:1px solid #e6e8e0}
+.puntos46{display:flex;gap:5px}.puntos46 i{width:15px;height:15px;border-radius:50%;background:#e1e4dc}.puntos46 .si{background:#3f7d62}
+@media(max-width:850px){.form46{grid-template-columns:1fr 1fr}.form46 .main{grid-column:1/-1}.comparar46{grid-template-columns:minmax(0,1fr);gap:12px}.cuatro46{grid-template-columns:1fr 1fr}#guide8 .manual35 .pasos46{grid-template-columns:repeat(3,minmax(0,1fr))}.foto46{grid-column:1/-1}}
+@media(max-width:600px){.tres46,.dos46,.deseo46{grid-template-columns:minmax(0,1fr)}#guide8 .manual35 .pasos46{grid-template-columns:1fr 1fr}.cuatro46{gap:10px}.figuras46 figure{padding:10px}.lista46{grid-template-columns:1fr 1fr;gap:10px}.fibras46>div{gap:8px}.puntos46{gap:3px}.puntos46 i{width:12px;height:12px}}

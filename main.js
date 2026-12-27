@@ -176,7 +176,7 @@ function markHome(i,fromDetail=false){
   }
  }
  if(fromDetail){if(has&&homeOnly)modal.close();else detail(i)}
- if($('fondo35'))pintarFondo35()
+ if($('fondo35')){pintarFondo35();pintarOcasion35()}
  if(!ok)msg('No se pudo guardar en este navegador.')
 }
 function switchHome(on){mobileView(false);
@@ -822,4 +822,4 @@ function savedLooks(){show('Mis conjuntos',saved.map((x,j)=>'<section><div class
 function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.splice(j,1);put('saved',saved);savedLooks();render()}}
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();pintarComparador36();guia30()
 
-init19();initInterior32();initPelo33();initGlosario31();initManual35();initMezclar39();initLugares39()
+init19();initInterior32();initPelo33();initGlosario31();initManual35();initMezclar39();initEstilos46();initLugares39()
