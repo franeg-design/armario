@@ -263,7 +263,9 @@ const formulas30=[
  ['Fin de semana de invierno',6,4,[[0,18,3],[1,40,13],[2,61,12],[3,80,11]],'Lana, encerado y denim comparten aspecto resistente. El gris calma el oliva de la chaqueta.',['telas','tres']],
  ['Abrigo de invierno',2,4,[[0,13,1],[1,43,3],[2,69,6],[3,58,8]],'Cuello vuelto fino, franela y paño. Tres lanas con distinto relieve y una vertical larga.',['tonal','cisne']],
  ['Verano de día',6,2,[[0,85,0],[1,112,1],[2,118,12]],'Lino, sarga ligera y náutico. El blanco y el marino bastan y el calzado bajo aligera la pierna.',['bermuda','verano']],
- ['Noche de verano',4,2,[[0,85,7],[1,114,10],[2,62,12],[3,103,1]],'Lino sobre lino con dos intensidades muy distintas. El mocasín oscuro ancla los tonos claros.',['verano','separados']]
+ ['Noche de verano',4,2,[[0,85,7],[1,114,10],[2,62,12],[3,103,1]],'Lino sobre lino con dos intensidades muy distintas. El mocasín oscuro ancla los tonos claros.',['verano','separados']],
+ ['Paseo con lluvia',6,3,[[0,10,3],[1,40,13],[2,68,6],[3,81,1],[12,121,1]],'La Harrington técnica para el agua y el punto abriga debajo. Marino, gris e índigo no se estorban y la bota aguanta el suelo mojado.',['tres']],
+ ['Pana y lana de cordero',1,4,[[0,18,3],[1,44,10],[2,64,12],[3,57,1]],'Pana, lana y ante son mates y con relieve. El marino y el gris enfrían los tonos tierra de abajo.',['telas','tres']]
 ]
 let ocasion20=null
 // Cinturón a juego con el calzado. Con zapatillas o calzado de verano basta uno trenzado y discreto.

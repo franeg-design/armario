@@ -1,5 +1,5 @@
 const commerce={
- s:['Suitsupply','suitsupply.com/es-es/men'],d:['Massimo Dutti','massimodutti.com/es/hombre'],p:['Pedro del Hierro','pedrodelhierro.com/es/es/hombre'],u:['Uniqlo','uniqlo.com/es/es/men'],m:['Mirto','mirto.com'],z:['Meermin','eu.meermin.com/es'],v:['Vans','vans.com/es-es'],c:['El Corte Inglés','elcorteingles.es'],l:['Scalpers','scalperscompany.com'],g:['Multiópticas','multiopticas.com/es'],r:['Joyería Suárez','joyeriasuarez.com'],o:['Óptica Universitaria','opticauniversitaria.es']
+ s:['Suitsupply','suitsupply.com/es-es/men'],d:['Massimo Dutti','massimodutti.com/es/hombre'],p:['Pedro del Hierro','pedrodelhierro.com/es/es/hombre'],u:['Uniqlo','uniqlo.com/es/es/men'],m:['Mirto','mirto.com'],z:['Meermin','eu.meermin.com/es'],v:['Vans','vans.com/es-es'],c:['El Corte Inglés','elcorteingles.es'],l:['Scalpers','scalperscompany.com'],g:['Multiópticas','multiopticas.com/es'],r:['Joyería Suárez','joyeriasuarez.com'],o:['Óptica Universitaria','opticauniversitaria.es'],k:['Loreak Mendian','loreakmendian.com/es']
 }
 function stores9(i){
  const m=model(i)
@@ -10,7 +10,10 @@ function stores9(i){
  if(group(i)===6)return 'zdsc'
  if(group(i)===3)return 'msdpc'
  if([56,58,100,101,102,103,110,111,115,120,122,127,130,42,43,45].includes(m))return 'spdc'
- if(group(i)===1||[19,105,30,40].includes(m))return 'udlc'
+ if([57,81,82].includes(m))return 'kdusc'
+ if([19,105].includes(m)||group(i)===1)return 'udlkc'
+ if([30,40].includes(m))return 'udlc'
+ if([10,14,17,18,34,59,87].includes(m))return 'dpusck'
  return 'dpusc'
 }
 function searchTerm(i){
