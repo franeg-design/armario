@@ -45,7 +45,7 @@ function crearIndice39(){
  for(const [k,v] of Object.entries(cuidados35))mete('consejo','Cuidar '+v[0].toLowerCase(),'lavar secar planchar guardar limpiar cuidado','Cada cuánto: '+v[3]+' Lavar: '+v[4]+' Planchar: '+v[6]+' '+v[8],camino('cuidado'),()=>{elegirCuidado35(k);ir35('prendas')})
  for(const [t,x] of manchas35)mete('consejo','Mancha de '+t.toLowerCase(),'manchas quitar',x,camino('cuidado'),()=>ir35('manchas'))
  for(const [k,v] of Object.entries(monturas35))mete('consejo','Gafas · '+v[0],'montura gafas',v[2]+' '+v[3],camino('gafas'),()=>{verGafa35(k);ir35('probador')})
- for(const p of perfumes51)mete('consejo',p.casa+' · '+p.n,'perfume colonia '+[...p.m].map(k=>momentos51[k]).join(' '),p.huele+' '+p.tipo+'. Lleva '+p.notas.flat().map(k=>notas51[k][0].toLowerCase()).join(', ')+'.',camino('perfumes'),()=>verPerfume51(p.id))
+ for(const p of perfumes51)mete('consejo',p.casa+' · '+p.n,'perfume colonia '+[...p.m].map(k=>momentos51[k]+({c:' verano',f:' invierno',t:' oficina',n:' cena'}[k]||'')).join(' '),p.huele+' '+p.tipo+'. Lleva '+p.notas.flat().map(k=>notas51[k][0].toLowerCase()).join(', ')+'.',camino('perfumes'),()=>verPerfume51(p.id))
  for(const [k,v] of Object.entries(notas51))mete('consejo','A qué huele: '+v[0].toLowerCase(),'perfume nota olor',v[2],camino('perfumes','Notas'),()=>verNota51(k))
  for(const [id,t] of terminos31)mete('palabra',t.nombre,(t.formas||'').replace(/[^\p{L} ]+/gu,' '),t.texto,'Glosario',()=>glosa31(id))
  tintas.forEach((t,c)=>mete('color',t.name,alias22(c)+' color tono','','',()=>toneDetails(c),{c}))

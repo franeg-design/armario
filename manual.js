@@ -59,6 +59,8 @@ const fuentes35={
  perfumeRM:['Real Men Real Style · Ponerse colonia','https://www.realmenrealstyle.com/how-apply-cologne-right-way/'],
  perfumeGP:['Gear Patrol · Aplicar la fragancia','https://www.gearpatrol.com/style/how-to-apply-fragrance/'],
  perfDruni:['Druni · Fichas de perfumes de hombre','https://www.druni.es/terre-hermes-hermes-eau-toilette-hombre'],
+ perfFragrantica:['Fragrantica · Notas, votos y reseñas','https://www.fragrantica.com/'],
+ perfPrimor:['Primor · Perfumes','https://www.primor.eu/es_es/hermes-h24-eau-de-toilette-112464.html'],
  perfHermes:['Primor · Terre d’Hermès','https://www.primor.eu/es_es/hermes-terre-d-hermes-eau-de-toilette-112283.html'],
  perfGuerlain:['Guerlain · Vétiver','https://www.guerlain.com/es/es-es/p/vetiver-de-guerlain-paris-eau-de-toilette-P030486.html'],
  perfChanel:['Chanel · Bleu de Chanel','https://www.chanel.com/es/perfumes/p/107370/bleu-de-chanel-eau-de-parfum-vaporizador/'],
@@ -94,7 +96,7 @@ const temas35={
  cuidado:['¿Cómo lo cuido?','Lavar, planchar, guardar y salvar una mancha.',()=>cuidado35()],
  plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo, y elige entre cuatro conjuntos completos.',()=>ocasiones35()],
  gafas:['¿Qué gafas me van?','Pruébate monturas, aprende a leer su talla y elige bien las de sol.',()=>gafas35()],
- perfumes:['Perfumes','Catorce para elegir, a qué huele cada uno y cómo acertar con el tuyo.',()=>perfumesHoja51()],
+ perfumes:['Perfumes','Casi cuarenta para elegir, a qué huele cada uno y cómo acertar con el tuyo.',()=>perfumesHoja51()],
  complementos:['Bolsos y complementos','Los detalles que rematan un conjunto.',()=>detalles35()],
  guias:['Guías con dibujos','Dudas de cada día, resueltas en un minuto.',()=>guias46()],
  deseos:['Lista de deseos','Lo que te gustaría comprar, con su enlace o una foto.',()=>deseosHoja46()]
