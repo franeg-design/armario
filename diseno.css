@@ -842,3 +842,15 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .puntos46{display:flex;gap:5px}.puntos46 i{width:15px;height:15px;border-radius:50%;background:#e1e4dc}.puntos46 .si{background:#3f7d62}
 @media(max-width:850px){.form46{grid-template-columns:1fr 1fr}.form46 .main{grid-column:1/-1}.comparar46{grid-template-columns:minmax(0,1fr);gap:12px}.cuatro46{grid-template-columns:1fr 1fr}#guide8 .manual35 .pasos46{grid-template-columns:repeat(3,minmax(0,1fr))}.foto46{grid-column:1/-1}}
 @media(max-width:600px){.tres46,.dos46,.deseo46{grid-template-columns:minmax(0,1fr)}#guide8 .manual35 .pasos46{grid-template-columns:1fr 1fr}.cuatro46{gap:10px}.figuras46 figure{padding:10px}.lista46{grid-template-columns:1fr 1fr;gap:10px}.fibras46>div{gap:8px}.puntos46{gap:3px}.puntos46 i{width:12px;height:12px}}
+.tipos50{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:14px 0}
+.tipos50 figure{margin:0;padding:12px;border:1px solid #e4e6de;border-radius:16px;background:white}
+#guide8 .tipos50 img,#guide8 .fotos50 img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:contain;border-radius:12px;background:#f1f0ea}
+.tipos50 figcaption>b{display:block;margin-top:10px;font-size:16px}.tipos50 small{font-size:13px;color:#55665f}
+#guide8 .tipos50 p{margin:6px 0 0;font-size:14.5px;line-height:1.45}.no50{color:#a5452e}
+.eleccion50{display:flex;gap:22px;align-items:center;margin:12px 0;padding:16px;border-radius:18px;background:#f2efe7}
+.eleccion50>div:last-child{flex:1;min-width:0}
+.fotos50{display:flex;gap:10px}.fotos50 figure{margin:0;width:170px;min-width:0}.fotos50 figcaption{margin-top:5px;font-size:13px;text-align:center}
+#guide8 .manual35 .eleccion50 h4{margin:0 0 6px;font:22px Georgia}
+.anchos50>div{display:flex;align-items:center;gap:14px;margin:12px 0}.anchos50 i{flex:none;width:46%;border-radius:3px;box-shadow:inset 0 0 0 1px #0003}.anchos50 span{font-size:14.5px}.anchos50 b{display:block}
+#guide8 #m35-tallacinturon .dibujo46{height:auto}
+@media(max-width:850px){.tipos50{grid-template-columns:1fr 1fr;gap:10px}.tipos50 figure{padding:10px}.eleccion50{flex-direction:column;align-items:stretch;gap:12px}.fotos50 figure{flex:1;max-width:170px}}

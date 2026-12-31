@@ -50,7 +50,7 @@ function cantabrico48(m){
 const listaTiendas48=()=>'<details class="mas46"><summary>Dónde verlo en Donostia</summary><ul>'+tiendas48.map(([n,,d,u,t])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a>, '+d+'. '+t+'</li>').join('')+'</ul><p>Son tiendas que se acercan a este aire. No quiere decir que tengan estas prendas exactas.</p></details>'
 function verPrendas48(){switchHome(false);mobileView(false);filter(pestana48)}
 // Dibujos. Cada prenda se compone con piezas de tela del color elegido, así que vale cualquier tono de la paleta.
-const dibujada48=m=>m>=142&&m<=149
+const dibujada48=m=>m>=142&&m<=151
 const vistas48=new Map()
 function dibujo48(m,c){
  const tela=hex[c],claro=lightness[c]>=70,noche='#142032',crema='#f8f3e7'
@@ -94,6 +94,6 @@ function dibujo48(m,c){
 }
 function imagen48(i,large){
  const clave=model(i)+':'+db[i].c,clase=[large&&'enlarge',claro34(i)&&'claro34'].filter(Boolean).join(' ')
- if(!vistas48.has(clave))vistas48.set(clave,'data:image/svg+xml,'+encodeURIComponent(dibujo48(model(i),db[i].c)))
+ if(!vistas48.has(clave))vistas48.set(clave,model(i)>149?cinturon50(model(i)===150?'ante':'lona',hex[db[i].c]):'data:image/svg+xml,'+encodeURIComponent(dibujo48(model(i),db[i].c)))
  return '<img '+(clase?'class="'+clase+'" ':'')+'alt="'+info(i)+'" src="'+vistas48.get(clave)+'">'
 }

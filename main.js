@@ -24,7 +24,7 @@ const additions=[
 ['Corbata de seda',7,120,'51824i'],['Gorro de lana',7,121,'81526'],['Pañuelo de bolsillo',7,122,'07152'],['Bufanda lisa',7,76,'53128i'],
 ['Mocasín de ante con antifaz',6,62,'c16a5'],['Botín desert de cordones',6,64,'ac183'],['Cinturón trenzado',7,70,'c1a6b'],['Corbata de punto',7,127,'15268'],
 ['Cazadora de ante con botones',5,50,'c18b6'],['Camiseta de manga larga',1,1,'01823'],['Chaleco de vestir',5,56,'3816c'],['Camisa Oxford',3,22,'70138']]
-additions.push(...models20,...nuevas48)
+additions.push(...models20,...nuevas48,...nuevas50)
 const modelRows=catalog.slice(),families={},active=read('activeTones',{})
 const extraSlots={120:11,121:12,122:13,127:11}
 const special={10:'18305264i',11:'2158364',12:'813652',13:'618352',17:'51823ei',19:'13862',56:'1835c',57:'2138b',84:'51024',87:'21853',41:'a138b',58:'18ec6',76:'81523',60:'01635',40:'d1867'}
@@ -96,7 +96,8 @@ paletteRule22([59,80],[11,1,38,6,8,2,37,41,54,12,66,24],[3,5,10,13,14,23,28,40,5
 paletteRule22([60,63,66,67],[0,1,6,3,20,17,8,21,13,10,58,5,11,22,23,24,30,31,34,38,64,65],[2,4,7,12,14,25,26,27,28,35,37,40,45,53,54,56,57,67,68])
 paletteRule22([116],[1,5,6,0,3,8,13,17,38,45,64],[2,10,11,19,20,23,30,34,35,37,58])
 paletteRule22([61,62,64,68,118,124,125],[12,54,66,6,57,67,68,55,53,69,1,24,58,45,5],[2,3,8,10,11,13,14,23,28,38,41,56,64])
-paletteRule22([65,69,117,70,71,126],[6,12,54,66,57,45,9,55,69,5],[1,8,24,53,64,67,68])
+paletteRule22([65,69,117,70,71,126,150],[6,12,54,66,57,45,9,55,69,5],[1,8,24,53,64,67,68])
+paletteRule22([151],[1,10,11,3,8,6,58,41,17],[0,2,5,12,14,20,24,28,37,38,54,66])
 paletteRule22([119],[1,17,10,58,6,0,11,56,13,38,53],[2,3,5,7,8,12,20,30,31,40,54,68])
 paletteRule22([72,73,74,75],Array.from(tintas.keys()))
 paletteRule22([76,77,78,120,121,123,127],knit22,extra22.concat([15,19,26,29,33,44,51,61]))
@@ -342,7 +343,7 @@ function harmony(x,color,notes,good,db){
  if(sc!=null&&pc!=null&&Math.abs(lightness[sc]-lightness[pc])<12&&sc!==0)v+=.15
  if(sc===0&&visible.includes(0))v+=.25
  if(major.some(c=>family(c)===6)&&major.some(c=>family(c)===1)&&!contrast&&range(major)<18&&!texture){v-=.6;notes.push('El marino y el negro se distinguen mejor con una textura marcada o un cuello claro.')}
- if(db[b]&&db[s]&&field16(db[s].m)==='shoe'&&!sameLeather22(color(b),sc)){v-=1.6;notes.push('Cambiaría el cinturón para que acompañe al calzado.')}
+ if(db[b]&&db[s]&&db[b].m!==151&&field16(db[s].m)==='shoe'&&!sameLeather22(color(b),sc)){v-=1.6;notes.push('Cambiaría el cinturón para que acompañe al calzado.')}
  if(db[socks]&&socks===79&&[61,64,68,69].includes(s))v-=.7
  return clamp(v)
 }

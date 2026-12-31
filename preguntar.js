@@ -8,7 +8,7 @@ const prendas42={
  zapatillas:{n:'Zapatillas',w:'zapatilla zapatillas deportivas tenis sneakers bambas',k:2,m:()=>zapatilla30,regla:'zapatillas'},
  botas:{n:'Botas',w:'bota botas botin botines chelsea',k:2,m:()=>bota32,regla:'calzado'},
  mocasines:{n:'Mocasines',w:'mocasin mocasines',k:2,m:()=>[62,124],regla:'calzado'},
- cinturon:{n:'Cinturón',w:'cinturon cinturones cinto correa',k:4,m:()=>[70,71,126],regla:'cuero'},
+ cinturon:{n:'Cinturón',w:'cinturon cinturones cinto correa',k:4,m:()=>cinturones50,regla:'cuero'},
  camiseta:{n:'Camiseta',w:'camiseta camisetas playera',k:0,m:()=>de42(1),regla:'camiseta'},
  camisa:{n:'Camisa',w:'camisa camisas',k:0,m:()=>de42(3),regla:'formalidad'},
  polo:{n:'Polo',w:'polo polos',k:0,m:()=>polos42,regla:'formalidad'},
@@ -60,6 +60,8 @@ function entender42(texto){
  indiceB39??=crearIndice39()
  const ws=palabras39(texto)
  if(!ws.length||ws.some(w=>otroTema42.has(w)))return null
+ // Los tipos de cinturón tienen su guía.
+ if(ws.some(w=>/^(cintur|cinto|correa)/.test(w))&&ws.some(w=>/^(tipo|clase|ancho|lona|tela|ante$|trenzad|elastic|reversible|automatic)/.test(w)))return null
  const senal=ws.some((w,i)=>senales42.has(w)||propias42.has(w)&&(!ws[i+1]||prendaDe42(ws[i+1])||ws[i+1]==='ropa')||w==='asi')
  const interroga=/[?¿]/.test(texto)||ws.some(w=>pregunta42.has(w))
  const hay=[],plan={}
@@ -110,7 +112,7 @@ function poner42(k,i){
 const tonos42=m=>canTint16(m)?quick16[m].map(i=>db[i].c).filter(c=>style18[m][c]>=7):[db[m].c]
 function candidatas42(k,color,mias){
  const ms=prendas42[k].m()
- const vale=i=>k!=='cinturon'||model(i)===126||model(i)===(black22.includes(db[i].c)?71:70)
+ const vale=i=>k!=='cinturon'||![70,71].includes(model(i))||model(i)===(black22.includes(db[i].c)?71:70)
  if(mias)return [...owned].filter(i=>ms.includes(model(i))&&(!color||color.includes(db[i].c)))
  return ms.flatMap(m=>(color&&canTint16(m)?color:tonos42(m).filter(c=>!color||color.includes(c))).map(c=>tintID(m,c))).filter(vale)
 }
@@ -189,7 +191,7 @@ function cinturon42(q,mias){
  let p=piel?'El cinturón queda en el centro del cuerpo y se compara con el zapato sin querer. '+(negro?'Con el negro no hay margen.':'Pueden variar un poco, si se parecen.'):'Con este calzado no hace falta que coincidan. Basta con que no llame la atención.'
  if(q.c&&piel){const si=q.c.some(c=>sameLeather22(c,z)||!negro&&!black22.includes(c)&&Math.abs(lightness[c]-lightness[z])<18);t=si?'Sí, acompaña a los zapatos':'Mejor no, se cruza con los zapatos';if(!si)nivel='e0'}
  else if(q.c)t='Sí, con este calzado puedes'
- const sirve=j=>!piel||sameLeather22(db[j].c,z)||!negro&&!black22.includes(db[j].c)&&Math.abs(lightness[db[j].c]-lightness[z])<18
+ const sirve=j=>model(j)===151?!piel||mias&&!suit(look[3]):!piel||sameLeather22(db[j].c,z)||!negro&&!black22.includes(db[j].c)&&Math.abs(lightness[db[j].c]-lightness[z])<18
  const lista=(mias?candidatas42('cinturon',null,true):[i,...candidatas42('cinturon')]).filter((j,n,a)=>sirve(j)&&!look.includes(j)&&a.indexOf(j)===n)
  if(mias&&!lista.length&&!look.some(j=>prendas42.cinturon.m().includes(model(j))))p+=' No tienes ninguno así marcado en tu armario.'
  const una=lista.filter((j,n,a)=>a.findIndex(v=>model(v)===model(j))===n)

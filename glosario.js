@@ -54,6 +54,7 @@ const glosario31=[
  ['pinzas','Pinzas y frente liso','Las pinzas son pliegues cosidos bajo la cintura que dan espacio en la cadera. Un pantalón sin ellas tiene el frente liso y se ve más moderno y plano.','m:42,31','pinzas|frente liso'],
  ['raya','Raya del pantalón','La línea planchada que baja por el centro de la pernera. Alarga la pierna y da aire de vestir.','m:45','raya limpia|raya marcada|raya suave|raya del pantalón|con raya'],
  ['cinturilla','Cinturilla y trabillas','La cinturilla es la banda de la cintura. Las trabillas son las tiras por las que pasa el cinturón.',null,'cinturilla|trabillas?'],
+ ['hebilla','Hebilla, clavillo y presilla','La hebilla es el cierre de metal del cinturón. El clavillo es la varilla que entra en el agujero. La presilla es el aro que sujeta la punta.','m:70','hebillas?|clavillo|presillas?'],
  ['pernera','Pernera','Cada una de las dos piernas del pantalón.',null,'perneras?'],
  ['recto','Corte recto','La pernera mide casi lo mismo de la rodilla al bajo.','m:34'],
  ['tapered','Tapered','Holgado en el muslo y más estrecho hacia el tobillo. En español, estrechado. Regular, slim o athletic indican cuánto espacio hay arriba.','m:33,35','tapered|ligeramente estrechado'],

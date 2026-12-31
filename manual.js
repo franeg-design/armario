@@ -58,6 +58,12 @@ const fuentes35={
  vaquero:['Levi’s · Guía del vaquero','https://www.levi.com/US/en_US/blog/article/the-definitive-guide-to-denim'],
  perfumeRM:['Real Men Real Style · Ponerse colonia','https://www.realmenrealstyle.com/how-apply-cologne-right-way/'],
  perfumeGP:['Gear Patrol · Aplicar la fragancia','https://www.gearpatrol.com/style/how-to-apply-fragrance/'],
+ cintAom:['The Art of Manliness · Guía completa del cinturón','https://www.artofmanliness.com/style/accessories/complete-guide-mens-belts/'],
+ cintPS:['Permanent Style · Los cinturones básicos','https://www.permanentstyle.com/2024/09/belt-capsule-guide-the-basics.html'],
+ cintMod:['The Modest Man · Tipos de cinturón','https://www.themodestman.com/types-of-belts/'],
+ cintBU:['Bespoke Unit · Cinturones de vestir e informales','https://bespokeunit.com/style/belts/'],
+ cintDal:['Dalgado · Ancho, talla y materiales','https://dalgado.de/en/the-journal/the-read/a-men-s-guide-to-finding-the-perfect-belt'],
+ cintRM:['Real Men Real Style · Guía del cinturón','https://www.realmenrealstyle.com/mans-guide-belts/'],
  bolsoPT:['Put This On · Mochila con traje, según un sastre','https://putthison.com/a-bespoke-tailor-on-why-you-shouldnt-wear/'],
  bolsoMR:['MR PORTER · Reglas para elegir bolso','https://www.mrporter.com/en-es/journal/fashion/the-new-rules-of-bags-789114'],
  guantesPS:['Permanent Style · Guía de guantes','https://www.permanentstyle.com/2026/01/a-guide-to-gloves-materials-colours-linings.html'],
@@ -79,12 +85,13 @@ const temas35={
  cuidado:['¿Cómo lo cuido?','Lavar, planchar, guardar y salvar una mancha.',()=>cuidado35()],
  plan:['¿Qué me pongo hoy?','Dime el plan y el tiempo, y elige entre cuatro conjuntos completos.',()=>ocasiones35()],
  gafas:['¿Qué gafas me van?','Pruébate monturas, aprende a leer su talla y elige bien las de sol.',()=>gafas35()],
- complementos:['Perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()],
+ complementos:['Cinturones, perfume y complementos','Los detalles que rematan un conjunto.',()=>detalles35()],
  guias:['Guías con dibujos','Dudas de cada día, resueltas en un minuto.',()=>guias46()],
  deseos:['Lista de deseos','Lo que te gustaría comprar, con su enlace o una foto.',()=>deseosHoja46()]
 }
 // Consejo del día: texto y bloque al que lleva.
 const diarios35=[
+ ['El cinturón debe cerrar en el agujero del centro. Si usas el último, te hace falta otra talla.','tallacinturon'],
  ['Si dudas entre dos tallas de chaqueta, mira el hombro. La cintura se arregla y el hombro casi nunca.','semaforo'],
  ['Deja descansar 24 horas el jersey de lana antes de repetirlo. Recupera la forma y se lava menos.','prendas'],
  ['La camisa azul claro es la más fácil de combinar. Si solo te compras una, que sea esa.','basicos'],

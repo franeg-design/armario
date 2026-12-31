@@ -135,11 +135,14 @@ function avisos30(x,m,add){
   if([...corta30.filter(v=>v!==52),57,59,80,82,108,109,142,143].includes(j))add(2,3,'El Oxford pide americana, traje o abrigo. Con esta chaqueta elegiría Derby o botín.',{regla:'oxford'})
  }
  // Piel de cinturón y calzado.
- if(belt!=null&&piel30.concat(117).includes(s)&&!sameLeather22(c(4),c(2))){
+ if(belt!=null&&belt!==151&&piel30.concat(117).includes(s)&&!sameLeather22(c(4),c(2))){
   const negro=black22.includes(c(4))!==black22.includes(c(2))
   if(negro)add(4,2,'Negro y marrón se cruzan en dos puntos muy visibles. Lleva el cinturón en el tono del calzado.',{regla:'cuero'})
   else if(Math.abs(claro(4)-claro(2))>=18)add(4,2,'Son dos marrones muy separados. Acerca el tono del cinturón al del calzado.',{regla:'cuero',soft:true})
  }
+ // Cinturones informales con traje.
+ if(traje&&belt===151)add(4,3,'La lona es de bermuda y chino. Con traje, un cinturón de piel lisa y fina.',{regla:'formalidad'})
+ else if(traje&&[126,150].includes(belt))add(4,3,'El '+(belt===126?'trenzado':'ante')+' relaja el traje. Uno de piel lisa y fina lo remata mejor.',{regla:'formalidad',soft:true})
  // Color del calzado de piel frente al pantalón.
  const pierna=traje?3:1
  if(piel30.includes(s)&&c(pierna)!=null){
@@ -319,7 +322,7 @@ function reglasDe30(i){
  if(m===117)r.push('oxford')
  if([120,127].includes(m))r.push('corbata')
  if(m===122)r.push('panuelo')
- if([70,71,126].includes(m))r.push('cuero')
+ if(cinturones50.includes(m))r.push('cuero')
  if([77,78,79].includes(m))r.push('calcetines')
  if(suit(i))r.push('ceremonia','botones')
  if(blazer30.includes(m)||[...vestir30,...chino30].includes(m)&&![37].includes(m))r.push('contraste')

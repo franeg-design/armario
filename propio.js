@@ -76,7 +76,7 @@ function elegirMios46(bruto){
  try{
   return out.map(f=>{
    occasion=f.occ
-   const con=[...owned].filter(i=>[70,71,126].includes(model(i))).map(i=>{const x=f.x.slice();x[4]=i;return {x,n:avisos24(x).length?0:score(x).total}}).sort((a,b)=>b.n-a.n)[0]
+   const con=[...owned].filter(i=>cinturones50.includes(model(i))).map(i=>{const x=f.x.slice();x[4]=i;return {x,n:avisos24(x).length?0:score(x).total}}).sort((a,b)=>b.n-a.n)[0]
    const x=con&&con.n>=minimo46?con.x:f.x,j=x[3]
    return {t:corto46(x[0])+' y '+minus42(corto46(j??x[1])),x,occ:f.occ,porque:porque30(x).filter(([t])=>t!=='Formalidad').slice(0,2).map(v=>v[1]).join(' '),nota:score(x).total}
   })
