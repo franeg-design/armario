@@ -34,7 +34,7 @@ const preguntas42=['¿Qué me pongo con esto?','¿Qué calcetines van con esto?'
 const porPalabra42={}
 for(const [k,p] of Object.entries(prendas42))for(const w of p.w.split(' '))porPalabra42[raiz39(w)]=k
 // Si se pregunta por cuidarla, medirla o comprarla, contesta el buscador de siempre.
-const otroTema42=new Set('lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo atar ato anudar hacer dentro fuera meter meto debajo deseos cachemira merino diferencia'.split(' '))
+const otroTema42=new Set('lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo atar ato anudar hacer dentro fuera meter meto debajo deseos cachemira merino diferencia perfume perfumes colonia fragancia'.split(' '))
 const senales42=new Set('esto conjunto puesto puesta llevo'.split(' ')),propias42=new Set('este esta estos estas mi mis'.split(' '))
 const pregunta42=new Set('que cual cuales puedo debo necesito combina combinan van pega pegan voy'.split(' '))
 // Ocasión y estación nombradas en la pregunta. Solo cuentan para esa respuesta.

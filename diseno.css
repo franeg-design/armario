@@ -842,3 +842,26 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .puntos46{display:flex;gap:5px}.puntos46 i{width:15px;height:15px;border-radius:50%;background:#e1e4dc}.puntos46 .si{background:#3f7d62}
 @media(max-width:850px){.form46{grid-template-columns:1fr 1fr}.form46 .main{grid-column:1/-1}.comparar46{grid-template-columns:minmax(0,1fr);gap:12px}.cuatro46{grid-template-columns:1fr 1fr}#guide8 .manual35 .pasos46{grid-template-columns:repeat(3,minmax(0,1fr))}.foto46{grid-column:1/-1}}
 @media(max-width:600px){.tres46,.dos46,.deseo46{grid-template-columns:minmax(0,1fr)}#guide8 .manual35 .pasos46{grid-template-columns:1fr 1fr}.cuatro46{gap:10px}.figuras46 figure{padding:10px}.lista46{grid-template-columns:1fr 1fr;gap:10px}.fibras46>div{gap:8px}.puntos46{gap:3px}.puntos46 i{width:12px;height:12px}}
+
+/* Perfumes */
+.perfumes51{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
+.tarjeta51{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #e4e6de;border-radius:18px;background:white;scroll-margin-top:66px}
+.cabeza51{display:flex;gap:14px;align-items:center}.cabeza51>div{min-width:0}.cabeza51 small,.cabeza51 span{display:block;font-size:13.5px;color:#55665f}
+.frasco51{flex:none;width:92px;height:114px}
+#guide8 .manual35 .tarjeta51 h4{margin:2px 0 5px;font:23px/1.15 Georgia;overflow-wrap:anywhere}
+#guide8 .tarjeta51 p{margin:12px 0 0;font-size:15px;line-height:1.5}#guide8 .tarjeta51 .uso51{margin-top:8px;font-size:14px}
+.tarjeta51 dl{margin:12px 0 2px}.tarjeta51 dl>div{padding:7px 0;border-top:1px solid #ecede6}.tarjeta51 dt{font-size:12.5px;color:#55665f}.tarjeta51 dd{display:flex;flex-wrap:wrap;gap:0 12px;margin:0}
+.tarjeta51 dd button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 0;font-size:14px;color:#235c4a;text-decoration:underline;text-decoration-color:#9db8ab;text-underline-offset:4px}
+.tarjeta51>.link{margin-top:auto;padding:12px 0 2px;text-align:left}
+.nota51{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.familias51,.tipos51{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.familias51>div,.tipos51>div{padding:14px 16px;border:1px solid #e4e6de;border-radius:16px;background:white}.familias51>div{display:flex;flex-direction:column;border-top:7px solid}
+#guide8 .familias51 p,#guide8 .tipos51 p{margin:6px 0 0;font-size:14.5px;line-height:1.45}.familias51 .link{margin-top:auto;padding:10px 0 0;text-align:left}
+.tipos51 .bar{height:9px;margin:9px 0 5px}
+.lupa51{display:flex;gap:22px;align-items:flex-start;padding:18px;border-radius:18px;background:#f2efe7}.lupa51>.nota51{width:84px;height:84px;stroke-width:1.200}.lupa51>div{min-width:0}
+#guide8 .manual35 .lupa51 h4{margin:2px 0 6px;font:27px Georgia}#guide8 .lupa51 p{margin:6px 0 0}.lupa51 .chips35{margin-bottom:0}
+.grupos51{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}#guide8 .manual35 .grupos51 h4{display:flex;align-items:center;gap:7px;margin:16px 0 0;font-size:16px}
+#guide8 .evolucion51{display:block;width:100%;height:auto;max-width:760px;margin:12px auto;border-radius:14px;background:#f8f6ef}
+@media(max-width:1000px){.perfumes51,.familias51,.tipos51{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.perfumes51,.familias51,.grupos51,.tipos51{grid-template-columns:minmax(0,1fr)}.lupa51{gap:14px;padding:14px}.lupa51>.nota51{width:46px;height:46px}}
+.evolucion51 text{stroke:none}
