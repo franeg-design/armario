@@ -129,6 +129,13 @@ const glosario31=[
  ['percarbonato35','Percarbonato','Blanqueador en polvo que actúa con oxígeno. Respeta los colores más que la lejía.',null,'percarbonato'],
  ['vapor35','Dar vapor','Pasar el vapor de la plancha o de un aparato de mano sin apoyar en la tela. Quita arrugas y olores suaves.',null,'vapor']
 ]],
+['Perfume',[
+ ['notasperfume','Notas de salida, corazón y fondo','Los olores de un perfume, por orden de aparición. Los de salida se van en minutos, los de corazón duran unas horas y los de fondo son los últimos.','','notas de salida|notas de corazón|notas de fondo'],
+ ['fougere','Fougère','Se dice «fuyer» y es «helecho» en francés. Mezcla de lavanda, musgo de roble y haba tonka. Es el olor de las barberías clásicas.','','fougère'],
+ ['chipre','Chipre','Perfume que empieza cítrico y acaba en musgo y madera. Se llama así por la isla, a través de un perfume de Coty de 1917.','','chipre'],
+ ['concentracion','Eau de toilette, eau de parfum','El tipo de perfume, según lo concentrado que va. De menos a más: agua de colonia, eau de toilette, eau de parfum y parfum.','','eau de toilette|eau de parfum'],
+ ['estela','Estela','El rastro que deja un perfume cuando pasas. Si es corta, se dice que va pegado a la piel.','','estela|pegado a la piel']
+]],
 ['Color y estilo',[
  ['neutros','Colores neutros','Los que combinan con casi todo: blanco, gris, azul marino, beige, marrón y negro. Son la base de un conjunto.',null,'neutr[oa]s'],
  ['marengo','Gris marengo o antracita','Un gris muy oscuro, casi negro. Es más suave que el negro y combina mejor con marrón y azul.','c:8','marengo|antracita'],
