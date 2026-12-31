@@ -880,7 +880,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .ficha51{margin-top:12px;border-top:1px solid #ecede6}.ficha51>summary{min-height:44px;display:flex;align-items:center;color:#235c4a;font-weight:600;font-size:15px;cursor:pointer}.ficha51>summary::before{content:'+';width:18px;font-size:19px}.ficha51[open]>summary::before{content:'−'}.ficha51>summary::-webkit-details-marker{display:none}
 .ficha51 section{margin:0 0 10px;padding:10px 12px;border-radius:12px}.ficha51 h5{margin:0;font-size:13px;color:#33413b}#guide8 .tarjeta51 section p{margin:6px 0 0;font-size:14px}.ficha51 section>a{display:inline-flex;align-items:center;min-height:40px;font-size:14px}
 .dato51,.fiable51>.dato51{background:#eef3f0}.opina51,.fiable51>.opina51{background:#f6f0e2}.criterio51,.fiable51>.criterio51{background:#f1edf3}
-@media(min-width:651px){.perfumes51{grid-auto-flow:dense}.tarjeta51:has(.ficha51[open]){grid-column:1/-1}.partes51{display:grid;grid-template-columns:1.1fr 1.3fr .8fr;gap:12px;align-items:start}}
+@media(min-width:651px){.perfumes51{grid-auto-flow:dense}.tarjeta51:has(.ficha51[open]){grid-column:1/-1}.partes51{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.partes51>.dato51{grid-row:span 3}}
+.otra51,.fiable51>.otra51{background:#e9f0f4}.acuerdo51{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;background:white}.acuerdo51.si51{color:#1f5c43}.acuerdo51.parte51{color:#7a5410}.acuerdo51.no51{color:#8a3324}
+.ficha51 .partes51 section{margin-bottom:0}@media(max-width:650px){.partes51{display:grid;gap:10px}}
 
 /* Zapatos, abrigos, cuerpo y calidad */
 .pares52{grid-template-columns:repeat(6,minmax(0,1fr))}.pares52 small{font-size:13px;line-height:1.4;color:#55665f}.pares52 .mia35{margin-top:auto;padding-top:6px}
