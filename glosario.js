@@ -132,7 +132,7 @@ const glosario31=[
  ['pajarita55','Pajarita','Lazo que se lleva en lugar de la corbata. Negra con el esmoquin, blanca con el frac.',null,'pajarita'],
  ['fajin55','Fajín','Banda ancha de seda que tapa la cintura del pantalón del esmoquin. Los pliegues miran hacia arriba.',null,'fajín'],
  ['gemelos55','Puño doble y gemelos','El puño doble se dobla sobre sí mismo y no lleva botones. Se cierra con gemelos, que son dos piezas unidas por una barrita.',null,'puño doble|gemelos'],
- ['levita55','Levita','La chaqueta del chaqué. Corta por delante y larga por detrás, hasta la corva.',null,'levita'],
+ ['levita55','Levita','La chaqueta del chaqué. Por delante se abre en curva desde la cintura y por detrás llega a la parte de atrás de la rodilla.',null,'levita'],
  ['charol55','Charol','Piel con una capa muy brillante, casi de espejo. Es el zapato del esmoquin y del frac.',null,'charol'],
  ['asas55','Asas del reloj','Las cuatro puntas de la caja donde se engancha la correa.',null,'asas del reloj'],
  ['antitranspirante55','Antitranspirante','Producto que reduce el sudor, además del olor. El desodorante solo quita el olor.',null,'antitranspirante'],

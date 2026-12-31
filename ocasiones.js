@@ -120,7 +120,7 @@ const planes35={
    ['Marengo y burdeos',[[0,20,7],[2,117,6],[3,100,8],[11,120,5],[13,122,0],[10,58,1]],'Si la boda empieza de día y acaba de noche, este traje sirve para las dos.'],
    ['Gris y verde botella',[[0,20,0],[2,117,12],[3,100,3],[11,120,2],[13,122,0],[10,58,1]],'El verde oscuro es muy de invierno y no compite con nadie.'],
    ['Cruzado y petróleo',[[0,20,0],[2,117,6],[3,101,1],[11,120,4],[13,122,0],[10,58,8]],'El más vestido para una ceremonia de mañana con frío.']]},
-  ['Traje algo más claro si hace sol','Pañuelo blanco de pliegue recto'],['Ir más vestido que el novio','Blanco o crema en el traje','Negro de arriba abajo'],'La invitación manda. Si pone etiqueta, es chaqué de día y esmoquin de noche.',['boda','panuelo']],
+  ['Traje algo más claro si hace sol','Pañuelo blanco de pliegue recto'],['Ir más vestido que el novio','Blanco o crema en el traje','Negro de arriba abajo'],'La invitación manda. Si pone etiqueta, de noche es esmoquin. De día es chaqué, pero pregunta si lo piden a todos o solo a la familia.',['boda','panuelo']],
  bodanoche:['Boda de noche',9,{
   calor:[
    ['Marino y corbata marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],'Camisa blanca y todo lo demás oscuro. No falla.'],

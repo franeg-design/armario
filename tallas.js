@@ -35,7 +35,7 @@ const espejo35={
  cazadora:['Cazadora',50,[
   [74,20,'Hombro','En su sitio, con hueco para un jersey fino.','Se hunde en la parte alta de la manga.','r','En ante y piel no se toca.'],
   [50,50,'Cierre','Cierra con el jersey que usarás debajo.','Solo cierra con camiseta.','r','Pruébala siempre con la capa que vas a llevar.'],
-  [50,85,'Largo','Termina en la cadera, a la altura del cinturón.','Tapa el trasero o deja la espalda al aire al agacharte.','r','El canalé del bajo impide acortarla bien.'],
+  [50,85,'Largo','Termina a la altura del cinturón.','Tapa el trasero o deja la espalda al aire al agacharte.','r','El canalé del bajo impide acortarla bien.'],
   [86,92,'Manga','Cubre la muñeca con el brazo doblado.','Sube hasta medio antebrazo.','r','Alargarla no se puede. Acortarla en piel es trabajo de especialista.']
  ]],
  zapato:['Zapato',65,[

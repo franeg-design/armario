@@ -970,7 +970,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @media(min-width:850px){.formulas30.estilos46{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .product .outfit15{background:#fff;color:var(--ink)}
 .product .outfit15.inLook{background:#e5efea}
-.toast{top:auto;right:auto;margin:0;border:0;bottom:84px;max-width:min(92vw,560px);width:max-content;font-size:15px;line-height:1.4;box-shadow:0 8px 26px #0003}
+.toast{top:84px;right:auto;margin:0;border:0;bottom:auto;max-width:min(92vw,560px);width:max-content;font-size:15px;line-height:1.4;box-shadow:0 8px 26px #0003}
 .toast button{margin-left:12px;padding:7px 12px;border-radius:9px;background:#ffffff24;color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 small,.sub{color:#55665f}
 .product h2:focus,.hoja39 h2:focus{outline:none}
@@ -983,11 +983,24 @@ small,.sub{color:#55665f}
 #contexto55[hidden]{display:none}
 .desglose55{margin:16px 0;border-top:1px solid #e1e4db;border-bottom:1px solid #e1e4db}.desglose55>summary{min-height:48px;padding:13px 0;font-weight:650;cursor:pointer}
 .desglose55 .metric small{display:block;margin:3px 0 0;font-size:13px;line-height:1.4}
-.regla55{display:flex;gap:10px;padding:14px;border-radius:14px;background:#f2efe7}.regla55 img{flex:1;min-width:0;height:130px;object-fit:contain;mix-blend-mode:multiply}
+.fotos30.regla55{height:auto;display:flex;gap:10px;padding:14px;border-radius:14px;background:#f2efe7}.regla55 img{flex:1;min-width:0;height:130px;object-fit:contain;mix-blend-mode:multiply}
 .resto55{margin-top:12px}.resto55>summary{min-height:44px;padding:11px 0;font-weight:600;color:#235c4a;cursor:pointer}
 #cats button:nth-child(10){order:5}#cats button:nth-child(11){order:6}
 @media(min-width:930px){#cats{flex-wrap:wrap;overflow:visible;-webkit-mask:none;mask:none;padding-right:0}}
 @media(max-width:650px){
  .salto39{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);padding-right:36px}.salto39 button{flex:none}
  .opciones35 .fotos30{height:auto;display:grid;grid-template-columns:1fr 1fr}.opciones35 .fotos30 img{height:64px;width:100%}
+}
+#pieces{grid-auto-rows:minmax(102px,1fr)}#pieces:focus{outline:none}
+#ideas button{min-height:40px;padding:8px 10px;font-size:14px}
+.mini button,.switch button,#strip button{min-width:40px;min-height:40px}#strip button{border-radius:10px;flex:0 1 40px;min-width:0}
+#cats button,.settings select,.ex20{min-height:40px}
+.mini .role{display:flex;width:max-content;max-width:100%}
+.atajos39 a,.atajos39 button,#nav39 a{min-height:40px}
+.fuentes30 a{padding:9px 0}
+.botones55{justify-content:flex-start;gap:10px}
+@media(max-width:850px){
+ /* En el móvil, la explicación va pegada al dibujo que se toca. */
+ .ordenar55>div,.partes55>div{display:contents}.ordenar55 .lupa55,.partes55 .lupa55{order:1;margin:0}.ordenar55 .puntos55,.partes55 .puntos55{order:2}
+ .toast{top:112px;bottom:auto}
 }

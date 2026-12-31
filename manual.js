@@ -130,6 +130,8 @@ const fuentes35={
  casaMR:['MR PORTER · Pijamas y ropa de casa','https://www.mrporter.com/en-es/journal/fashion/guide-pyjamas-loungewear-25415262'],
  guardarLana:['Woolmark · Guardar la ropa de lana','https://www.woolmark.com/care/how-to-store-wool-clothes/'],
  polillaBPCA:['BPCA · Proteger la ropa de la polilla','https://bpca.org.uk/pest-aware/10-top-tips-to-defend-your-fabrics-from-pest-moths--bpca/275195'],
+ polillaOregon:['Universidad de Oregón · Alternativas a la naftalina','https://extension.oregonstate.edu/catalog/pub/pnw-606-mothballs-proper-use-alternative-controls-clothes-moths'],
+ solAAD:['Academia Americana de Dermatología · Poner crema solar','https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen'],
  ordenPM:['Primer · Ordenar el armario','https://www.primermagazine.com/2025/learn/your-closet-setup-is-sabotaging-your-style-the-easy-fix-that-takes-30-minutes'],
  pielAAD:['Academia Americana de Dermatología · Piel del hombre','https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men'],
  unasAAD:['Academia Americana de Dermatología · Cortar las uñas','https://www.aad.org/public/everyday-care/nail-care-secrets/basics/how-to-trim-nails'],

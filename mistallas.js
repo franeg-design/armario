@@ -26,7 +26,7 @@ function apuntarTalla46(form){
 function editarTalla46(n){editando46=n;pintarTallas46();$('form46').elements.t.focus()}
 function borrarTalla46(n){
  const [v]=tallas46.splice(n,1)
- editando46=null;if(guardarTallas46())msg('Quitada: '+v.m+', '+minus42(v.p)+'.',['Deshacer',()=>{tallas46.splice(n,0,v);guardarTallas46()}])
+ editando46=null;if(guardarTallas46())msg('Quitada: '+v.m+', '+minus42(v.p)+'.',['Deshacer',()=>{const f=[...$('form46').elements].filter(c=>c.name).map(c=>[c.name,c.value]);tallas46.splice(n,0,v);if(editando46!=null&&editando46>=n)editando46++;guardarTallas46();for(const [c,x] of f)$('form46').elements[c].value=x}])
 }
 function ordenarTallas46(k){orden46=k;pintarTallas46()}
 function pintarTallas46(previa){

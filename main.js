@@ -180,20 +180,19 @@ function markHome(i,fromDetail=false){
  if($('fondo35')){pintarFondo35();pintarOcasion35()}
  if(!ok)msg('No se pudo guardar en este navegador.')
 }
-let mio55=null
 function switchHome(on){mobileView(false);
  if(on===homeOnly)return
  stopRanking()
  let recupera=null
  if(on){
   put('catalogLook',look)
-  look=keepOwned(look);mio55=ids().join()
+  look=keepOwned(look)
  }else{
   // Al volver, el conjunto que había. Si en Mi armario se ha hecho otro, se conserva y se ofrece recuperar el anterior.
   const antes=read('catalogLook',null)
-  if(!ids().length||mio55===ids().join())look=antes||look
+  const igual=antes&&ids(keepOwned(antes)).join()===ids().join()&&modo25(keepOwned(antes))===modo25(look)
+  if(!ids().length||igual)look=antes||look
   else if(antes&&ids(antes).length&&ids(antes).join()!==ids().join())recupera=antes
-  mio55=null
  }
  homeOnly=on;put('homeOnly',on)
  activate(look);filter(0);render()
@@ -635,6 +634,8 @@ function badge(i,x=look){
  return '<span class="role '+r.role+'" title="'+r.why+'"><i style="background:'+hex[db[i].c]+'"></i>'+r.role+(r.shared?' · compartido':'')+'</span>'
 }
 function named(i,x=look){return '<strong>'+label(i)+'</strong>'+chip12(i)+badge(i,x)}
+// Si el cambio viene de otra pestaña, se repinta sin guardar nada encima.
+let ajena55=false
 function render(){conFoco55($('workspace11'),render55,()=>$('pieces'))}
 function render55(){
 ajustar25(look);ajustar26();control25()
@@ -646,12 +647,12 @@ $('side').classList.toggle('active',flat);$('stack').classList.toggle('active',!
 p.className='pieces'+(flat?' flat':'');p.style.cssText=''
 let cols=flat?Math.min(2,a.length||1):1
 p.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))'
-p.style.gridTemplateRows=flat?'repeat('+Math.ceil(a.length/cols)+',minmax(172px,1fr))':a.map(i=>'minmax(102px,'+[1,1.3,.73,1.06,.65,.65,.65,.75,.65,.65,.65,.65][slot(i)]+'fr)').join(' ')
+p.style.gridTemplateRows=flat?'repeat('+Math.ceil(a.length/cols)+',minmax(172px,1fr))':a.map(i=>'minmax(102px,'+[1,1.3,.73,1.06,.65,.65,.65,.75,.65,.65,.65,.65,.65,.65][slot(i)]+'fr)').join(' ')
 p.innerHTML=a.length?a.map(i=>'<div class="piece27"><button class="selectedItem"  onclick="detail('+i+')"><span class="thumb">'+pic(i)+'</span><span class="caption">'+named(i)+(locks.has(i)?'<small>Fijada</small>':'')+'</span></button><button type="button" class="remove27" aria-label="Quitar del conjunto · '+info(i)+' · desde tu conjunto" onclick="quitar27('+i+')"><span aria-hidden="true">×</span></button></div>').join(''):'<p>'+(homeOnly?(homeHint()||'Pulsa Variar para combinar tus prendas.'):'Selecciona prendas o pulsa Variar para ver los mejores conjuntos.')+'</p>'
 p.scrollTop=0
 $('buy9').hidden=!a.length;$('verified8').hidden=sourceIndex(look)<0;const pat20=printID20(look);$('verified8').textContent='✓ '+(pat20?refKind20(pat20)+' con referencia':'Con referencia')+' ↗'
 $('strip').innerHTML=a.map(i=>'<button title="'+info(i)+'" aria-label="'+info(i)+'" onclick="detail('+i+')" style="background:'+hex[db[i].c]+'"></button>').join('')
-$('num').textContent=saved.length||'';list();report();put('selection',look)
+$('num').textContent=saved.length||'';list();report();if(!ajena55)put('selection',look)
 }
 function detail(i){
  const m=model(i),enUso=look.indexOf(i)>=0&&look.indexOf(i)<4
@@ -898,11 +899,22 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
  if(fuera&&![...d.querySelectorAll('form input')].some(i=>i.value!==i.defaultValue))d.close()
 })
 // Si se cambia algo en otra pestaña, esta se pone al día en vez de pisarlo.
+// Conserva lo que se está escribiendo en un formulario aunque la lista cambie de orden.
+function reponer55(id,lista,leer,pintar,indice,fijar){
+ const n=indice(),clave=n!=null?JSON.stringify(lista()[n]):'',escrito=[...$(id).elements].filter(c=>c.name).map(c=>[c.name,c.value])
+ leer()
+ const k=clave?lista().findIndex(v=>JSON.stringify(v)===clave):-1
+ fijar(k<0?null:k);pintar()
+ for(const [c,v] of escrito)$(id).elements[c].value=v
+}
 addEventListener('storage',e=>{
+ ajena55=true
+ try{
  const k=e.key?.startsWith('looksF')&&e.key.slice(6)
  if(k==='owned'){owned.clear();for(const i of read('owned',[]))if(db[i])owned.add(i);if(homeOnly)look=keepOwned(look);render();pintarFondo35();pintarOcasion35()}
- else if(k==='saved'){saved=read('saved',[]);render()}
- else if(k==='tallas'){indiceB39=null;leerTallas46();pintarTallas46()}
- else if(k==='deseos'){indiceB39=null;leerDeseos46();pintarDeseos46()}
+ else if(k==='saved'){saved=read('saved',[]);render();if(modal.open&&modal.querySelector('[onclick^="removeSaved"]'))savedLooks()}
+ else if(k==='tallas'){indiceB39=null;reponer55('form46',()=>tallas46,leerTallas46,pintarTallas46,()=>editando46,n=>editando46=n)}
+ else if(k==='deseos'){indiceB39=null;reponer55('formDeseo46',()=>deseos46,leerDeseos46,pintarDeseos46,()=>deseo46,n=>deseo46=n)}
+ }finally{ajena55=false}
 })
 try{if(sessionStorage.looksFimportado){delete sessionStorage.looksFimportado;msg('Importado. Ya lo tienes todo en este navegador.')}}catch{}

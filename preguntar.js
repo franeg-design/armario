@@ -35,7 +35,7 @@ const preguntas42=['¿Qué me pongo con esto?','¿Qué calcetines van con esto?'
 const porPalabra42={}
 for(const [k,p] of Object.entries(prendas42))for(const w of p.w.split(' '))porPalabra42[raiz39(w)]=k
 // Si se pregunta por cuidarla, medirla o comprarla, contesta el buscador de siempre.
-const otroTema42=new Set('lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo atar ato anudar hacer dentro fuera meter meto debajo deseos cachemira merino diferencia perfume perfumes colonia fragancia grados necesito tipos clases primero hebilla suela calidad'.split(' '))
+const otroTema42=new Set('hago manchado manchada manchados manchadas arrugado arrugada encogido encogida roto rota lavar lavo lava lavadora planchar plancho plancha mancha manchas quitar guardar guardo doblar doblo coser arreglar arreglo sastre talla tallas medida medidas comprar compro tienda tiendas precio marca marcas significa significado nudo boton botones cuello cuellos encoge encoger secadora limpiar limpio cuantos cuantas cuantas referencia lana cuidar cuido largo atar ato anudar hacer dentro fuera meter meto debajo deseos cachemira merino diferencia perfume perfumes colonia fragancia grados necesito tipos clases primero hebilla suela calidad'.split(' '))
 const senales42=new Set('esto conjunto puesto puesta llevo'.split(' ')),propias42=new Set('este esta estos estas mi mis'.split(' '))
 const pregunta42=new Set('que cual cuales puedo debo necesito combina combinan van pega pegan voy'.split(' '))
 // Ocasión y estación nombradas en la pregunta. Solo cuentan para esa respuesta.
@@ -100,7 +100,7 @@ function vestir55(hs){
  const x=Array(14).fill(null)
  for(const v of hs){
   const ms=prendas42[v.k].m?.();if(!ms)continue
-  const m=ms.includes(base55[v.k])?base55[v.k]:ms[0],c=v.c?.find(c=>style18[m][c]>=7)??v.c?.[0]
+  const m=ms.includes(base55[v.k])?base55[v.k]:ms[0],cs=v.k==='camisa'&&v.c?[...v.c].sort((a,b)=>lightness[b]-lightness[a]):v.c,c=cs?.find(c=>style18[m][c]>=7)??v.c?.[0]
   x[v.k==='abrigo'&&x[3]==null?3:prendas42[v.k].k]=c==null||!canTint16(m)?byModel(m):tintID(m,c)
  }
  if(suit(x[3]))x[1]=null
@@ -263,9 +263,12 @@ function ponerse42(n){
  const {i,x}=opciones42[n]
  antes42=[look.slice(),homeOnly]
  stopRanking()
- if(homeOnly&&!owned.has(i)){homeOnly=false;put('homeOnly',false);msg('Conjunto abierto en Catálogo. Incluye prendas que no tienes marcadas.');filter(0)}
+ if(homeOnly&&ids(x).some(v=>!owned.has(v))){homeOnly=false;put('homeOnly',false);msg('Conjunto abierto en Catálogo. Incluye prendas que no tienes marcadas.');filter(0)}
  if(!families[model(i)].includes(i)){families[model(i)].push(i);variants.push(i);put('moreColors',[...new Set([...read('moreColors',[]),i])])}
- look=x.slice();activate(look);render();refrescar42()
+ const antes=look.slice()
+ look=x.slice();activate(look);render()
+ if(ids(antes).filter(v=>!ids().includes(v)).length>1)ofrecer55(antes)
+ refrescar42()
 }
 function deshacer42(){
  stopRanking();[look,homeOnly]=antes42;antes42=null
@@ -327,7 +330,7 @@ const debajo46={
  sudadera:['Una camiseta lisa','Que no asome por abajo. Blanca o gris si se ve por el cuello.',[[0,0],[2,3]],'interior32','camiseta interior'],
  americana:['Camisa, polo de punto o jersey fino','La camisa es lo más formal. El polo y el cuello alto fino la relajan. El punto grueso no cabe.',[[20,7],[11,1],[12,8]],'r39-punto','americana jersey fino'],
  chaqueta:['Camisa, polo de punto o jersey fino','Cuanto más vestida sea la chaqueta, más lisa y fina la capa de dentro.',[[20,7],[11,1],[87,2]],'m35-capas','capas'],
- cazadora:['Camiseta, camisa o jersey fino','Que no sobresalga por debajo de la cazadora, porque termina en la cadera.',[[0,0],[22,7],[87,1]],'m35-capas','capas'],
+ cazadora:['Camiseta, camisa o jersey fino','Que no sobresalga por debajo de la cazadora, porque termina a la altura del cinturón.',[[0,0],[22,7],[87,1]],'m35-capas','capas'],
  abrigo:['Jersey o americana','El abrigo tiene que ser más largo que lo que tapa. Un jersey fino abriga más de lo que parece.',[[87,1],[12,8],[56,1]],'r39-abrigo','abrigo'],
  camiseta:['Nada','La camiseta ya es la primera capa. Con mucho frío, una térmica fina que no se vea.',[],'m35-capas','capas grados']
 }
