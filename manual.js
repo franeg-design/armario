@@ -86,7 +86,32 @@ const fuentes35={
  guantesPS:['Permanent Style · Guía de guantes','https://www.permanentstyle.com/2026/01/a-guide-to-gloves-materials-colours-linings.html'],
  guantesGG:['Gentleman’s Gazette · Guía de guantes','https://www.gentlemansgazette.com/the-glove-guide/'],
  joyasAom:['The Art of Manliness · Llevar joyas','https://www.artofmanliness.com/style/accessories/mans-guide-wearing-jewelry/'],
- joyasRM:['Real Men Real Style · Mezclar oro y plata','https://www.realmenrealstyle.com/mix-gold-silver-jewelry/']
+ joyasRM:['Real Men Real Style · Mezclar oro y plata','https://www.realmenrealstyle.com/mix-gold-silver-jewelry/'],
+ zapatosMR:['MR PORTER · Guía del zapato de vestir','https://www.mrporter.com/journal/fashion/everything-you-need-to-know-about-dress-shoes-747822'],
+ zapatosAG:['Ape to Gentleman · Tipos de calzado','https://www.apetogentleman.com/types-of-shoes-stylish-men/'],
+ abrigosOp:['OPUMO · Guía de abrigos y chaquetas','https://www.opumo.com/magazine/guide-to-mens-coats-and-jackets/'],
+ abrigosBU:['Bespoke Unit · Abrigos, de formal a informal','https://bespokeunit.com/articles/style/guide-to-mens-overcoats/'],
+ abrigosMR:['MR PORTER · Encontrar tu abrigo','https://www.mrporter.com/en-be/journal/fashion/derek-guy-overcoat-guide-25376568'],
+ abrigosEG:['Effortless Gent · Tipos de abrigo','https://effortlessgent.com/types-of-coats/'],
+ impermeable:['T3 · Impermeable o resistente al agua','https://www.t3.com/features/waterproof-vs-water-resistant-jackets'],
+ plumon:['Gear Patrol · Plumón o fibra','https://www.gearpatrol.com/outdoors/a41695425/down-versus-synthetic-insulation/'],
+ tallaGG:['Gentleman’s Gazette · Vestir para parecer más alto','https://www.gentlemansgazette.com/how-to-dress-taller-and-leaner/'],
+ tallaPS:['Permanent Style · Trajes para altos y bajos','https://www.permanentstyle.com/2020/07/suit-style-4-flattering-the-tall-and-the-short'],
+ tallaGrande:['Gentleman’s Gazette · Trajes para hombres corpulentos','https://www.gentlemansgazette.com/suits-for-big-men/'],
+ tallaDelgado:['Gentleman’s Gazette · Estilo para hombres delgados','https://www.gentlemansgazette.com/style-guide-for-slim-men/'],
+ cuerpoMR:['MR PORTER · Vestir bien con cualquier cuerpo','https://www.mrporter.com/en-es/journal/fashion/body-type-style-for-men-25477184'],
+ formaMR:['MR PORTER · Vestir según tu complexión','https://www.mrporter.com/en-gr/journal/fashion/how-to-dress-for-your-body-shape-333680'],
+ calidadGG:['Gentleman’s Gazette · Diez señales de mala calidad','https://www.gentlemansgazette.com/how-to-spot-low-quality-clothing/'],
+ calidadRM:['Real Men Real Style · Reconocer la calidad','https://www.realmenrealstyle.com/identify-quality-clothing/'],
+ calidadIT:['The Irish Times · Qué mirar en el probador','https://www.irishtimes.com/life-and-style/fashion/before-you-buy-changing-room-tips-for-spotting-well-made-clothes-1.4869143'],
+ calidadPT:['Put This On · Juzgar la calidad','https://putthison.com/how-to-judge-quality-in-clothing/'],
+ calidadAr:['The Armoury · Una guía más sencilla','https://thearmoury.com/journal/a-simpler-guide-on-how-to-judge-quality'],
+ calidadZapPS:['Permanent Style · Comprar buenos zapatos','https://www.permanentstyle.com/2013/08/how-to-buy-good-shoes.html'],
+ calidadZapEG:['Effortless Gent · Elegir un zapato de calidad','https://effortlessgent.com/choose-quality-pair-leather-shoes/'],
+ superGG:['Gentleman’s Gazette · Los números «Super» de la lana','https://gentlemansgazette.com/wool-super-numbers-explained'],
+ jerseyFa:['Fashionista · De qué está hecho tu jersey','https://fashionista.com/2023/12/knitwear-fabric-content-sweater-shopping-guide'],
+ segundaCEC:['Ministerio de Consumo · Compras de segunda mano (PDF)','https://portal-cec.consumo.gob.es/sites/default/files/documentos/FOLLETO_COMPRAS_SEGUNDA_MANO_NOV_2026.pdf'],
+ segundaHola:['¡Hola! · Guía para comprar de segunda mano','https://www.hola.com/moda/actualidad/20230323227193/comprar-ropa-segunda-mano-consejos-pm/']
 }
 const enlaces35=ids=>'<details class="origen35"><summary>De dónde sale</summary><div class="fuentes30">'+ids.map(k=>fuentes35[k]||fuentes30[k]).map(([n,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a>').join('')+'</div></details>'
 const mio35=k=>{const t=textoPerfil('manual.'+k,'');return t?'<p class="mia33"><b>Para ti.</b> '+t+'</p>':''}
@@ -105,6 +130,10 @@ const temas35={
  perfumes:['Perfumes','Casi cuarenta para elegir, a qué huele cada uno y cómo acertar con el tuyo.',()=>perfumesHoja51()],
  complementos:['Cinturones, bolsos y complementos','Los detalles que rematan un conjunto.',()=>detalles35()],
  guias:['Guías con dibujos','Dudas de cada día, resueltas en un minuto.',()=>guias46()],
+ zapatos:['Zapatos','Qué par va con cada pantalón, los tipos que hay y cuáles comprar antes.',()=>zapatosHoja52()],
+ abrigos:['Abrigos y chaquetas','Qué ponerte encima según el frío, la lluvia y lo que lleves debajo.',()=>abrigosHoja52()],
+ cuerpo:['Vestir según tu cuerpo','La misma persona cambia mucho según dónde empieza y acaba cada prenda.',()=>cuerpoHoja52()],
+ calidad:['¿Está bien hecha?','Cómo reconocer una buena prenda en la tienda, también de segunda mano.',()=>calidadHoja52()],
  deseos:['Lista de deseos','Lo que te gustaría comprar, con su enlace o una foto.',()=>deseosHoja46()]
 }
 // Consejo del día: texto y bloque al que lleva.
@@ -128,7 +157,11 @@ const diarios35=[
  ['Las gafas de sol más oscuras no protegen más. Lo que protege es el filtro UV.','sol'],
  ['Con tres partes de arriba, dos pantalones y dos pares de zapatos ya tienes maleta para un fin de semana.','maleta'],
  ['Un punto en el dibujo de la plancha es poco calor. Tres, mucho.','etiquetas'],
- ['La hebilla del cinturón y la caja del reloj, del mismo tono. Es el truco más barato que hay.','joyas']
+ ['La hebilla del cinturón y la caja del reloj, del mismo tono. Es el truco más barato que hay.','joyas'],
+ ['El mismo pantalón, dos dedos más arriba, hace la pierna más larga. Pruébalo delante del espejo.','palancas'],
+ ['Dobla el zapato por debajo de los cordones. Si salen arrugas finas, la piel es buena.','revision'],
+ ['Pruébate el abrigo con una americana debajo. Tiene que taparla entera.','abrigolargo'],
+ ['Repelente al agua no es impermeable. Lo primero aguanta un rato.','abrigoetiqueta']
 ]
 const ir35=id=>goGuide('m35-'+id)
 let salto35=0
@@ -142,5 +175,5 @@ function initManual35(){
   const hoja=$('hoja-'+k),propio=hoja.innerHTML
   hoja.innerHTML='<h2>'+titulo+'</h2><p>'+entrada+'</p>'+pinta()+propio
  }
- pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35();pintarTallas46();pintarComparar46();pintarDeseos46()
+ pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35();pintarTallas46();pintarComparar46();pintarDeseos46();pintarZapatos52();pintarAbrigos52();pintarCuerpo52();pintarRevision52()
 }

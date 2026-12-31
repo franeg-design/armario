@@ -45,6 +45,7 @@ const glosario31=[
  ['parche','Bolsillo de parche, de tapa y de ribete','El de parche va cosido por fuera y es informal. El de tapa lleva una solapa que cubre la abertura. El de ribete es solo un corte fino y es el más formal.','m:103,102','bolsillos? de parche|bolsillos de tapa|bolsillos de ribete'],
  ['forro','Forro','La tela interior de una chaqueta. Con forro completo resbala bien y abriga más. Con poco forro resulta más fresca.',null],
  ['trabajo48','Ropa de trabajo, o workwear','Prendas que nacieron para obreros y pescadores: chaqueta con bolsillos por fuera, vaquero, pana y tela gruesa. Hoy se llevan en la calle por lo cómodas y duraderas que son.','m:142','workwear|ropa de trabajo'],
+ ['trenca52','Trenca','Abrigo de lana gruesa con capucha y cierres alargados de madera o cuerno, que pasan por una presilla.',null,'trenca'],
  ['capa','Capa','Cada prenda que llevas una encima de otra. La capa interior toca la piel o la camisa, la intermedia abriga y la exterior protege.',null,'capas? exterior(?:es)?|capa interior|capa intermedia']
 ]],
 ['Pantalones',[
@@ -65,6 +66,7 @@ const glosario31=[
  ['zapato31','Partes del zapato','La pala cubre la parte delantera del pie. La puntera es el extremo. El empeine es la parte alta, donde van los cordones. La caña es lo que sube por el tobillo en una bota. En una corbata, la pala es la parte ancha que queda delante.','m:117,64','pala|empeine|caña'],
  ['puntera','Puntera','La parte de delante del zapato, sobre los dedos. Puede ser lisa o llevar una costura horizontal, más formal.','m:117','puntera'],
  ['oxford','Oxford','Son dos cosas distintas. El zapato Oxford tiene los cordones cerrados y es el más formal. La tela Oxford es un algodón con algo de grano, propio de camisas informales.','m:117,22','Oxford'],
+ ['picado52','Picado, o brogue','Agujeritos decorativos en la piel del zapato. Cuantos más lleva, menos formal es.','m:117','picado|brogue'],
  ['derby','Derby','Zapato de cordones cuyas dos solapas se abren por completo. Es un poco menos formal que el zapato Oxford y más fácil de combinar.','m:65','Derby'],
  ['cordonera','Cordonera abierta y cerrada','En la cerrada, las piezas de los cordones van cosidas por debajo y forman una V fina, como en el zapato Oxford. En la abierta van por encima y se separan, como en el Derby.','m:117,65','cordonera (?:abierta|cerrada)|cordonera'],
  ['mocasin','Mocasín y antifaz','El mocasín es un zapato bajo sin cordones. El antifaz es la tira que cruza el empeine en algunos modelos, a menudo con una ranura.','m:62,124','antifaz'],

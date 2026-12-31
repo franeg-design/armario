@@ -881,3 +881,18 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .ficha51 section{margin:0 0 10px;padding:10px 12px;border-radius:12px}.ficha51 h5{margin:0;font-size:13px;color:#33413b}#guide8 .tarjeta51 section p{margin:6px 0 0;font-size:14px}.ficha51 section>a{display:inline-flex;align-items:center;min-height:40px;font-size:14px}
 .dato51,.fiable51>.dato51{background:#eef3f0}.opina51,.fiable51>.opina51{background:#f6f0e2}.criterio51,.fiable51>.criterio51{background:#f1edf3}
 @media(min-width:651px){.perfumes51{grid-auto-flow:dense}.tarjeta51:has(.ficha51[open]){grid-column:1/-1}.partes51{display:grid;grid-template-columns:1.1fr 1.3fr .8fr;gap:12px;align-items:start}}
+
+/* Zapatos, abrigos, cuerpo y calidad */
+.pares52{grid-template-columns:repeat(6,minmax(0,1fr))}.pares52 small{font-size:13px;line-height:1.4;color:#55665f}.pares52 .mia35{margin-top:auto;padding-top:6px}
+.tipos50 .foto35{border-radius:12px}.tipos50 .puntos46{margin:6px 0 2px}.tipos50 figure{display:flex;flex-direction:column}.tipos50 figcaption{display:flex;flex-direction:column;flex:1;align-items:flex-start}.tipos50 figcaption .link{margin-top:auto;padding:10px 0 2px}
+#guide8 .foto35 img,#guide8 .tipos50 .foto35 img{aspect-ratio:auto;height:100%;background:none;border-radius:0}
+.cinco52{grid-template-columns:repeat(5,minmax(0,1fr))}
+#guide8 .datos52{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0;list-style:none}#guide8 .datos52 li{margin:0;padding:3px 9px;border-radius:12px;background:#eaf0e9;font-size:12.5px}
+.altas52 .dibujo46{height:300px}
+.cuerpo52{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}.cuerpo52 .figuras46{margin:4px 0}
+.revision52{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}.revision52>.foto35{border:1px solid #e4e6de;border-radius:18px}
+.filas52 label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #e6e8e0;cursor:pointer;font-size:15px;line-height:1.45}.filas52 input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.filas52 span span{display:block}.filas52 i{font-style:normal;font-weight:700}
+.senales52 .dibujo46{height:150px;background:none}
+@media(max-width:1150px){.pares52{grid-template-columns:repeat(4,minmax(0,1fr))}.cinco52{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.pares52,.cinco52{grid-template-columns:repeat(2,minmax(0,1fr))}.cuerpo52,.revision52{grid-template-columns:minmax(0,1fr);gap:14px}.revision52>.foto35{max-width:200px}.cuerpo52 .dos46{grid-template-columns:1fr 1fr}.altas52 .dibujo46{height:230px}.altas52.cuatro46{grid-template-columns:1fr 1fr}}
