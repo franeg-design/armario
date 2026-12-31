@@ -9,7 +9,7 @@ const nuevas48=[
 print20[145]=['Rayas marineras',2,3,2,'<b>Más vestido.</b> Bajo una americana marino sin forro o una Harrington, con chino piedra y mocasín de ante.</p><p><b>Más informal.</b> Bajo una chaqueta de trabajo abierta, con pantalón de faena o vaquero recto y botín de crepé.</p><p><b>Por qué funciona.</b> La raya ya es el dibujo del conjunto. Todo lo demás, liso.']
 // Tiendas: nombre, clave en tiendas.js, dirección, web y qué mirar en ella.
 const tiendas48=[
- ['Loreak Mendian','k','Garibai 22','https://www.loreakmendian.com/es/nosotros_loreak_mendian','La marca de la ciudad. Abrió su primera tienda en la Parte Vieja en 1995 y parte de la ropa de trabajo, la militar y la deportiva.'],
+ ['Loreak Mendian','k','Garibai 22','https://www.loreakmendian.com/es/nosotros_loreak_mendian','La marca de la ciudad. Abrió su primera tienda en la Parte Vieja en 1995. Se inspira en la ropa de trabajo, la militar y la deportiva.'],
  ['Dela Store','e','Reyes Católicos 7','https://www.delastore.com/es','Ropa de trabajo, prendas marineras y pantalones de monte de varias marcas.'],
  ['BLAW','b','Getaria 20','https://blawstore.com/es/pages/stores','Punto, pana y cazadoras de línea limpia. La versión más arreglada del estilo.'],
  ['Atlas Stoked','a','Okendo 4','https://atlasstoked.com/','El lado de surf y skate.'],

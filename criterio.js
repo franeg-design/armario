@@ -61,7 +61,7 @@ const fuentes30={
 const reglas30={
  formalidad:['Formalidad','Todo en el mismo peldaño','Las prendas forman una escala que va del traje de lana lisa a los vaqueros. Un conjunto se ve natural cuando sus piezas están en el mismo peldaño o en el de al lado.','Sube o baja el conjunto entero. La lana fría pide camisa y zapato de piel. El vaquero pide americana con textura y zapato de ante.','Una sola pieza puede salirse un peldaño si otra hace de puente. Un polo de punto une bien la americana y el chino.',['niveles','escala']],
  ocasion:['Formalidad','La ocasión marca el mínimo','El mismo conjunto puede ser perfecto para un sábado y quedarse corto en una reunión. Conviene decidir primero la ocasión y después la ropa.','Reunión, camisa y americana. Cena elegante, tonos oscuros y zapato de piel o ante. Fin de semana, vaquero o chino con punto.','Si dudas entre dos niveles, una americana sin forro se quita al llegar y resuelve los dos.',['niveles','camiseta']],
- ceremonia:['Formalidad','En ceremonia, traje completo','Una boda o un acto solemne piden traje oscuro, camisa clara y zapato de cordones. De noche los tonos se oscurecen.','Marino o marengo, camisa blanca, corbata lisa o de dibujo pequeño y Oxford negro. De día puedes aclarar el traje y pasar al marrón oscuro.','Manda siempre la invitación. Etiqueta significa esmoquin, que esta aplicación no incluye.',['boda','escala']],
+ ceremonia:['Formalidad','En ceremonia, traje completo','Una boda o un acto solemne piden traje oscuro, camisa clara y zapato de cordones. De noche los tonos se oscurecen.','Marino o marengo, camisa blanca, corbata lisa o de dibujo pequeño y Oxford negro. De día puedes aclarar el traje y pasar al marrón oscuro.','Manda siempre la invitación. Etiqueta es chaqué si el acto es de día y esmoquin si es de noche. Lo tienes en <a href="#m35-etiqueta55">Trajes y etiqueta</a>.',['boda','escala']],
  oxford:['Formalidad','El Oxford, con sastrería','Es el zapato de vestir más formal por su cordonera cerrada y su línea lisa. Junto a un chino o un vaquero el salto se nota.','Guárdalo para el traje y la lana de vestir. Con chinos o vaqueros elige Derby, mocasín o botín.','Un Oxford marrón con picado o de ante es más relajado y admite un chino oscuro.',['oxford','pantalones','escala']],
  zapatillas:['Formalidad','Zapatillas, con ropa relajada','Una zapatilla lisa de piel encaja con vaqueros, chinos y trajes blandos. Bajo una lana de vestir con raya rebaja el pantalón más de lo que lo moderniza.','Blancas o neutras, de perfil bajo y limpias. Con pantalón de lana prefiero mocasín.','Un traje sin estructura con zapatilla blanca funciona en una oficina informal. Es una licencia actual y la nota la valora con prudencia.',['relajada','pantalones']],
  camiseta:['Formalidad','Traje con camiseta, solo en plan relajado','La camiseta elimina el cuello que enmarca la cara y cambia por completo el mensaje del traje.','Traje blando, camiseta lisa de cuello redondo, buen grosor y sin logotipo. Un polo de punto da un resultado más elegante con el mismo descanso.','Evítala en reuniones formales, entrevistas y ceremonias.',['relajada','camiseta']],
@@ -245,7 +245,7 @@ function porque30(x){
   if(claro(2)<=claro(pierna)+4)out.push(['Calzado',claro(pierna)<=35?'Pantalón y zapato son oscuros y alargan la línea de la pierna.':'El zapato es más oscuro que el pantalón y asienta el conjunto.'])
  }else if(cs===0&&[0,9].some(k=>c(k)===0))out.push(['Calzado','La zapatilla blanca repite el blanco de arriba y cierra el conjunto.'])
  else if(cs===0)out.push(['Calzado','La zapatilla clara y de perfil bajo aligera la base.'])
- if(corta30.includes(j))out.push(['Proporción','La cazadora termina en la cadera y deja ver entera la línea del pantalón.'])
+ if(corta30.includes(j))out.push(['Proporción','La cazadora termina a la altura del cinturón y deja ver entera la línea del pantalón.'])
  else if([58,110,111].includes(j)||[58,110,111].includes(m[10]))out.push(['Proporción','El abrigo dibuja una vertical larga y ordena las capas.'])
  else if([37,39].includes(p))out.push(['Proporción','Con pernera amplia, mantén contenida la parte de arriba.'])
  else if([31,42,43,45].includes(p)||traje)out.push(['Proporción','La raya y la caída de la lana estilizan la pierna.'])
@@ -254,7 +254,6 @@ function porque30(x){
  else if([65,69,117].includes(s)&&(traje||[31,45].includes(p)))out.push(['Tejido','La piel lisa acompaña el acabado limpio de la lana.'])
  return out
 }
-const mayus30=t=>t[0].toUpperCase()+t.slice(1)
 function enlaces30(ids){return ids.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+fuentes30[k][1]+'">'+fuentes30[k][0]+' ↗</a>').join('')}
 function cuerpo30(id){
  const [,,por,como,margen,f]=reglas30[id]
@@ -275,7 +274,7 @@ const formulas30=[
  ['Abrigo de invierno',2,4,[[0,13,1],[1,43,3],[2,69,6],[3,58,8]],'Cuello vuelto fino, franela y paño. Tres lanas con distinto relieve y una vertical larga.',['tonal','cisne']],
  ['Verano de día',6,2,[[0,85,0],[1,112,1],[2,118,12]],'Lino, sarga ligera y náutico. El blanco y el marino bastan y el calzado bajo aligera la pierna.',['bermuda','verano']],
  ['Noche de verano',4,2,[[0,85,7],[1,114,10],[2,62,12],[3,103,1]],'Lino sobre lino con dos intensidades muy distintas. El mocasín oscuro ancla los tonos claros.',['verano','separados']],
- ['Paseo con lluvia',6,3,[[0,10,3],[1,40,13],[2,68,6],[3,81,1],[12,121,1]],'La Harrington técnica para el agua y el punto abriga debajo. Marino, gris e índigo no se estorban y la bota aguanta el suelo mojado.',['tres']],
+ ['Paseo con lluvia',6,3,[[0,10,3],[1,40,13],[2,69,6],[3,81,1],[12,121,1]],'La Harrington técnica para el agua y el punto abriga debajo. Marino, gris e índigo no se estorban y el botín de piel lisa aguanta el suelo mojado.',['tres']],
  ['Pana y lana de cordero',1,4,[[0,18,3],[1,44,10],[2,64,12],[3,57,1]],'Pana, lana y ante son mates y con relieve. El marino y el gris enfrían los tonos tierra de abajo.',['telas','tres']],
  ['Pana y camiseta blanca',6,3,[[0,146,0],[1,40,13],[2,63,3],[3,143,1]],'La pana pone la textura y la camiseta gruesa, la luz junto a la cara. El vaquero, con una vuelta pequeña.',['telas']],
  ['Día de viento y agua',6,3,[[0,19,1],[1,149,11],[2,63,3],[3,144,4]],'El anorak corta el viento y el pantalón de escalada deja moverse. Los dos son de monte y se entienden sin esfuerzo.',['anorak','escalada']],
@@ -306,10 +305,15 @@ function ponerConjunto30(x,plan,estacion){
  look=x;activate(look);if(modal.open)modal.close();mobileView(true);render()
  $('ideas').hidden=false;$('ideas').innerHTML='<button onclick="undo20()">↶ Recuperar conjunto anterior</button>'
 }
+// Prendas que ilustran cada regla que no va de color: [modelo, tono].
+const fotosRegla55={
+ formalidad:[[22,7],[41,10],[62,12]],ocasion:[[100,1],[20,0],[117,6]],ceremonia:[[100,1],[120,5],[117,6]],oxford:[[117,6],[45,3]],zapatillas:[[60,0],[40,13]],camiseta:[[100,1],[0,0]],corbata:[[20,0],[120,5],[56,1]],
+ dibujos:[[134,7],[138,2]],temporada:[[114,10],[44,12],[85,0]],punto:[[56,1],[87,3]],volumen:[[39,13],[2,1]],abrigo:[[58,1],[56,8]],bermudas:[[112,1],[118,12]],bajo:[[43,3],[65,12]],calcetines:[[77,1],[45,1],[65,12]],botones:[[56,1],[101,8]]
+}
 // Tarjeta de una regla. Las de color llevan ejemplos con muestras.
 function tarjeta39(id){
  const [,titulo,por,como,margen,f]=reglas30[id]
- return '<article class="regla39" id="r39-'+id+'"><h3>'+titulo+'</h3>'+(ejemplos39[id]?muestras39(ejemplos39[id]):'')+'<p>'+por+'</p><p><b>Cómo aplicarla.</b> '+como+'</p><p><b>Margen.</b> '+margen+'</p><details class="origen35"><summary>De dónde sale</summary><div class="fuentes30">'+enlaces30(f)+'</div></details></article>'
+ return '<article class="regla39" id="r39-'+id+'"><h3>'+titulo+'</h3>'+(ejemplos39[id]?muestras39(ejemplos39[id]):fotosRegla55[id]?'<div class="fotos30 regla55">'+fotosRegla55[id].map(([m,c])=>photo(tintID(m,c))).join('')+'</div>':'')+'<p>'+por+'</p><p><b>Cómo aplicarla.</b> '+como+'</p><p><b>Margen.</b> '+margen+'</p><details class="origen35"><summary>De dónde sale</summary><div class="fuentes30">'+enlaces30(f)+'</div></details></article>'
 }
 const deTema39=tema=>Object.keys(reglas30).filter(id=>reglas30[id][0]===tema)
 const temasReglas39={Formalidad:'Que las prendas hablen el mismo idioma',Proporción:'Largos, anchos y botones','Dibujo y tejido':'Rayas, cuadros y telas de cada estación'}

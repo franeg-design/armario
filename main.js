@@ -7,7 +7,7 @@ const legacySlot=i=>legacyGroup(i)<=3?0:legacyGroup(i)===4?1:legacyGroup(i)===6?
 let db={}
 for(let [i,n,c] of catalog){if(i<10)n='Camiseta · '+n;if(i>=20&&i<30)n='Camisa · '+n;db[i]={i,n,c,g:legacyGroup(i),s:legacySlot(i)}}
 const initial=[11,42,61],order=[0,1,2,9,3,10,7,4,5,6,8,11,12,13]
-function read(k,d){try{return JSON.parse(localStorage['looksF'+k])??d}catch{return d}}
+function read(k,d){try{return sanear55(k,JSON.parse(localStorage['looksF'+k]))??d}catch{return d}}
 function put(k,v){try{localStorage['looksF'+k]=JSON.stringify(v);return true}catch{return false}}
 let sin26=read('sinChaqueta26',false)
 let look=read('selection',initial.slice()),saved=read('saved',[]),flat=read('view',false),tab=0,tm,undo
@@ -180,22 +180,38 @@ function markHome(i,fromDetail=false){
  if($('fondo35')){pintarFondo35();pintarOcasion35()}
  if(!ok)msg('No se pudo guardar en este navegador.')
 }
+let mio55=null
 function switchHome(on){mobileView(false);
  if(on===homeOnly)return
  stopRanking()
+ let recupera=null
  if(on){
   put('catalogLook',look)
-  look=keepOwned(look)
- }else if(!ids().length)look=read('catalogLook',look)
+  look=keepOwned(look);mio55=ids().join()
+ }else{
+  // Al volver, el conjunto que había. Si en Mi armario se ha hecho otro, se conserva y se ofrece recuperar el anterior.
+  const antes=read('catalogLook',null)
+  if(!ids().length||mio55===ids().join())look=antes||look
+  else if(antes&&ids(antes).length&&ids(antes).join()!==ids().join())recupera=antes
+  mio55=null
+ }
  homeOnly=on;put('homeOnly',on)
  activate(look);filter(0);render()
+ if(recupera)ofrecer55(recupera)
+}
+// Botón para volver al conjunto que se acaba de sustituir.
+function ofrecer55(antes,contexto=null){
+ last20=antes;ocasion20=contexto
+ $('ideas').hidden=false;$('ideas').innerHTML='<button onclick="undo20()">↶ Recuperar conjunto anterior</button>'
 }
 function restoreSaved(j){mobileView(true);
  stopRanking();locks.clear()
  if(homeOnly&&ids(saved[j]).some(i=>!owned.has(i))){
    homeOnly=false;put('homeOnly',false);msg('Conjunto abierto en Catálogo. Incluye prendas que no tienes marcadas.')
  }
+ const antes=look.slice()
  look=saved[j].slice();activate(look);modal.close();filter(0);render()
+ if(antes.some(i=>db[i])&&ids(antes).join()!==ids().join())ofrecer55(antes)
 }
 function homeHint(){
  const missing=[]
@@ -210,10 +226,28 @@ function homeInfo(){
 function activate(x){for(let i of x)if(db[i])active[model(i)]=i;put('activeTones',active)}
 activate(look)
 function byModel(m){const id=active[m];return style18[m][db[id].c]<7?quick16[m][0]:id}
-const colorsFor=i=>families[model(i)]
 const ids=(x=look)=>order.map(s=>x[s]).filter(i=>db[i]),fmt=n=>n.toFixed(1).replace('.',','),info=i=>db[i].n+' · '+colors[db[i].c],pic=i=>photo(i),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-function msg(t){$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2400)}
-function show(t,b){modal.innerHTML='<div class="line"><h2>'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;enlazar31(modal);if(!modal.open)modal.showModal();modal.scrollTop=0}
+// El aviso se abre en la capa superior, para que se vea también sobre un diálogo. Admite un botón: [texto, función].
+// El aviso con botón va dentro del diálogo abierto: fuera de él, el navegador no deja tocarlo.
+const toast55=$('toast')
+function msg(t,accion){
+ const caja=toast55,sitio=accion&&document.querySelector('dialog[open]')||document.body
+ if(caja.parentElement!==sitio)sitio.append(caja)
+ caja.textContent=t
+ if(accion){const b=document.createElement('button');b.textContent=accion[0];b.onclick=()=>{callar55();accion[1]()};caja.append(b)}
+ if(caja.showPopover){if(caja.matches(':popover-open'))caja.hidePopover();caja.showPopover()}
+ clearTimeout(tm);tm=setTimeout(callar55,accion?6000:Math.max(2600,t.length*55))
+}
+function callar55(){const caja=toast55;caja.textContent='';if(caja.hidePopover&&caja.matches(':popover-open'))caja.hidePopover()}
+// Al repintar una zona, el foco vuelve al mismo botón. Sin esto, con teclado o lector de pantalla se pierde el sitio.
+function conFoco55(caja,pinta,si){
+ const a=document.activeElement,dentro=a&&a!==caja&&caja.contains(a)
+ const k=!dentro?'':a.id?'#'+CSS.escape(a.id):a.getAttribute('onclick')?'[onclick="'+CSS.escape(a.getAttribute('onclick'))+'"]':''
+ pinta()
+ if(dentro&&!caja.contains(document.activeElement))((k&&caja.querySelector(k))||si?.())?.focus({preventScroll:true})
+}
+function show(t,b){conFoco55(modal,()=>show55(t,b),()=>modal.querySelector('.line button'))}
+function show55(t,b){modal.innerHTML='<div class="line"><h2 id="tituloModal">'+t+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+b;enlazar31(modal);if(!modal.open)modal.showModal();modal.scrollTop=0}
 function profile(){show('Tu perfil',lineaMedidas()+'<p>La valoración favorece colores profundos y fríos cerca de la cara, prendas de largo contenido, pantalones rectos o ligeramente estrechados y calzado de volumen moderado.</p>'+panelPerfil()+
 '<section class="perfil29"><h3>Ayuda</h3><details><summary>Cómo usar el combinador</summary><ul><li><b>Añadir.</b> Toca una foto del catálogo para ver su ficha o «Añadir al conjunto» para llevarla directamente. Un traje sustituye a la chaqueta y al pantalón.</li><li><b>Colores.</b> Cambia las muestras bajo cada foto para probar otros tonos. Van de mayor a menor afinidad contigo y en los empates sale primero el más versátil.</li><li><b>Variar.</b> Propone conjuntos ordenados por nota y alterna prendas en los empates. En Catálogo usa el color activo de cada modelo y en Mi armario compara todos los que hayas marcado. Toca el contador para saltar a otra propuesta.</li><li><b>Fijar.</b> Abre una pieza de tu conjunto y pulsa «Fijar al variar» para conservarla.</li><li><b>Completar.</b> Mantiene tu selección, los complementos y las capas extra, y elige la mejor opción aunque no alcance el mínimo.</li><li><b>Tu conjunto.</b> Los dos iconos cambian la vista. Toca una pieza para saber por qué su color es dominante, secundario o de acento, para ampliarla o para retirarla.</li></ul></details><details><summary>Qué significan las notas y las imágenes</summary><p>La nota expresa un criterio de estilo. No predice la talla, la caída ni el ajuste real. La paleta es provisional.</p><p>Los colores de las fotos son orientativos. Las referencias externas se consultan por separado.</p></details></section>')}
 function swatches(m,selected){
@@ -254,24 +288,30 @@ function paint(i){
  }else toggle(i)
  if(modal.open)detail(i)
 }
+// Buscador de prendas: entiende plurales, femeninos y otras formas de decir lo mismo.
+const buscadas55=t=>palabras39(norm(t).replace(/pasley|cachemira persa/g,'paisley')).filter((w,_,a)=>a.length<2||!vacias39.has(w)).map(w=>{const r=raiz39(w),s=raicesIguales39[r];return {w,r,s:r==='bot'||r==='bota'?'botin':s}})
+function cumple55(words,texto){
+ const ps=palabras39(texto).map(p=>[p,raiz39(p)])
+ return words.every(({w,r,s})=>{const base=w.length>3?w.replace(/s$/,''):w;return ps.some(([p,q])=>p.startsWith(base)||q===r||s&&q===s)})
+}
 function list(){
  $('catalog10').setAttribute('aria-pressed',String(!homeOnly))
  $('home10').setAttribute('aria-pressed',String(homeOnly))
  $('home10').textContent='Mi armario · '+owned.size
  $('sort18').hidden=homeOnly
  $('boardTitle').textContent=homeOnly?'Mi armario':'Tu conjunto'
- const words=norm($('query').value).replace(/pasley|cachemira persa/g,'paisley').split(/\s+/)
+ const words=buscadas55($('query').value)
  const a=[]
  for(const m of tab===pestana48?prendas48.keys():allModels){
   if(tab===9?!print20[m]:tab&&tab!==pestana48&&db[m].g!==tab)continue
-  const matches=available(m).filter(i=>words.every(w=>norm(label(i)+' '+alias22(db[i].c)+' '+(print20[m]?'estampados ':'')+(esCantabrica48(m)?'cantabrico donosti donostia ':'')+colors[db[i].c]+' '+tabs[group(i)]+' '+(db[i].c===0?'blanca puro':db[i].c===8?'marengo':db[i].c===12?'marrón oscuro':'')+' '+(jeans16(m)?'jeans denim':'')).includes(w)))
+  const matches=available(m).filter(i=>cumple55(words,norm(label(i)+' '+alias22(db[i].c)+' '+(print20[m]?'estampados ':'')+(esCantabrica48(m)?'cantabrico donosti donostia ':'')+colors[db[i].c]+' '+tabs[group(i)]+' '+(db[i].c===0?'blanca puro':db[i].c===8?'marengo':db[i].c===12?'marrón oscuro':'')+' '+(jeans16(m)?'vaquero jeans denim':'')+(blazer30.includes(m)?' americana chaqueta':'')+(suit(i)?' traje':'')+([58,59,110,111].includes(m)?' abrigo':'')+([72,73].includes(m)?' reloj':''))))
   if(homeOnly)a.push(...matches);else if(matches.length)a.push(matches.includes(active[m])?active[m]:matches[0])
  }
  $('count').textContent=homeOnly?(a.length===1?'1 prenda propia':a.length+' prendas propias'):a.length+(a.length===1?' modelo':' modelos')+' · '+tintas.length+' tonos en la paleta'
  let key=homeOnly+':'+a.join()+':'+ids().join()
  if($('grid').dataset?.key===key)return
  if($('grid').dataset)$('grid').dataset.key=key
- $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+'<button class="link tip24" onclick="consejo24('+i+')">Cómo combinar</button>'+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<div class="aviso32"><p>No hay prendas con esas palabras.</p><button class="second full" onclick="abrirBuscador39($(\'query\').value)">Buscar en toda la aplicación</button></div>')
+ $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<div class="aviso32"><p>No hay prendas con esas palabras.</p><button class="second full" onclick="abrirBuscador39($(\'query\').value)">Buscar en toda la aplicación</button></div>')
 }
 function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
 $('cats').innerHTML=[...tabs,'Estampados','Cantábrico'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
@@ -507,20 +547,24 @@ function options(list,index){return list.map((v,i)=>'<option value="'+i+'" '+(in
 function contextChange(el,key){stopRanking();if(key==='season')season=+el.value;else occasion=+el.value;put(key,+el.value);report();if(modal.open)detailsScore()}
 function alternatives(){
 return [0,1,2,3].filter(s=>db[look[s]]).map(s=>forSelection().filter(([i])=>!suit(i)&&!(suit(look[3])&&[1,3].includes(s))&&slot(i)===s&&i!==look[s]&&!look.includes(i)&&!(s===3&&db[look[10]]&&[58,59].includes(i))).map(([i])=>{let t=look.slice();if(s===0)elegir25(t,i);else t[s]=i;return [i,score(t).total]}).sort((a,b)=>b[1]-a[1])[0]).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,2)}
-function comparison(value){let r=score(look,+value);$('trial').innerHTML='Colorimetría <b>'+r.f.value.toFixed(2).replace('.',',')+'</b> · Personal <b>'+fmt(r.total)+'</b>'+(r.limits.length?' · Límite '+fmt(r.limits[0][0]):'')}
+function comparison(value){const x=look.slice();x[0]=tintID(model(x[0]),+value);let r=score(x);$('trial').innerHTML='Colorimetría <b>'+r.f.value.toFixed(2).replace('.',',')+'</b> · Personal <b>'+fmt(r.total)+'</b>'+(r.limits.length?' · Límite '+fmt(r.limits[0][0]):'')}
 function breakdown(){
 let r=score(look),f=r.f
 show('Colorimetría personal',!f?'<p>Elige una prenda cerca de la cara.</p>':'<p>Los tonos más visibles junto al rostro pesan más. Los porcentajes son estimaciones.</p>'+f.values.map((n,j)=>'<div class="metric"><span>'+dot11(f.codes[j])+' · '+origen23(f.codes[j])+' · '+Math.round(100*f.exposure[j]/f.sum)+' %</span><b>'+fmt(n)+'</b></div>').join('')+(f.bonus?'<p>Contraste claro y oscuro +'+f.bonus.toFixed(2).replace('.',',')+' (máximo 10).</p>':'')+'<section>Nota de color <b>'+f.value.toFixed(2).replace('.',',')+' / 10</b></section><p>El cuello visible y la bufanda modifican el peso del color principal. Estos valores son estimaciones para tu perfil, sin análisis automático de la piel.</p>'+(db[look[0]]?'<label>Comparar otro tono de la prenda superior<select class="ctx" onchange="comparison(this.value)">'+options(shades,db[look[0]].c)+'</select></label><p id="trial"></p><small>La prueba solo calcula el efecto sobre la nota. La foto y el conjunto se mantienen.</small>':'')+'<button class="main full" onclick="detailsScore()">Volver al desglose</button>')
 if(f&&db[look[0]])comparison(db[look[0]].c)}
+let desglose55=false
+// Qué mide cada criterio, dicho sin jerga.
+const llano55={'Coherencia estilística':'Si las prendas pegan entre sí','Morfología y proporciones':'Si los cortes y largos te favorecen','Colorimetría personal':'Si el color de cerca de la cara te sienta bien','Armonía cromática':'Si los colores se llevan bien','Tejidos y temporada':'Si las telas van con la época del año','Vigencia estética':'Si se ve actual','Versatilidad del color en la prenda':'Si es un color fácil para esa prenda'}
 function report(){
+contexto55()
 let r=score(look),{total,parts,text,complete}=r,n=total?fmt(total):'—'
 $('complete').hidden=complete&&(sin26||db[look[3]]!=null)
 if(!$('suggest').disabled)$('suggest').textContent='Variar'
 $('quick').textContent=n+' / 10 '+(complete?'ⓘ':'parcial')
 let choices=complete?alternatives().filter(([,v])=>+fmt(v).replace(',','.')>+n.replace(',','.')):[]
-$('report').innerHTML='<div class="eyebrow">'+(complete?'Nota personal':'Nota provisional')+'</div><div class="score">'+n+'<span> / 10</span></div><small>Estética general · '+(r.general?fmt(r.general):'—')+'</small><div class="contexts"><select class="ctx" aria-label="Ocasión" onchange="contextChange(this,\'occasion\')">'+options(occasions,occasion)+'</select><select class="ctx" aria-label="Estación" onchange="contextChange(this,\'season\')">'+options(seasonList,season)+'</select></div>'+bloque24(avisos24(look))+parts.map(([k,v,w])=>'<div class="metric"><span>'+k+' · '+w+' %</span><b>'+fmt(v)+'</b></div><div class="bar"><div style="width:'+v*10+'%"></div></div>').join('')+(r.f?'<button class="link" onclick="breakdown()">Comparar colores y ver el desglose</button>':'')+r.limits.filter(([,t],k)=>r.limits.findIndex(l=>l[1]===t)===k).map(([v,t])=>'<p><b>Máximo '+fmt(v)+'</b> · '+t+'</p>').join('')+'<div class="box"><h3>'+(!complete?'Selección parcial':r.limits.length?'Revisaría la combinación':total>=9?'Excelente':total>=8?'Muy favorecedor':total>=7?'Buen conjunto':'Mejorable')+'</h3>'+textos30(r)+'</div><button class="link" onclick="criteria()">Cómo se calcula</button><button class="second full" onclick="layers()">Añadir o cambiar capas</button>'+(choices.length?'<h3>Si cambias una pieza</h3>'+choices.map(([i,v])=>'<button class="mini" style="text-align:left;width:100%" onclick="modal.close();toggle('+i+')">'+pic(i)+'<span style="flex:1">'+info(i)+'</span><b>'+fmt(v)+'</b></button>').join(''):'')+'<h3>Selección · '+ids().length+'</h3>'+ids().map(i=>'<div class="mini">'+pic(i)+'<div>'+db[i].n+'<br><small>'+colors[db[i].c]+'</small>'+badge(i)+'</div><button aria-label="Quitar '+db[i].n+'" onclick="modal.close();toggle('+i+')">×</button></div>').join('')
+$('report').innerHTML='<div class="eyebrow">'+(complete?'Nota personal':'Nota provisional')+'</div><div class="score">'+n+'<span> / 10</span></div><div class="box"><h3>'+(!complete?'Selección parcial':r.limits.length?'Revisaría la combinación':total>=9?'Excelente':total>=8?'Muy favorecedor':total>=7?'Buen conjunto':'Mejorable')+'</h3>'+textos30(r)+'</div>'+bloque24(avisos24(look))+r.limits.filter(([,t],k)=>r.limits.findIndex(l=>l[1]===t)===k).map(([v,t])=>'<p><b>Máximo '+fmt(v)+'</b> · '+t+'</p>').join('')+'<div class="contexts"><select class="ctx" aria-label="Ocasión" onchange="contextChange(this,\'occasion\')">'+options(occasions,occasion)+'</select><select class="ctx" aria-label="Estación" onchange="contextChange(this,\'season\')">'+options(seasonList,season)+'</select></div>'+(parts.length?'<details class="desglose55"'+(desglose55?' open':'')+' ontoggle="desglose55=this.open"><summary>De dónde sale la nota</summary><small>Estética general, sin contar tu físico ni tu tono · '+(r.general?fmt(r.general):'—')+'</small>'+parts.map(([k,v,w])=>'<div class="metric"><span>'+k+' · '+w+' %<small>'+llano55[k]+'</small></span><b>'+fmt(v)+'</b></div><div class="bar"><div style="width:'+v*10+'%"></div></div>').join('')+(r.f?'<button class="link" onclick="breakdown()">Comparar colores y ver el desglose</button>':'')+'<button class="link" onclick="criteria()">Cómo se calcula</button></details>':'')+'<button class="second full" onclick="layers()">Añadir o cambiar capas</button>'+(choices.length?'<h3>Si cambias una pieza</h3>'+choices.map(([i,v])=>'<button class="mini" style="text-align:left;width:100%" onclick="modal.close();toggle('+i+')">'+pic(i)+'<span style="flex:1">'+info(i)+'</span><b>'+fmt(v)+'</b></button>').join(''):'')+'<h3>Selección · '+ids().length+'</h3>'+ids().map(i=>'<div class="mini">'+pic(i)+'<div>'+db[i].n+'<br><small>'+colors[db[i].c]+'</small>'+badge(i)+'</div><button aria-label="Quitar '+db[i].n+'" onclick="modal.close();toggle('+i+')">×</button></div>').join('')
 }
-function criteria(){show('Criterios personales',factors.map((s,i)=>'<div class="metric">'+s+'<b>'+weights[i]+' %</b></div>').join('')+'<p>Los estampados ajustan la coherencia y la versatilidad según escala, densidad, contraste y superficie visible. Dos dibujos de tamaño parecido limitan la nota a 7,4. Para la paleta se estima el tono de fondo. Son criterios de estilo orientativos.</p><p>La versatilidad valora si el color es habitual y discreto en ese tipo de prenda. Pesa más la pieza que más llama la atención. Es una preferencia de estilo. Un color poco habitual en una prenda principal limita la nota a 7,9 y uno muy llamativo en esa prenda, a 6,5. Un tono muy vivo en una pieza principal admite hasta 8,2 y varios intensos hasta 7,5. Los detalles pequeños pesan menos. Son preferencias de estilo para ti. Las capas de tonos parecidos necesitan un contraste visible o una textura diferenciada. Comparo la prenda superior, la chaqueta, el pantalón y el calzado por parejas. Un contraste bien resuelto puede funcionar incluso entre estilos distintos.</p><p>Variar muestra primero un ejemplo por estructura con referencia que supere los filtros. Después ordena el resto por nota. La referencia no añade puntos. Si no has elegido complementos, puede añadir uno cuando mejore la nota. Se conservan los complementos que hayas elegido.</p><p>La nota personal pondera los siete criterios. La general usa estilo, armonía, tejidos, vigencia y versatilidad del color, normalizados sobre diez. Las notas parciales solo incluyen criterios disponibles.</p><p>Los avisos y la nota siguen las mismas reglas. Un aviso «Mejor evitar» limita la nota a 7,4 como máximo y uno «Con matices», a 8,4. Alguna regla fija un tope propio. Variar descarta los conjuntos con avisos.</p><p>Colorimetría por debajo de 4 limita la nota personal a 6,5. Desde 4 y por debajo de 5, a 7,5. Se aplica el límite más bajo que corresponda sin sumar penalizaciones al resultado.</p><p>Los tejidos, la temporada, el corte y la vigencia se estiman por tipo de prenda. No conocemos el ajuste real ni el gramaje. Las referencias de estilo y la paleta son orientativas. La ocasión y la estación activas también se aplican a los conjuntos guardados.</p><button class="second full" onclick="goGuide(\'criterio30\')">Reglas de estilo y fuentes</button><button class="main" onclick="profile()">Ver perfil</button>')}
+function criteria(){show('Criterios personales',factors.map((s,i)=>'<div class="metric">'+s+'<b>'+weights[i]+' %</b></div>').join('')+'<p>Los estampados ajustan la coherencia y la versatilidad según escala, densidad, contraste y superficie visible. Dos dibujos de tamaño parecido limitan la nota a 7,4. Para la paleta se estima el tono de fondo. Son criterios de estilo orientativos.</p><p>La versatilidad valora si el color es habitual y discreto en ese tipo de prenda. Pesa más la pieza que más llama la atención. Es una preferencia de estilo. Un color poco habitual en una prenda principal limita la nota a 7,9 y uno muy llamativo en esa prenda, a 6,5. Un tono muy vivo en una pieza principal admite hasta 8,2 y varios intensos hasta 7,5. Los detalles pequeños pesan menos. Son preferencias de estilo para ti. Las capas de tonos parecidos necesitan un contraste visible o una textura diferenciada. Comparo la prenda superior, la chaqueta, el pantalón y el calzado por parejas. Un contraste bien resuelto puede funcionar incluso entre estilos distintos.</p><p>Variar propone hasta cuarenta ideas. Primero, un ejemplo por estructura con referencia que supere los filtros. Después, las demás por nota. La referencia no añade puntos. Si no has elegido complementos, puede añadir uno cuando mejore la nota. Se conservan los complementos que hayas elegido.</p><p>La nota personal pondera los siete criterios. La general usa estilo, armonía, tejidos, vigencia y versatilidad del color, normalizados sobre diez. Las notas parciales solo incluyen criterios disponibles.</p><p>Los avisos y la nota siguen las mismas reglas. Un aviso «Mejor evitar» limita la nota a 7,4 como máximo y uno «Con matices», a 8,4. Alguna regla fija un tope propio. Variar descarta los conjuntos con avisos.</p><p>Colorimetría por debajo de 4 limita la nota personal a 6,5. Desde 4 y por debajo de 5, a 7,5. Se aplica el límite más bajo que corresponda sin sumar penalizaciones al resultado.</p><p>Los tejidos, la temporada, el corte y la vigencia se estiman por tipo de prenda. No conocemos el ajuste real ni el gramaje. Las referencias de estilo y la paleta son orientativas. La ocasión y la estación activas también se aplican a los conjuntos guardados.</p><button class="second full" onclick="goGuide(\'criterio30\')">Reglas de estilo y fuentes</button><button class="main" onclick="profile()">Ver perfil</button>')}
 function layers(){show('Capas visibles','<p>Elige camisa y camiseta en el catálogo en cualquier orden. En Tu conjunto podrás abrir o cerrar la camisa. Aquí puedes cambiar las capas.</p><button class="second full" onclick="open19()">Guía de camisas y cuellos</button>'+[9,10].map(s=>'<label>'+(s===9?'Debajo · cuello visible':'Por encima · abrigo')+'<select class="ctx" onchange="setLayer('+s+',this.value)"><option value="">Sin capa extra</option>'+forSelection().filter(([i])=>i!==look[0]&&i!==look[3]&&(s===9?[1,3].includes(group(i))||[16,84].includes(model(i)):[58,59,110,111].includes(model(i)))).map(([i])=>'<option value="'+i+'" '+(look[s]===i?'selected':'')+'>'+info(i)+'</option>').join('')+'</select></label>').join('')+'<button class="main full" onclick="modal.close()">Ver conjunto</button>')}
 function setLayer(s,v){stopRanking();look[s]=v===''?null:+v;render()}
 function detailsScore(){show('Tu valoración',$('report').innerHTML)}
@@ -591,7 +635,8 @@ function badge(i,x=look){
  return '<span class="role '+r.role+'" title="'+r.why+'"><i style="background:'+hex[db[i].c]+'"></i>'+r.role+(r.shared?' · compartido':'')+'</span>'
 }
 function named(i,x=look){return '<strong>'+label(i)+'</strong>'+chip12(i)+badge(i,x)}
-function render(){
+function render(){conFoco55($('workspace11'),render55,()=>$('pieces'))}
+function render55(){
 ajustar25(look);ajustar26();control25()
 $('wear19').hidden=!ids().length;estado24()
 $('look11').textContent='Conjunto · '+ids().length
@@ -636,6 +681,7 @@ function chooseOutfit(i,button){
 function toggle(i){
 stopRanking()
 let s=look.includes(i)?look.indexOf(i):slot(i)
+const antes=ids()
 if(look[s]===i)look[s]=null
 else{
  if(suit(i))look[1]=null
@@ -643,10 +689,27 @@ else{
  let duplicate=look.findIndex(v=>model(v)===model(i))
  if(duplicate>=0)look[duplicate]=null
  if(s===0)elegir25(look,i);else look[s]=i;activate(look)
- if($('workspace11').hidden)msg('Añadido a tu conjunto. Lo tienes en el Probador.')
+ render()
+ const fuera=antes.filter(v=>!look.includes(v)&&model(v)!==model(i)).map(v=>minus42(label(v)))
+ if($('workspace11').hidden)msg('Añadido a tu conjunto. Lo tienes en el Probador.',['Ver',()=>{ir39('probador');mobileView(true)}])
+ else if(!$('pieces').offsetParent)msg('Añadido: '+minus42(label(i))+'.'+(fuera.length?' Sale: '+enumera42(fuera)+'.':''),['Ver conjunto',()=>mobileView(true)])
+ return
 }
 render()}
-function clearLook(){stopRanking();look=[];render()}
+function clearLook(){
+ if(!ids().length&&!occasion&&!season)return
+ const antes=look.slice(),contexto=[occasion,season]
+ stopRanking();quitarContexto55(false);look=[];render()
+ if(ids(antes).length)ofrecer55(antes,contexto)
+}
+// Ocasión y estación elegidas. Cambian lo que propone Variar, así que se ven junto al botón.
+function quitarContexto55(pinta=true){occasion=0;season=0;put('occasion',0);put('season',0);if(pinta){stopRanking();render()}}
+function contexto55(){
+ const t=[occasion?occasions[occasion]:'',season?seasonList[season]:''].filter(Boolean).join(' · '),b=$('contexto55')
+ b.hidden=!t
+ b.innerHTML=t?'Pensado para <b>'+t.toLowerCase()+'</b> <span aria-hidden="true">✕</span>':''
+ b.setAttribute('aria-label','Quitar '+t.toLowerCase())
+}
 const pools=[0,1,2,3].map(s=>allModels.filter(i=>slot(i)===s))
 let ranking=null,position=-1,run=0
 function stopRanking(){busy19(false);run++;ranking=null;position=-1;$('ideas').hidden=true;$('suggest').disabled=false;$('suggest').textContent='Variar'}
@@ -782,14 +845,17 @@ if(homeOnly){
  if(!sets[3].includes(null)&&!locks.has(source[3])&&!(fill&&db[source[3]])&&source[10]==null&&source[13]==null&&(fill||(![3,9].includes(occasion)&&season!==4)))sets[3].push(null)
 }
 if(sin26)sets[3]=[null]
+// Primero las combinaciones con referencia y después el resto en orden salteado. Con bastantes buenas, no hace falta recorrerlas todas.
 let total=sets.reduce((n,a)=>n*a.length,1),k=0,button=$('suggest')
+const paso=[7919,7907,7901].find(p=>total%p),salto=Math.floor(Math.random()*total),t0=performance.now(),deprisa=!fill&&!homeOnly&&total>20000
 if(!total){msg('Faltan prendas para esta ocasión o estación. Revisa los filtros.');return}
 busy19(true);button.disabled=true;button.textContent='Buscando…'
 function batch(){
  if(token!==run)return
- let end=performance.now()+15
+ let end=performance.now()+30
  do{
- let offset=k++,x=source.slice()
+ const n=k++,primera=n<total
+ let offset=primera?n:((n-total)*paso+salto)%total,x=source.slice()
  for(let i=3;i>=0;i--){let a=sets[i];x[i]=a[offset%a.length];offset=Math.floor(offset/a.length)}
  if(suit(x[3])){
    if(x[1]!==sets[1][0]||locks.has(source[1])||(fill&&db[source[1]]))continue
@@ -797,6 +863,7 @@ function batch(){
  }
  if(!suit(x[3])&&x[1]==null)continue
  if(!sin26&&!homeOnly&&x[3]==null&&!print20[model(x[0])]&&sourceIndex(x)<0)continue
+ if((sourceIndex(x)>=0)!==primera)continue
  if(!compatible(x,fill))continue
  if(!fill&&avisos24(x).length)continue
  let result=score(x)
@@ -806,11 +873,11 @@ function batch(){
    const row=candidate(x,result,auto)
    if(row)best.push(row)
  }
- }while(k<total&&performance.now()<end)
- if(k<total){button.textContent=Math.floor(k*100/total)+' %';setTimeout(batch,0);return}
+ }while(k<2*total&&performance.now()<end)
+ if(k<2*total&&!(deprisa&&k>total&&best.length>=250&&performance.now()-t0>1200)){button.textContent='Buscando…';setTimeout(batch,0);return}
  busy19(false);button.disabled=false;button.textContent='Variar'
  if(!best.length){msg(fill?'No hay opciones con estas capas.':'Sin resultados con el mínimo de '+fmt(minimum)+'. Revisa las prendas fijas, la ocasión o la nota mínima.');return}
- let rows=fill?best:prioritize(makeList(best))
+ let rows=fill?best:prioritize(makeList(best)).slice(0,40)
 
  if(fill){look=rows[0].x;render();msg('He completado la selección');return}
  ranking={original:source,rows}
@@ -824,3 +891,18 @@ function removeSaved(j){if(confirm('¿Eliminar este conjunto guardado?')){saved.
 $('autoAcc').checked=autoAccessories;filter(0);render();guideContent();paintPalette();pintarComparador36();guia30()
 
 init19();initInterior32();initPelo33();initGlosario31();initManual35();initMezclar39();initEstilos46();initLugares39()
+// Cierra un diálogo al tocar fuera. Los formularios con algo escrito se quedan abiertos.
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{
+ if(e.target!==d)return
+ const c=d.getBoundingClientRect(),fuera=e.clientX<c.left||e.clientX>c.right||e.clientY<c.top||e.clientY>c.bottom
+ if(fuera&&![...d.querySelectorAll('form input')].some(i=>i.value!==i.defaultValue))d.close()
+})
+// Si se cambia algo en otra pestaña, esta se pone al día en vez de pisarlo.
+addEventListener('storage',e=>{
+ const k=e.key?.startsWith('looksF')&&e.key.slice(6)
+ if(k==='owned'){owned.clear();for(const i of read('owned',[]))if(db[i])owned.add(i);if(homeOnly)look=keepOwned(look);render();pintarFondo35();pintarOcasion35()}
+ else if(k==='saved'){saved=read('saved',[]);render()}
+ else if(k==='tallas'){indiceB39=null;leerTallas46();pintarTallas46()}
+ else if(k==='deseos'){indiceB39=null;leerDeseos46();pintarDeseos46()}
+})
+try{if(sessionStorage.looksFimportado){delete sessionStorage.looksFimportado;msg('Importado. Ya lo tienes todo en este navegador.')}}catch{}

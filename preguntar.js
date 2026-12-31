@@ -20,6 +20,7 @@ const prendas42={
  bermuda:{n:'Bermuda',w:'bermuda bermudas',k:1,m:()=>[112],regla:'bermudas'},
  chaqueta:{n:'Chaqueta',w:'chaqueta chaquetas',k:3,m:()=>de42(5).filter(m=>m!==130&&!abrigos42.includes(m)),regla:'contraste'},
  americana:{n:'Americana',w:'americana americanas blazer',k:3,m:()=>blazer30,regla:'contraste'},
+ traje:{n:'Traje',w:'traje trajes',k:3,m:()=>[100,101],regla:'ceremonia'},
  cazadora:{n:'Cazadora',w:'cazadora cazadoras bomber',k:3,m:()=>corta30,regla:'volumen'},
  abrigo:{n:'Abrigo',w:'abrigo abrigos gabardina parka',k:10,m:()=>abrigos42,regla:'abrigo'},
  corbata:{n:'Corbata',w:'corbata corbatas',k:11,m:()=>[120,127],regla:'corbata'},
@@ -83,10 +84,33 @@ function entender42(texto){
  // «Encima del polo» pide la capa exterior.
  if(ws.includes('encima')&&hay.length===1&&prendas42[h.k].k===0&&ws.indexOf('encima')<h.i){h={k:'chaqueta',i:0,tras:[]};hay.unshift(h)}
  const sola=ws.filter(w=>!vacias39.has(w)).length===1
+ // «Con vaqueros» o «con un traje azul»: la prenda es el punto de partida, no lo que se busca.
+ const trasCon=v=>{const n=v.tras.lastIndexOf('con');return n>=0&&v.tras.slice(n+1).every(w=>/^(un|una|unos|unas|el|la|los|las|mi|mis|este|esta|estos|estas)$/.test(w))}
+ const puesta=v=>{const i=llevada42(v.k);return i!=null&&(!v.c||v.c.includes(db[i].c))}
+ if(interroga&&hay.every(trasCon)&&!hay.some(trasQue))return {general:true,...(hay.every(puesta)?{}:{contexto:hay}),...plan}
  if(!senal&&!sola&&!(interroga&&(hay.length>1||trasQue(h)||/\b(me pongo|me pondria|puedo|necesito|debo|van?|voy)\b/.test(norm(texto)))))return null
  // Si nombra otra prenda que no lleva puesta, la respuesta por conjunto no serviría.
- const ajena=hay.find(v=>v!==h&&v.k!==h.k&&!(()=>{const i=llevada42(v.k);return i!=null&&(!v.c||v.c.includes(db[i].c))})())
- return {k:h.k,c:h.c,abierta:trasQue(h),propia:h.propia,ajena:ajena?.k,sola:sola&&ws.length<3,...plan}
+ const otras=hay.filter(v=>v!==h&&v.k!==h.k),ajena=otras.some(v=>!puesta(v))
+ return {k:h.k,c:h.c,abierta:trasQue(h),propia:h.propia,...(ajena?{contexto:otras}:{}),sola:sola&&ws.length<3,...plan}
+}
+// Conjunto de partida con las prendas que nombra la pregunta, cuando no son las que lleva puestas.
+const base55={pantalon:41,zapatos:65,camisa:20,jersey:10,chaqueta:50,vaquero:40,botas:64,polo:11}
+let aparte55=''
+function vestir55(hs){
+ const x=Array(14).fill(null)
+ for(const v of hs){
+  const ms=prendas42[v.k].m?.();if(!ms)continue
+  const m=ms.includes(base55[v.k])?base55[v.k]:ms[0],c=v.c?.find(c=>style18[m][c]>=7)??v.c?.[0]
+  x[v.k==='abrigo'&&x[3]==null?3:prendas42[v.k].k]=c==null||!canTint16(m)?byModel(m):tintID(m,c)
+ }
+ if(suit(x[3]))x[1]=null
+ return ajustar25(x)
+}
+function respuestaCon55(q){
+ const mio=look
+ look=vestir55(q.contexto)
+ aparte55='Con '+enumera42(ids().map(pieza42))
+ try{return respuesta42(q)}finally{look=mio;aparte55=''}
 }
 const oculta42=x=>suit(x[3])||blazer30.includes(model(x[3]))||x[11]!=null
 // Coloca una prenda en una copia del conjunto, respetando las capas que ya hay.
@@ -253,7 +277,7 @@ function refrescar42(){
 }
 const opcion42=(f,nombre)=>'<div class="opcion42"><button class="ver42" onclick="detail('+f.i+')" aria-label="Ver '+info(f.i)+'"><span class="foto35">'+photo(f.i)+'</span>'+(nombre?'<small>'+nombre+'</small>':'')+'<b>'+label(f.i).replace(/^(Camiseta|Camisa) · /,'')+'</b><small>'+colors[db[f.i].c]+(owned.has(f.i)?' · La tienes':'')+'</small>'+(f.r?.complete?'<small class="nota42">El conjunto quedaría en '+fmt(f.r.total)+'</small>':'')+'</button><button class="second" onclick="ponerse42('+(opciones42.push(f)-1)+')">Ponérmelo</button></div>'
 const chips42=(ks,q)=>'<div class="chips35">'+ks.map(k=>'<button aria-pressed="'+(q?.k===k)+'" onclick="abrirBuscador39(\'¿Qué '+minus42(prendas42[k].n)+' va'+(/s$/.test(prendas42[k].n)?'n':'')+' con esto?\')">'+prendas42[k].n+'</button>').join('')+'</div>'
-const cabeza42=()=>'<div class="puesto42"><span>Con lo que llevas en el Probador</span><div>'+ids().map(i=>'<button onclick="detail('+i+')" aria-label="'+info(i)+'">'+photo(i)+'</button>').join('')+'</div></div>'
+const cabeza42=()=>'<div class="puesto42"><span>'+(aparte55||'Con lo que llevas en el Probador')+'</span><div>'+ids().map(i=>'<button onclick="detail('+i+')" aria-label="'+info(i)+'">'+photo(i)+'</button>').join('')+'</div></div>'
 // Pregunta general: valora el conjunto y propone una opción para cada hueco que falta.
 function general42(mias,entendida){
  const r=score(look),a=avisos24(look)[0],huecos=[]
@@ -321,7 +345,7 @@ function preguntar42(texto){
  const bajo=capaDebajo46(texto)
  if(bajo)return bajo
  const q=entender42(texto)
- if(q?.ajena)return {aviso:q,html:'<p class="casi39">Preguntas por una prenda que no llevas en el Probador ('+minus42(prendas42[q.ajena].n)+'). Esto es lo que hay escrito. <button class="link" onclick="abrirBuscador39(\'¿Qué '+minus42(prendas42[q.k].n)+' con esto?\')">Preguntar por '+minus42(prendas42[q.k].n)+' para lo que llevas</button></p>'}
+ if(q?.contexto&&ids(vestir55(q.contexto)).length)return {general:q.general,html:respuestaCon55(q),buscar:q.general?null:prendas42[q.k].n.toLowerCase()}
  if(q?.sola&&!ids().length)return null
  if(q)return {general:q.general,html:respuesta42(q),buscar:q.general?null:prendas42[q.k].n.toLowerCase(),sola:q.sola}
  // Una frase con forma de pregunta que el buscador tampoco cubre: se ofrecen los botones.

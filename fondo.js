@@ -14,7 +14,7 @@ const basicos35=[
  [2,'Polo de punto oscuro',11,2,[11,84,16],oscuro35,'Tiene cuello como una camisa y la comodidad de un jersey. Ideal para cenas.','De manga larga y punto fino para usarlo con americana.'],
  [2,'Chino claro',41,10,[32,33,34,35,41,47,46,114,148],[10,17,20,24,58],'Da luz a todo lo oscuro que ya tienes y descansa al vaquero.','Algodón firme. El beige piedra resulta más discreto que el amarillento.'],
  [2,'Botín de ante oscuro',61,12,[61,64,125],marron35,'Hace en otoño e invierno lo que el mocasín en verano.','Chelsea si quieres línea limpia, chukka si prefieres cordones.'],
- [2,'Cazadora corta',50,12,[50,51,52,53,55,83,128],[1,6,8,11,12,13,28,54,66,67,68],'El punto medio entre americana y ropa deportiva.','Que termine en la cadera. Ante, lana o algodón mate, sin adornos.'],
+ [2,'Cazadora corta',50,12,[50,51,52,53,55,83,128],[1,6,8,11,12,13,28,54,66,67,68],'El punto medio entre americana y ropa deportiva.','Que termine a la altura del cinturón. Ante, lana o algodón mate, sin adornos.'],
  [2,'Abrigo recto',58,8,[58,111],[1,3,6,8,23,28],'En invierno es lo que más se ve. Tapa la americana y ordena lo demás.','Largo cerca de la rodilla y sitio para una chaqueta debajo.'],
  [3,'Traje oscuro',100,1,[100,101],[1,8,28],'Bodas, funerales y reuniones importantes. La chaqueta y el pantalón de un traje liso no siempre funcionan por separado.','Marino o marengo, de lana lisa y sin brillo.'],
  [3,'Zapato negro de cordones',117,6,[65,117],[6,9],'El compañero del traje. Sin él, el traje se queda a medias.','Piel lisa. Oxford para ceremonia, Derby si también lo usarás con pantalón de lana.'],

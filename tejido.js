@@ -201,7 +201,7 @@ function photo(i,large=false,hd=true){
  const mini=!claro&&!paleTops.has(m)&&!large&&hd&&typeof ready17!=='undefined'&&ready17.has(i)
  const cached=(large?fullPhotos:fabricCache).get(i+':'+hd)
  const src=mini?'mini/'+i+'.webp':cached||((hd?'hd/':'')+file)
- const attrs=(large||claro?'class="'+[large&&'enlarge',claro&&'claro34'].filter(Boolean).join(' ')+'" ':'')+(large?'':'loading="eager" decoding="async" ')
+ const attrs=(large||claro?'class="'+[large&&'enlarge',claro&&'claro34'].filter(Boolean).join(' ')+'" ':'')+(large?'':'loading="lazy" decoding="async" ')
  const load=mini||cached||!claro&&original20(i)?'':'onload="recolor(this,'+i+','+large+','+hd+')" '
  return '<img '+attrs+'alt="'+info(i)+'" '+load+'onerror="recover17(this,'+i+','+large+','+hd+')" src="'+src+'">'
 }

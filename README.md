@@ -13,3 +13,11 @@ Es una aplicación estática sin compilación. Para probarla en local, sirve la 
 El repositorio no contiene datos personales. El perfil, las prendas marcadas, los conjuntos, las tallas y la lista de deseos con sus fotos se guardan en el `localStorage` del navegador y no se envían a ningún servidor. Desde el icono de perfil se puede editar el perfil, descargar una copia de seguridad e importarla en otro dispositivo.
 
 No subas aquí los archivos `mi-perfil*.json` ni `armario-copia*.json`. Están excluidos en `.gitignore`.
+
+## Guías añadidas en la v55
+
+- `relojes.js`: tamaño según la muñeca, tipos y correas (Cómo llevarlo).
+- `etiqueta.js`: cóctel, chaqué, esmoquin y frac, y las partes de un traje (Qué ponerme).
+- `deporte.js`: gimnasio, correr, monte, playa, surf y casa (Qué ponerme).
+- `orden.js`: dónde va cada cosa, cambio de temporada y polilla (Comprar y cuidar).
+- `aseo.js`: piel, afeitado, manos, sudor y sol (Cara y pelo).

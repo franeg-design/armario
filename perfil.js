@@ -53,9 +53,12 @@ const clavesCopia={
  activeTones:v=>objeto(v)===v&&Object.entries(v).every(([k,i])=>/^\d+$/.test(k)&&entero(i)),
  view:bool,homeOnly:bool,accessories:bool,sinChaqueta26:bool,
  pelo:v=>objeto(v)===v&&Object.values(v).every(i=>typeof i==='string'&&i.length<20),
- tallas:v=>Array.isArray(v)&&v.length<=500&&v.every(tallaValida46),deseos:v=>Array.isArray(v)&&v.length<=200&&v.every(deseoValido46),planMio:bool,
+ tallas:v=>Array.isArray(v)&&v.every(tallaValida46),deseos:v=>Array.isArray(v)&&v.every(deseoValido46),planMio:bool,muneca:v=>typeof v==='number'&&v>=14&&v<=22,plan:v=>typeof v==='string'&&v.length<40,
  season:v=>entero(v)&&v<5,occasion:v=>entero(v)&&v<10,minimum:v=>[7,7.5,8,8.5,9].includes(v)
 }
+// En una lista, un elemento estropeado se aparta y el resto se conserva.
+const listasCopia={saved:conjunto,owned:entero,moreColors:entero,tallas:v=>tallaValida46(v),deseos:v=>deseoValido46(v)}
+const sanear55=(k,v)=>listasCopia[k]&&Array.isArray(v)?v.filter(listasCopia[k]):Object.hasOwn(clavesCopia,k)&&!clavesCopia[k](v)?null:v
 function exportarDatos(){
  const armario={}
  for(const k of Object.keys(clavesCopia)){const v=read(k,null);if(v!==null)armario[k]=v}
@@ -73,11 +76,17 @@ async function leerCopia(input){
  try{
   const d=JSON.parse(await file.text())
   if(d?.app!=='armario'||d.version!==1)throw 0
-  const armario=Object.fromEntries(Object.entries(objeto(d.armario)).filter(([k,v])=>Object.hasOwn(clavesCopia,k)&&clavesCopia[k](v)))
+  const armario={};let perdidos=0
+  for(const [k,v] of Object.entries(objeto(d.armario)))if(Object.hasOwn(clavesCopia,k)){
+   const limpio=sanear55(k,v)
+   if(limpio===null){perdidos++;continue}
+   if(listasCopia[k])perdidos+=v.length-limpio.length
+   armario[k]=limpio
+  }
   copiaPendiente={perfil:d.perfil?limpiarPerfil(d.perfil):null,armario}
   const partes=[copiaPendiente.perfil&&'tu perfil',armario.owned&&armario.owned.length+' prendas marcadas',armario.saved&&armario.saved.length+' conjuntos guardados',armario.tallas&&armario.tallas.length+' tallas apuntadas',armario.deseos&&armario.deseos.length+' cosas en tu lista de deseos'].filter(Boolean)
   if(!partes.length)throw 0
-  caja.innerHTML='<div class="explain"><p>El archivo contiene '+partes.join(', ')+'. Al importarlo sustituye esos mismos datos en este navegador.</p><button class="main full" onclick="aplicarCopia()">Importar</button></div>'
+  caja.innerHTML='<div class="explain"><p>El archivo contiene '+partes.join(', ')+'. Al importarlo sustituye esos mismos datos en este navegador.'+(perdidos?' '+(perdidos===1?'Un elemento no se ha podido leer':perdidos+' elementos no se han podido leer')+' y se queda fuera.':'')+'</p><button class="main full" onclick="aplicarCopia()">Importar</button></div>'
  }catch{caja.innerHTML='<div class="explain"><p>Este archivo no es un perfil ni una copia de Armario.</p></div>'}
  input.value=''
  caja.scrollIntoView({block:'nearest'})
@@ -85,8 +94,12 @@ async function leerCopia(input){
 function aplicarCopia(){
  if(!copiaPendiente)return
  const {perfil:p,armario}=copiaPendiente
- const ok=[...(p?[['perfil',p]]:[]),...Object.entries(armario)].every(([k,v])=>put(k,v))
- if(ok)location.reload();else msg('No se pudo guardar todo en este navegador.')
+ const nuevos=[...(p?[['perfil',p]]:[]),...Object.entries(armario)],antes=nuevos.map(([k])=>[k,localStorage['looksF'+k]])
+ if(nuevos.every(([k,v])=>put(k,v))){try{sessionStorage.looksFimportado='1'}catch{}return location.reload()}
+ // Si no cabe todo, se deja como estaba.
+ for(const [k] of antes)delete localStorage['looksF'+k]
+ for(const [k,v] of antes)if(v!==undefined)localStorage['looksF'+k]=v
+ msg('No cabe en este navegador. No he cambiado nada. Prueba a quitar fotos de la lista de deseos.')
 }
 pintarPerfil()
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})

@@ -7,7 +7,7 @@ const espejo35={
   [40,30,'Solapa y pecho','La solapa queda plana sobre el pecho.','Se abomba hacia fuera. Suele ser señal de que falta talla.','r','Sube una talla y estrecha después la cintura.'],
   [51,52,'Botón','Cierra sin esfuerzo y puedes separar la tela unos 5 cm.','Salen arrugas en forma de X desde el botón.','a','Si es poco, se saca algo de los costados cuando hay tela de reserva. Si es mucho, otra talla.'],
   [27,50,'Cintura','Se estrecha un poco y dibuja tu forma.','Cae como una caja.','v','Entallar los costados es de los arreglos más rentables.'],
-  [86,88,'Manga','Asoma entre 1 y 1,5 cm de puño de camisa.','Tapa la mano o deja la camisa a la vista entera.','v','Se acorta o alarga alrededor de 1 cm sin problema. Si los botones de la manga se abren de verdad, cuesta más.'],
+  [86,88,'Manga','Asoma alrededor de 1 cm de puño de camisa, y hasta 1,5.','Tapa la mano o deja la camisa a la vista entera.','v','Se acorta o alarga alrededor de 1 cm sin problema. Si los botones de la manga se abren de verdad, cuesta más.'],
   [63,95,'Largo','Cubre el trasero y termina hacia la mitad de la mano.','Deja el trasero al aire o llega a los dedos.','r','Alargar no se puede. Acortar, muy poco, porque los bolsillos quedan bajos.']
  ]],
  camisa:['Camisa',20,[

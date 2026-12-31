@@ -120,7 +120,7 @@ const planes35={
    ['Marengo y burdeos',[[0,20,7],[2,117,6],[3,100,8],[11,120,5],[13,122,0],[10,58,1]],'Si la boda empieza de día y acaba de noche, este traje sirve para las dos.'],
    ['Gris y verde botella',[[0,20,0],[2,117,12],[3,100,3],[11,120,2],[13,122,0],[10,58,1]],'El verde oscuro es muy de invierno y no compite con nadie.'],
    ['Cruzado y petróleo',[[0,20,0],[2,117,6],[3,101,1],[11,120,4],[13,122,0],[10,58,8]],'El más vestido para una ceremonia de mañana con frío.']]},
-  ['Traje algo más claro si hace sol','Pañuelo blanco de pliegue recto'],['Ir más vestido que el novio','Blanco o crema en el traje','Negro de arriba abajo'],'La invitación manda. Si pone etiqueta, eso es esmoquin o chaqué.',['boda','panuelo']],
+  ['Traje algo más claro si hace sol','Pañuelo blanco de pliegue recto'],['Ir más vestido que el novio','Blanco o crema en el traje','Negro de arriba abajo'],'La invitación manda. Si pone etiqueta, es chaqué de día y esmoquin de noche.',['boda','panuelo']],
  bodanoche:['Boda de noche',9,{
   calor:[
    ['Marino y corbata marino',[[0,20,0],[2,117,6],[3,100,1],[11,120,1],[13,122,0]],'Camisa blanca y todo lo demás oscuro. No falla.'],
@@ -225,6 +225,9 @@ const planes35={
   ['Un color profundo junto a la cara','Una prenda agradable al tacto'],['Estrenar algo que no sabes cómo se mueve','Colonia de más en un sitio cerrado'],'Vístete para estar cómodo sentado dos horas. Se nota.',['cisne','tonal']]
 }
 let plan35='cena',tiempo35='templado',lluvia35=false,opcion35=0
+// Lo último que se eligió, para no empezar de cero cada vez.
+function leerPlan55(){const [p,t]=String(read('plan','')).split(' ');if(planes35[p]&&tiempos35[t]){plan35=p;tiempo35=t}}
+const guardarPlan55=()=>put('plan',plan35+' '+tiempo35)
 // Con lluvia, el ante deja paso a la piel y el abrigo de lana o la cazadora, a una capa impermeable.
 function piezas35(plan,tiempo,lluvia,n=0){
  const x=Array(14).fill(null)
@@ -235,11 +238,12 @@ function piezas35(plan,tiempo,lluvia,n=0){
  else if([62,124].includes(s))x[2]=tintID(model(x[0])===16?69:65,12)
  else if(s===118)x[2]=tintID(60,0)
  if(formal)x[10]=tintID(110,1)
- else x[3]=tiempo==='frio'?tintID(planes35[plan][1]===6||planes35[plan][1]===7?59:110,1):tintID(planes35[plan][1]===5||[2,4].includes(planes35[plan][1])&&tiempo!=='calor'?110:81,1)
+ else if(agua46.includes(model(x[3])));
+ else x[3]=tiempo==='frio'?tintID(planes35[plan][1]===6||planes35[plan][1]===7?59:110,1):tintID([2,5].includes(planes35[plan][1])||planes35[plan][1]===4&&tiempo!=='calor'?110:81,1)
  return conCinturon40(x)
 }
-function elegirPlan35(k){plan35=k;opcion35=0;pintarOcasion35()}
-function elegirTiempo35(k){tiempo35=k;opcion35=0;pintarOcasion35()}
+function elegirPlan35(k){plan35=k;guardarPlan55();opcion35=0;pintarOcasion35()}
+function elegirTiempo35(k){tiempo35=k;guardarPlan55();opcion35=0;pintarOcasion35()}
 function elegirOpcion35(n){opcion35=n;pintarOcasion35();$('ocasion35').querySelector('.opciones35 [aria-pressed=true]').focus({preventScroll:true})}
 const orden35=x=>[10,3,0,9,11,13,1,4,2].map(k=>x[k]).filter(i=>i!=null)
 // Conjuntos que se enseñan: los fijos del plan o los montados con ropa propia.
@@ -274,8 +278,8 @@ const capas35=[
 function ocasiones35(){
  const id=maleta35.map(([,m,c])=>tintID(m,c)),en=s=>id.filter(i=>slot(i)===s),n=posibles35(en(0),en(1),en(2),en(3)).length
  return mio35('ocasiones')+bloque35('looks','Dime el plan y te digo la ropa','boda funeral tanatorio entierro cena trabajo reunion viaje cita teatro comida evento bautizo comunion entrevista nochevieja frio calor lluvia invitado ceremonia','<div id="ocasion35"></div>')+
- '<div class="dos35">'+bloque35('duda','Cuando no sabes cómo irán los demás','duda codigo vestimenta formal informal smart casual',lista35(['<b>Pregunta.</b> «¿Vais con americana?» resuelve casi todo.','<b>Quédate en medio.</b> Pantalón de lana o chino oscuro, polo de punto o camisa, y zapato.','<b>Lleva una americana sin forro.</b> Si sobra, te la quitas y nadie lo nota.','<b>Mejor pasarte un poco que quedarte corto.</b> Es más fácil rebajar que improvisar.'])+'<p><b>Qué quieren decir.</b> «Informal arreglado» o «smart casual» es chino o lana, camisa o punto y zapato, sin corbata. «Cóctel» es traje oscuro, con corbata si dudas. «Etiqueta» es esmoquin.</p>'+enlaces35(['niveles','escala']))+
- bloque35('capas','Qué ponerte según los grados','temperatura grados capas frio calor abrigo invierno verano entretiempo','<div class="grados35">'+capas35.map(([t,x],k)=>'<div class="g'+k+'"><b>'+t+'</b><p>'+x+'</p></div>').join('')+'</div><p><small>Son orientativos. Si pasarás el día en interiores, cuenta con la calefacción y quita una capa.</small></p>'+enlaces35(['verano','telas','cisne']))+'</div>'+
+ '<div class="dos35">'+bloque35('duda','Cuando no sabes cómo irán los demás','duda codigo vestimenta formal informal smart casual',lista35(['<b>Pregunta.</b> «¿Vais con americana?» resuelve casi todo.','<b>Quédate en medio.</b> Pantalón de lana o chino oscuro, polo de punto o camisa, y zapato.','<b>Lleva una americana sin forro.</b> Si sobra, te la quitas y nadie lo nota.','<b>Mejor pasarte un poco que quedarte corto.</b> Es más fácil rebajar que improvisar.'])+'<p><b>Qué quieren decir.</b> «Informal arreglado» o «smart casual» es chino o lana, camisa o punto y zapato, sin corbata. «Cóctel» es traje oscuro, con corbata si dudas. «Etiqueta» es chaqué si el acto es de día y esmoquin si es de noche. Si dudas, pregunta a quien invita.</p>'+enlaces35(['niveles','escala']))+
+ bloque35('capas','Qué ponerte según los grados','temperatura grados capas frio calor calor frio abrigo invierno verano entretiempo hoy manana tiempo ropa pongo','<div class="grados35">'+capas35.map(([t,x],k)=>'<div class="g'+k+'"><b>'+t+'</b><p>'+x+'</p></div>').join('')+'</div><p><small>Son orientativos. Si pasarás el día en interiores, cuenta con la calefacción y quita una capa.</small></p>'+enlaces35(['verano','telas','cisne']))+'</div>'+
  bloque35('maleta','La maleta de fin de semana','maleta equipaje viajar avion doblar traje','<div class="marcador35"><div><b>8</b><small>prendas</small></div><div><b>'+n+'</b><small>conjuntos distintos, todos válidos</small></div></div><div class="prendas35 mini35">'+id.map(i=>'<button onclick="detail('+i+')"><span class="foto35">'+photo(i)+'</span><b>'+label(i)+'</b></button>').join('')+'</div>'+
  '<ol class="pasos35"><li><b>Una sola gama.</b> Si todo combina con marino y marrón, no hay piezas sueltas.</li><li><b>Ponte lo que más ocupa.</b> El zapato grande y la chaqueta viajan contigo.</li><li><b>Rellena los zapatos.</b> Calcetines y ropa interior dentro, y no se deforman.</li><li><b>Dobla la americana del revés.</b> Vuelve un hombro hacia dentro, mete el otro en él y dóblala en dos con algo blando en medio.</li><li><b>Al llegar, cuélgala en el baño.</b> El vapor de la ducha quita casi todas las arrugas.</li></ol>'+enlaces35(['maletaGG','maletaMW','lana']))
 }

@@ -40,7 +40,7 @@ function pairing(i){
  [[52],'Con cuello vuelto o camisa, pantalón de lana y Derby o Chelsea.','Con jersey fino, chinos y botines de ante.','El paño le da la seriedad de un abrigo en formato corto.'],
  [[53],'Con cuello vuelto fino, pantalón oscuro y Chelsea.','Con camiseta blanca, vaquero oscuro y botines o zapatillas lisas.','La piel ya tiene brillo y carácter. Funciona mejor sin más detalles alrededor.'],
  [[54],'Con Oxford blanca, chinos grises y mocasines de ante.','Con camiseta blanca, chinos piedra y zapatillas blancas.','Un pantalón que no sea vaquero deja que la cazadora destaque.'],
- [[51,55,81],'Con polo de punto, chinos y mocasines.','Con camiseta lisa, vaqueros o chinos y zapatillas bajas.','El bajo recogido termina en la cadera y deja ver la pierna completa. Mete por dentro la capa interior si asoma bajo el elástico.'],
+ [[51,55,81],'Con polo de punto, chinos y mocasines.','Con camiseta lisa, vaqueros o chinos y zapatillas bajas.','El bajo recogido termina a la altura del cinturón y deja ver la pierna completa. Mete por dentro la capa interior si asoma bajo el elástico.'],
  [[56],'Con camisa clara, pantalón gris de lana y Derby o mocasín.','Con polo de punto o cuello vuelto fino, chinos y botines de ante.','El hombro blando le permite bajar de registro. El pantalón debe ser claramente de otro color.'],
  [[102,115],'Con camisa Oxford, pantalón de franela y Derby marrón.','Con vaquero oscuro, jersey fino y botines de ante.','Son tejidos con tanta textura como el denim, por eso se llevan bien con él.'],
  [[103],'Con camisa de algodón ligero, pantalón de lino de otro tono y mocasines de ante.','Con camiseta lisa o polo, chinos y zapatillas blancas.','Es una americana de verano. Se integra con telas frescas y colores claros.'],
@@ -114,9 +114,9 @@ function sourceIndex(x){
  return index9.get(key9(model(x[0]),model(x[1]),model(x[2]),model(x[3])))??-1
 }
 function sourceCard(e){
- const path=e[6],photo=!path.startsWith('https'),url=photo?'https://lookastic.com/men/looks/'+path:path
- const name=photo?'Ver foto en Lookastic':path.includes('sartale')?'Leer en Sartale':'Leer en Via Nova'
- return '<div class="sourceCard"><b>'+e[4]+'</b><p>'+e[5]+'</p><div class="refActions"><a target="_blank" rel="noopener noreferrer" title="Abrir en otra pestaña" href="'+url+'">'+name+' ↗</a><button type="button" onclick="copySource(this)">Copiar enlace</button></div><details><summary>Dirección para Safari</summary><input aria-label="Dirección de la fuente" type="text" readonly onclick="this.select()" value="'+url+'"><small aria-live="polite">Mantén pulsada la dirección para copiarla y pegarla en Safari.</small></details></div>'
+ const path=e[6],esFoto=!path.startsWith('https'),url=esFoto?'https://lookastic.com/men/looks/'+path:path
+ const name=esFoto?'Ver foto en Lookastic':path.includes('sartale')?'Leer en Sartale':'Leer en Via Nova'
+ return '<div class="sourceCard"><div class="fotos30">'+[3,0,1,2].map(k=>e[k][0]).filter(m=>m!=null).map(m=>photo(byModel(m))).join('')+'</div><b>'+e[4]+'</b><p>'+e[5]+'</p><div class="refActions"><a target="_blank" rel="noopener noreferrer" title="Abrir en otra pestaña" href="'+url+'">'+name+' ↗</a></div><details><summary>Si no se abre</summary><button type="button" class="second" onclick="copySource(this)">Copiar enlace</button><input aria-label="Dirección de la fuente" type="text" readonly onclick="this.select()" value="'+url+'"><small aria-live="polite">Mantén pulsada la dirección para copiarla y pegarla en Safari.</small></details></div>'
 }
 async function copySource(button){
  const box=button.closest('.sourceCard').querySelector('details'),field=box.querySelector('input')

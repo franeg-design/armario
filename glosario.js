@@ -129,6 +129,13 @@ const glosario31=[
  ['puente35','Puente y varillas','El puente une las dos lentes y apoya en la nariz. Las varillas son las patas que van a las orejas.','m:75','varillas?|puente'],
  ['hormas35','Hormas de cedro','Piezas de madera que se meten en el zapato al quitártelo. Absorben la humedad y evitan que se arrugue. No son lo mismo que la horma, que es la forma del zapato.',null,'hormas de cedro|hormas'],
  ['percarbonato35','Percarbonato','Blanqueador en polvo que actúa con oxígeno. Respeta los colores más que la lejía.',null,'percarbonato'],
+ ['pajarita55','Pajarita','Lazo que se lleva en lugar de la corbata. Negra con el esmoquin, blanca con el frac.',null,'pajarita'],
+ ['fajin55','Fajín','Banda ancha de seda que tapa la cintura del pantalón del esmoquin. Los pliegues miran hacia arriba.',null,'fajín'],
+ ['gemelos55','Puño doble y gemelos','El puño doble se dobla sobre sí mismo y no lleva botones. Se cierra con gemelos, que son dos piezas unidas por una barrita.',null,'puño doble|gemelos'],
+ ['levita55','Levita','La chaqueta del chaqué. Corta por delante y larga por detrás, hasta la corva.',null,'levita'],
+ ['charol55','Charol','Piel con una capa muy brillante, casi de espejo. Es el zapato del esmoquin y del frac.',null,'charol'],
+ ['asas55','Asas del reloj','Las cuatro puntas de la caja donde se engancha la correa.',null,'asas del reloj'],
+ ['antitranspirante55','Antitranspirante','Producto que reduce el sudor, además del olor. El desodorante solo quita el olor.',null,'antitranspirante'],
  ['vapor35','Dar vapor','Pasar el vapor de la plancha o de un aparato de mano sin apoyar en la tela. Quita arrugas y olores suaves.',null,'vapor']
 ]],
 ['Perfume',[
@@ -150,7 +157,7 @@ const glosario31=[
  ['silueta','Silueta y proporción','La forma que dibuja la ropa en conjunto. Se equilibra al combinar algo amplio con algo ajustado, o una parte de arriba corta con un pantalón largo.',null,'silueta'],
  ['caida','Caída','La forma en que cuelga la tela. Un tejido con buena caída baja recto y fluido, sin quedarse tieso ni pegarse.',null,'caída'],
  ['textura','Textura','El relieve y el tacto de un tejido. Lana gruesa, pana o ante tienen mucha. Popelín o seda, poca.',null,'textura'],
- ['punno','Asomar el puño','Dejar que se vean entre medio y un centímetro de la camisa al final de la manga de la chaqueta.',null,'puño de camisa|centímetro de puño']
+ ['punno','Asomar el puño','Dejar que se vea alrededor de un centímetro de la camisa, y hasta uno y medio, al final de la manga de la chaqueta.',null,'puño de camisa|centímetro de puño']
 ]]
 ]
 const terminos31=new Map(glosario31.flatMap(([grupo,filas])=>filas.map(([id,nombre,texto,imagen,formas])=>[id,{grupo,nombre,texto,imagen,formas}])))

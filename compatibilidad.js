@@ -48,6 +48,8 @@ const guias24=[
 ]
 function guia24(i){return guias24.find(([ms])=>ms.includes(model(i)))[1]}
 function avisos24(x){
+ // Con la camisa cerrada, la camiseta de debajo no se ve ni cuenta.
+ if(modo25(x)==='Cerrada'){x=x.slice();x[9]=null}
  const list=[],m=x.map(model),[t,p,s,j,,,,,,b,o,tie]=m
  // Un aviso firme limita la nota a 7,4 y uno con matices a 8,4, salvo que la regla indique otro tope.
  const add=(a,k,msg,{regla='formalidad',soft=false,max=soft?8.4:7.4}={})=>{

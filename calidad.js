@@ -28,7 +28,7 @@ const revisiones52={
  zapato:['Zapato',65,[
   ['Dóblalo por debajo de los cordones','Arrugas finas y pequeñas.','Pliegues gruesos o grietas.'],
   ['La piel','Se ven poros y algún matiz.','Lisa y brillante como plástico. Suele ir lijada y pintada.'],
-  ['La suela','Cosida. Las puntadas de arriba coinciden con las de abajo.','Solo pegada, o un cosido de adorno que no llega abajo.'],
+  ['La suela','Cosida. Las puntadas de arriba coinciden con las de abajo. En algunos buenos zapatos la costura solo se ve por dentro.','Solo pegada, o un cosido de adorno que no llega abajo.'],
   ['Por dentro','Forro y plantilla de piel.','Tejido o espuma que se despega.'],
   ['Póntelos','El talón no baila y no aprieta a lo ancho.','«Ya cederán». A lo largo no ceden.']]],
  abrigo:['Abrigo',58,[

@@ -34,6 +34,20 @@ function buscarMios46(){
  const lazos=mias.filter(i=>[120,127].includes(model(i))&&luto(i)),pantalones=en(1).filter(luto),calzado=en(2).filter(luto)
  const seco=lluvia35&&mias.some(i=>agua46.includes(model(i)))
  const puntuadas=ocasionesDe46(),bruto=[]
+ // Los conjuntos del plan que ya se tienen enteros entran siempre.
+ {
+  const guarda=[occasion,season,sin26]
+  season=tiempos35[tiempo35][1];sin26=false
+  try{
+   planes35[plan35][2][tiempo35].forEach((o,n)=>{
+    const x=piezas35(plan35,tiempo35,lluvia35,n);if(!owned.has(x[4]))x[4]=null
+    if(!ids(x).every(i=>owned.has(i)))return
+    occasion=o[3]??puntuadas[0]
+    const r=score(x)
+    if(r.total>=minimo46&&!avisos24(x).length)bruto.push({x,occ:occasion,n:r.total,v:r.total+.3})
+   })
+  }finally{[occasion,season,sin26]=guarda}
+ }
  // Un traje no lleva pantalón aparte.
  const bases=capas.flatMap(([j,o])=>(j!=null&&suit(j)?[null]:pantalones).map(p=>[j,o,p])),total=arriba.length*bases.length*calzado.length
  let k=0

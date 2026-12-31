@@ -3,10 +3,10 @@
 const lugares39={
  probador:{nombre:'Probador',frase:'Combina prendas y mira qué nota sacan.',icono:'<path d="M16 9a3 3 0 1 1 3-3c0 2-3 2-3 5L4 21q-2 3 2 3h20q4 0 2-3L16 11"/>'},
  colores:{nombre:'Colores',frase:'Cuáles te favorecen y cómo mezclarlos.',icono:'<circle cx="12" cy="12" r="7"/><circle cx="20" cy="12" r="7"/><circle cx="16" cy="19" r="7"/>',hojas:{paleta:'Mi paleta',mezclar:'Mezclar colores'}},
- ponerme:{nombre:'Qué ponerme',frase:'Conjuntos para cada plan y las reglas para montarlos.',icono:'<path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M11 21l3 3 7-7"/>',hojas:{plan:'Según el plan',conjuntos:'Estilos',cuerpo:'Según tu cuerpo',reglas:'Reglas de estilo',referencias:'Fotos de referencia'}},
- llevarlo:{nombre:'Cómo llevarlo',frase:'Abrigos, zapatos, cuellos, perfumes y los detalles que rematan.',icono:'<path d="M9 6 16 11 23 6M9 6 5 10 12 19 16 11 20 19 27 10 23 6M16 11V28"/>',hojas:{cuellos:'Camisas y cuellos',abrigos:'Abrigos y chaquetas',zapatos:'Zapatos',calcetines:'Calcetines e interior',perfumes:'Perfumes',complementos:'Cinturones y complementos',guias:'Guías con dibujos'}},
- cara:{nombre:'Cara y pelo',frase:'El corte, la barba y las gafas que te van.',icono:'<path d="M3 13h10v4a5 5 0 0 1-10 0zM19 13h10v4a5 5 0 0 1-10 0zM13 15q3-3 6 0"/>',hojas:{pelo:'Pelo y barba',gafas:'Gafas'}},
- cuidar:{nombre:'Comprar y cuidar',frase:'Qué comprar, cómo ver si es bueno, tu talla y su cuidado.',icono:'<path d="M4 9q3-3 6 0t6 0 6 0 6 0l-3 17H7zM11 16v5M16 16v5M21 16v5"/>',hojas:{comprar:'Qué comprar',calidad:'Reconocer la calidad',deseos:'Lista de deseos',tallas:'Tallas y arreglos',cuidado:'Cuidado de la ropa'}},
+ ponerme:{nombre:'Qué ponerme',frase:'Conjuntos para cada plan y las reglas para montarlos.',icono:'<path d="M4 7h24v21H4zM4 13h24M10 4v6M22 4v6M11 21l3 3 7-7"/>',hojas:{plan:'Según el plan',conjuntos:'Estilos',cuerpo:'Según tu cuerpo',etiqueta:'Trajes y etiqueta',deporte:'Deporte, playa y casa',reglas:'Reglas de estilo',referencias:'Fotos de referencia'}},
+ llevarlo:{nombre:'Cómo llevarlo',frase:'Abrigos, zapatos, relojes, perfumes y los detalles que rematan.',icono:'<path d="M9 6 16 11 23 6M9 6 5 10 12 19 16 11 20 19 27 10 23 6M16 11V28"/>',hojas:{cuellos:'Camisas y cuellos',abrigos:'Abrigos',zapatos:'Zapatos',calcetines:'Calcetines e interior',perfumes:'Perfumes',complementos:'Cinturones y bolsos',relojes:'Relojes',guias:'Guías con dibujos'}},
+ cara:{nombre:'Cara y pelo',frase:'El corte, la barba, las gafas y el cuidado de la piel.',icono:'<path d="M3 13h10v4a5 5 0 0 1-10 0zM19 13h10v4a5 5 0 0 1-10 0zM13 15q3-3 6 0"/>',hojas:{pelo:'Pelo y barba',gafas:'Gafas',aseo:'Cuidado personal'}},
+ cuidar:{nombre:'Comprar y cuidar',frase:'Qué comprar, cómo ver si es bueno, tu talla y su cuidado.',icono:'<path d="M4 9q3-3 6 0t6 0 6 0 6 0l-3 17H7zM11 16v5M16 16v5M21 16v5"/>',hojas:{comprar:'Qué comprar',calidad:'Reconocer la calidad',deseos:'Lista de deseos',tallas:'Tallas y arreglos',cuidado:'Cuidado de la ropa',orden:'Ordenar el armario'}},
  glosario:{nombre:'Glosario',frase:'Qué significa cada palabra, con dibujos.',icono:'<path d="M16 8Q10 4 4 6V25Q10 23 16 27 22 23 28 25V6Q22 4 16 8ZM16 8V27"/>',hojas:{palabras:'Palabras',etiquetas:'Etiquetas del conjunto'}}
 }
 const icono39=k=>'<svg viewBox="0 0 32 32" aria-hidden="true">'+lugares39[k].icono+'</svg>'
@@ -14,7 +14,7 @@ const lugarDe39=hoja=>Object.keys(lugares39).find(l=>lugares39[l].hojas?.[hoja])
 let donde39=['',''],alturas39={}
 // Dirección de cada hoja: #/colores/mezclar. Admite también el identificador de un bloque.
 function leerRuta39(){
- const r=decodeURIComponent(location.hash.slice(1))
+ let r='';try{r=decodeURIComponent(location.hash.slice(1))}catch{return ['inicio','']}
  if(!r.startsWith('/')){const h=r&&$(r)?.closest('.hoja39');return h?[lugarDe39(h.id.slice(5)),h.id.slice(5)]:['inicio','']}
  const [,l,h]=r.split('/'),lugar=lugares39[l]
  return !lugar?['inicio','']:[l,lugar.hojas?lugar.hojas[h]?h:Object.keys(lugar.hojas)[0]:'']
@@ -42,6 +42,7 @@ function ir39(l,h=''){
  alturas39[rutaTexto39(donde39)]=scrollY
  history.pushState(null,'',rutaTexto39([l,h]))
  mostrar39([l,h])
+ if(h)document.querySelector('#hoja-'+h+' h2')?.focus({preventScroll:true})
 }
 function senalar39(el){
  for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true
@@ -99,6 +100,7 @@ function initLugares39(){
  for(const h of document.querySelectorAll('.hoja39')){
   for(const d of h.querySelectorAll('.regla39,#cuellos19 details'))enlazar31(d)
   enlazar31(h);indice39(h)
+  const t=h.querySelector('h2');t.tabIndex=-1;t.setAttribute('aria-level','1')
  }
  history.scrollRestoration='manual'
  document.addEventListener('click',e=>{
@@ -109,7 +111,9 @@ function initLugares39(){
   if(r.startsWith('#/')){const [,l,h]=r.split('/');ir39(l||'inicio',h)}else goGuide(r.slice(1))
  })
  addEventListener('popstate',()=>{
-  for(const d of document.querySelectorAll('dialog[open]'))d.close()
+  // Con una ficha abierta, «atrás» la cierra y se queda en la misma página.
+  const abiertos=document.querySelectorAll('dialog[open]')
+  if(abiertos.length){for(const d of abiertos)d.close();return history.pushState(null,'',rutaTexto39(donde39))}
   alturas39[rutaTexto39(donde39)]=scrollY
   const r=leerRuta39();mostrar39(r,alturas39[rutaTexto39(r)]||0)
  })

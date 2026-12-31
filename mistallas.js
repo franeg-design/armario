@@ -6,8 +6,10 @@ function leerTallas46(){const v=read('tallas',[]);tallas46=Array.isArray(v)?v.fi
 const compara46=(a,b)=>a.localeCompare(b,'es',{sensitivity:'base'})
 function guardarTallas46(){
  indiceB39=null
- if(!put('tallas',tallas46))msg('No se pudo guardar en este navegador.')
+ const bien=put('tallas',tallas46)
  pintarTallas46()
+ if(!bien)msg('No se pudo guardar en este navegador.')
+ return bien
 }
 function apuntarTalla46(form){
  const v={};for(const k of ['m','p','t','n'])v[k]=form.elements[k].value.trim().replace(/\s+/g,' ')
@@ -19,12 +21,12 @@ function apuntarTalla46(form){
  if(editando46!=null)tallas46[editando46]=v
  else if(igual>=0)tallas46[igual]=v
  else tallas46.push(v)
- editando46=null;guardarTallas46();msg('Apuntada en este navegador.')
+ editando46=null;if(guardarTallas46())msg('Apuntada en este navegador.')
 }
 function editarTalla46(n){editando46=n;pintarTallas46();$('form46').elements.t.focus()}
 function borrarTalla46(n){
  const [v]=tallas46.splice(n,1)
- editando46=null;guardarTallas46();msg('Quitada: '+v.m+', '+minus42(v.p)+'.')
+ editando46=null;if(guardarTallas46())msg('Quitada: '+v.m+', '+minus42(v.p)+'.',['Deshacer',()=>{tallas46.splice(n,0,v);guardarTallas46()}])
 }
 function ordenarTallas46(k){orden46=k;pintarTallas46()}
 function pintarTallas46(previa){

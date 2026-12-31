@@ -54,6 +54,7 @@ const fuentes35={
  plancha:['The Art of Manliness · Planchar una camisa','https://www.artofmanliness.com/style/clothing/how-to-iron-shirt-a-dress-shirt/'],
  zapatosDr:['Drake’s · Cuidar el calzado','https://www.drakes.com/blogs/news/footwear-care-guide'],
  zapatosAom:['The Art of Manliness · Cuidar los zapatos','https://www.artofmanliness.com/skills/how-to/shoe-care-101-an-illustrated-guide/'],
+ encerado55:['Barbour · Limpiar una chaqueta encerada','https://www.barbour.com/gb/blog/wax-care/how-to-clean-a-barbour-jacket.html'],
  ante:['NBC Select · Cuidar el ante, según expertos','https://www.nbcnews.com/select/shopping/how-to-take-care-of-suede-rcna229301'],
  vaquero:['Levi’s · Guía del vaquero','https://www.levi.com/US/en_US/blog/article/the-definitive-guide-to-denim'],
  perfumeRM:['Real Men Real Style · Ponerse colonia','https://www.realmenrealstyle.com/how-apply-cologne-right-way/'],
@@ -116,6 +117,24 @@ const fuentes35={
  superGG:['Gentleman’s Gazette · Los números «Super» de la lana','https://gentlemansgazette.com/wool-super-numbers-explained'],
  jerseyFa:['Fashionista · De qué está hecho tu jersey','https://fashionista.com/2023/12/knitwear-fabric-content-sweater-shopping-guide'],
  segundaCEC:['Ministerio de Consumo · Compras de segunda mano (PDF)','https://portal-cec.consumo.gob.es/sites/default/files/documentos/FOLLETO_COMPRAS_SEGUNDA_MANO_NOV_2026.pdf'],
+ relojRM:['Real Men Real Style · Tamaño del reloj','https://www.realmenrealstyle.com/watch-size/'],
+ relojMR:['MR PORTER · Elegir el diámetro','https://www.mrporter.com/en-ru/journal/watches/expert-tips-choosing-watch-size-case-diameters-1308240'],
+ relojAom:['The Art of Manliness · El reloj y la ropa','https://www.artofmanliness.com/style/accessories/matching-your-watch-with-your-clothes/'],
+ esmoquinGG:['Gentleman’s Gazette · Cuándo llevar esmoquin','https://www.gentlemansgazette.com/tuxedo-black-tie-guide/etiquette/when-where-wear-tuxedo/'],
+ esmoquinErrores:['Gentleman’s Gazette · Errores con el esmoquin','https://www.gentlemansgazette.com/black-tie-tuxedo-mistakes/'],
+ esmoquinFB:['FashionBeans · Vestir de «black tie»','https://www.fashionbeans.com/article/men-black-tie-dress-code/'],
+ chaqueECI:['El Corte Inglés · Normas del buen vestir','https://www.elcorteingles.es/bodamas/normas-del-buen-vestir/'],
+ fracCB:['Camisería Burgos · Chaqué, esmoquin y frac','https://www.camiseriaburgos.com/en_GB/blog/blog-1/sabes-diferenciar-entre-chaque-esmoquin-y-frac-3'],
+ banadorAom:['The Art of Manliness · Elegir bañador','https://www.artofmanliness.com/style/clothing/swim-suit-men/'],
+ deporteML:['MedlinePlus · Ropa y calzado para el ejercicio','https://medlineplus.gov/ency/patientinstructions/000817.htm'],
+ casaMR:['MR PORTER · Pijamas y ropa de casa','https://www.mrporter.com/en-es/journal/fashion/guide-pyjamas-loungewear-25415262'],
+ guardarLana:['Woolmark · Guardar la ropa de lana','https://www.woolmark.com/care/how-to-store-wool-clothes/'],
+ polillaBPCA:['BPCA · Proteger la ropa de la polilla','https://bpca.org.uk/pest-aware/10-top-tips-to-defend-your-fabrics-from-pest-moths--bpca/275195'],
+ ordenPM:['Primer · Ordenar el armario','https://www.primermagazine.com/2025/learn/your-closet-setup-is-sabotaging-your-style-the-easy-fix-that-takes-30-minutes'],
+ pielAAD:['Academia Americana de Dermatología · Piel del hombre','https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men'],
+ unasAAD:['Academia Americana de Dermatología · Cortar las uñas','https://www.aad.org/public/everyday-care/nail-care-secrets/basics/how-to-trim-nails'],
+ solOCU:['OCU · Errores con la crema solar','https://www.ocu.org/salud/cremas-solares/consejos/errores-uso-crema-solar'],
+ sudorOCU:['OCU · Desodorante y antitranspirante','https://www.ocu.org/salud/cuidado-piel/noticias/desodorante-y-antitranspirante'],
  segundaHola:['¡Hola! · Guía para comprar de segunda mano','https://www.hola.com/moda/actualidad/20230323227193/comprar-ropa-segunda-mano-consejos-pm/']
 }
 const enlaces35=ids=>'<details class="origen35"><summary>De dónde sale</summary><div class="fuentes30">'+ids.map(k=>fuentes35[k]||fuentes30[k]).map(([n,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a>').join('')+'</div></details>'
@@ -124,7 +143,7 @@ const lista35=a=>'<ul>'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>'
 // Bloque localizable. El título y las palabras clave alimentan el buscador.
 const bloque35=(id,titulo,claves,cuerpo)=>'<div class="bloque35" id="m35-'+id+'" data-t35="'+titulo+'" data-k35="'+claves+'"><h3>'+titulo+'</h3>'+cuerpo+'</div>'
 const chips35=(filas,activo,fn)=>'<div class="chips35">'+filas.map(([k,n])=>'<button aria-pressed="'+(k===activo)+'" onclick="'+fn+'(\''+k+'\')">'+n+'</button>').join('')+'</div>'
-function repintar35(id,html){const c=$(id);c.innerHTML=html;enlazar31(c)}
+function repintar35(id,html){const c=$(id);conFoco55(c,()=>{c.innerHTML=html;enlazar31(c)})}
 // Hoja, título, entrada y función que la pinta.
 const temas35={
  comprar:['¿Qué me compro primero?','La lista por orden, y cómo saber si una compra merece la pena.',()=>fondo35()],
@@ -139,6 +158,11 @@ const temas35={
  abrigos:['Abrigos y chaquetas','Qué ponerte encima según el frío, la lluvia y lo que lleves debajo.',()=>abrigosHoja52()],
  cuerpo:['Vestir según tu cuerpo','La misma persona cambia mucho según dónde empieza y acaba cada prenda.',()=>cuerpoHoja52()],
  calidad:['¿Está bien hecha?','Cómo reconocer una buena prenda en la tienda, también de segunda mano.',()=>calidadHoja52()],
+ relojes:['Relojes','El tamaño que va con tu muñeca, los tipos que hay y con qué correa.',()=>relojesHoja55()],
+ etiqueta:['Trajes y etiqueta','Qué significa cada invitación, y cómo se llama cada parte de un traje.',()=>etiquetaHoja55()],
+ deporte:['Deporte, playa y casa','Lo que no es de vestir también se elige. Dime a dónde vas.',()=>deporteHoja55()],
+ orden:['Ordenar el armario','Un sitio para cada cosa, y sin polillas ni humedad.',()=>ordenHoja55()],
+ aseo:['Cuidado personal','Piel, afeitado, manos y sudor, con lo justo.',()=>aseoHoja55()],
  deseos:['Lista de deseos','Lo que te gustaría comprar, con su enlace o una foto.',()=>deseosHoja46()]
 }
 // Consejo del día: texto y bloque al que lleva.
@@ -166,6 +190,11 @@ const diarios35=[
  ['El mismo pantalón, dos dedos más arriba, hace la pierna más larga. Pruébalo delante del espejo.','palancas'],
  ['Dobla el zapato por debajo de los cordones. Si salen arrugas finas, la piel es buena.','revision'],
  ['Pruébate el abrigo con una americana debajo. Tiene que taparla entera.','abrigolargo'],
+ ['La punta de las asas del reloj no debe salirse de la muñeca. Mira eso antes que los milímetros.','reloj55'],
+ ['El esmoquin no lleva cinturón. El pantalón no tiene ni trabillas.','etiqueta55'],
+ ['Lava los jerséis antes de guardarlos en verano. La polilla busca la prenda sucia.','polilla'],
+ ['Cambia la cuchilla cada cinco o siete afeitados. La piel lo agradece.','afeitado55'],
+ ['El bañador a medio muslo es el que sienta bien a casi todos.','banadores'],
  ['Repelente al agua no es impermeable. Lo primero aguanta un rato.','abrigoetiqueta']
 ]
 const ir35=id=>goGuide('m35-'+id)
@@ -175,10 +204,10 @@ function diario35(){
  $('diario35').innerHTML='<div><div class="eyebrow">'+(salto35?'Otro consejo':'El consejo de hoy')+'</div><p>'+t+'</p></div><div><button class="second" onclick="ir35(\''+id+'\')">Saber más</button><button class="link" onclick="salto35++;diario35()">Dame otro</button></div>'
 }
 function initManual35(){
- solo46=read('planMio',false)===true;leerTallas46();leerDeseos46()
+ solo46=read('planMio',false)===true;leerTallas46();leerDeseos46();leerPlan55()
  for(const [k,[titulo,entrada,pinta]] of Object.entries(temas35)){
   const hoja=$('hoja-'+k),propio=hoja.innerHTML
   hoja.innerHTML='<h2>'+titulo+'</h2><p>'+entrada+'</p>'+pinta()+propio
  }
- pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35();pintarTallas46();pintarComparar46();pintarDeseos46();pintarZapatos52();pintarAbrigos52();pintarCuerpo52();pintarRevision52()
+ pintarFondo35();pintarEspejo35();pintarTalla35();pintarGafas35();pintarOcasion35();pintarCuidado35();preguntaEtiqueta35();coste35();pruebaCompra35();guante35();pintarTallas46();pintarComparar46();pintarDeseos46();pintarZapatos52();pintarAbrigos52();pintarCuerpo52();pintarRevision52();muneca55=read('muneca',17);$('muneca55').value=muneca55;leerReloj55();pintarCodigo55();pintarPartes55();pintarSitio55();pintarZona55();pintarSalida55()
 }

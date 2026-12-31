@@ -51,6 +51,7 @@ function apuntarDeseo46(form){
  if(u)v.u=u
  if(foto46)v.f=foto46
  if(n)v.n=n
+ if(!deseoValido46(v))return msg('Ese enlace es demasiado largo. Copia la dirección corta de la tienda.')
  const antes=deseos46.slice()
  if(deseo46!=null)deseos46[deseo46]=v;else deseos46.unshift(v)
  if(!guardarDeseos46()){deseos46=antes;return msg('No cabe más en este navegador. Quita alguna foto.')}
