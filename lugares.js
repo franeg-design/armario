@@ -82,14 +82,30 @@ const visuales39={
  cuidar:()=>'<div class="cuida39">'+['agua30','plancha2','sombra'].map(simbolo35).join('')+'</div>',
  glosario:()=>'<div class="libros39">'+lomos39.map(t=>'<span>'+t+'</span>').join('')+'</div>'
 }
+// Variar desde la portada: usa las mismas propuestas que el Probador y cambia la ropa colgada sin salir de aquí.
+const variar56='<div class="variar56"><button id="antes56" aria-label="Idea anterior" onclick="selectIdea(position-1)">‹</button><p id="idea56" aria-live="polite"></p><button id="mio56" onclick="selectIdea(-1)">Volver al mío</button><button id="variar56" onclick="suggest()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 3v5h-5M20 14a8 8 0 0 1-14 4l-2-2M4 21v-5h5"/></svg><span></span></button></div>'
+function pintarVariar56(){
+ const buscando=$('suggest').disabled,idea=ranking&&position>=0,para=[occasion?occasions[occasion]:'',season?seasonList[season]:''].filter(Boolean).join(' · ')
+ $('antes56').hidden=$('mio56').hidden=!idea
+ $('idea56').innerHTML='<b>'+(idea?'Idea '+(position+1)+' de '+ranking.rows.length:'Tu conjunto')+'</b>'+(para?'<small>Para '+para.toLowerCase()+'</small>':'')
+ $('variar56').disabled=buscando
+ $('variar56').lastElementChild.textContent=buscando?'Buscando…':'Variar'
+}
+// Se llama al cambiar el conjunto. Solo repinta el hueco del Probador.
+function pintarPerchero56(){
+ if(donde39[0]!=='inicio'||!$('variar56'))return
+ document.querySelector('.h39-probador .visual39').innerHTML=visuales39.probador()
+ pintarVariar56()
+}
 const atajosProbador39=[['Catálogo','switchHome(false)'],['Mi armario','switchHome(true)'],['Mis conjuntos','savedLooks()']]
 function hueco39(k){
  const l=lugares39[k],atajos=l.hojas?Object.entries(l.hojas).map(([h,n])=>'<a href="#/'+k+'/'+h+'">'+n+'</a>'):atajosProbador39.map(([n,f])=>'<button onclick="'+f+'">'+n+'</button>')
- return '<div class="hueco39 h39-'+k+'"><div class="visual39" aria-hidden="true">'+visuales39[k]()+'</div><div class="texto39"><h2><button onclick="ir39(\''+k+'\')">'+icono39(k)+l.nombre+'</button></h2><p>'+l.frase+'</p><div class="atajos39">'+atajos.join('')+'</div></div></div>'
+ return '<div class="hueco39 h39-'+k+'">'+(k==='probador'?variar56:'')+'<div class="visual39" aria-hidden="true">'+visuales39[k]()+'</div><div class="texto39"><h2><button onclick="ir39(\''+k+'\')">'+icono39(k)+l.nombre+'</button></h2><p>'+l.frase+'</p><div class="atajos39">'+atajos.join('')+'</div></div></div>'
 }
 const buscados39=['Dos azules marinos','Boda de día','Cuello semiabierto','Calcetines con botas','Mancha de vino']
 function pintarInicio39(){
  $('mueble39').innerHTML=Object.keys(lugares39).map(hueco39).join('')
+ pintarVariar56()
  diario35()
 }
 function initLugares39(){

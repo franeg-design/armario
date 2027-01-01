@@ -70,6 +70,7 @@ function wear19(){
  show('Cómo llevar este conjunto',bloque24(avisos24(look))+razones30(look)+a.map(i=>'<div class="row19"><span class="thumb">'+pic(i)+'</span><div><b>'+label(i)+'</b><small>'+colors[db[i].c]+'</small>'+(slot(i)===8?'Consulta el consejo de calcetines al pie del conjunto.':wearText19(i))+'</div></div>').join('')+detalles26()+'<button class="second full" onclick="open19()">Guía de camisas y cuellos</button><button class="main full" onclick="modal.close()">Volver al conjunto</button>')
 }
 function busy19(v){
+ queueMicrotask(pintarPerchero56)
  $('wear19').disabled=v
  if(!v)return estado24()
  $('wear19').textContent=v?'Preparando el conjunto…':'Cómo llevar este conjunto'

@@ -653,6 +653,7 @@ p.scrollTop=0
 $('buy9').hidden=!a.length;$('verified8').hidden=sourceIndex(look)<0;const pat20=printID20(look);$('verified8').textContent='✓ '+(pat20?refKind20(pat20)+' con referencia':'Con referencia')+' ↗'
 $('strip').innerHTML=a.map(i=>'<button title="'+info(i)+'" aria-label="'+info(i)+'" onclick="detail('+i+')" style="background:'+hex[db[i].c]+'"></button>').join('')
 $('num').textContent=saved.length||'';list();report();if(!ajena55)put('selection',look)
+queueMicrotask(pintarPerchero56)
 }
 function detail(i){
  const m=model(i),enUso=look.indexOf(i)>=0&&look.indexOf(i)<4
