@@ -137,9 +137,13 @@ function apply11(c,j){
  }
  modal.close();paint(id);mobileView(true);ir39('probador')
 }
+let prendasY56=0
 function mobileView(board){
  if($('workspace11').hidden)ir39('probador')
+ const antes=$('workspace11').classList.contains('showBoard')
+ if(!antes&&board)prendasY56=scrollY
  $('workspace11').classList.toggle('showBoard',board)
+ if(antes!==board&&enPagina56())scrollTo(0,board?0:prendasY56)
  $('browse11').setAttribute('aria-pressed',String(!board))
  $('look11').setAttribute('aria-pressed',String(board))
 }

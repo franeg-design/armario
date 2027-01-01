@@ -1005,7 +1005,7 @@ small,.sub{color:#55665f}
  .ordenar55>div,.partes55>div{display:contents}.ordenar55 .lupa55,.partes55 .lupa55{order:1;margin:0}.ordenar55 .puntos55,.partes55 .puntos55{order:2}
  .toast{top:112px;bottom:auto}
 }
-/* v56. Variar en la portada. Va por encima del enlace que cubre todo el hueco. */
+/* v57. Variar en la portada. Va por encima del enlace que cubre todo el hueco. */
 .variar56{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 4px}
 .variar56 p{display:contents}
 .variar56 b{flex:1;min-width:0;font-size:15px;line-height:1.25;color:var(--ink)}
@@ -1016,3 +1016,16 @@ small,.sub{color:#55665f}
 #variar56:hover{background:#2c6452}#variar56:disabled{opacity:.75}
 #variar56 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media(max-width:650px){.variar56{gap:6px;padding:10px 10px 2px}.variar56 button{padding-inline:11px}.variar56 #antes56{padding:0;width:40px}}
+/* Foto grande sin nada que enseñar todavía. */
+:has(>.espera56){position:relative}
+:has(>.espera56)::before{content:'Cargando la foto…';position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#55665f}
+@media(hover:none){html:has(dialog[open]){overflow:hidden}}
+#pieces{overscroll-behavior:contain}
+@media(max-width:650px){
+ /* Una sola zona que se desplaza: la página. Pestañas y categorías quedan a mano arriba. */
+ .views11{position:sticky;top:56px;z-index:7;height:48px;margin:0;padding:4px 12px;background:#fdfcf9}
+ .views11[hidden]{display:none}
+ #workspace11:not(.showBoard),#workspace11:not(.showBoard) aside{height:auto;min-height:0}
+ #workspace11 #grid{overflow:visible;flex:none}
+ #workspace11 #cats{position:sticky;top:104px;z-index:5;margin:0 -12px;padding:6px 36px 8px 12px;background:#fdfcf9}
+}
