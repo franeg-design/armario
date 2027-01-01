@@ -173,15 +173,24 @@ function fondo34(p,w,h){
  }
  return cola.subarray(0,fin)
 }
+// La foto grande tarda en bajar y en teñirse. Mientras, se ve la del catálogo, que ya está cargada, o un aviso.
+function previa56(i,hd){
+ const hecha=hd&&fabricCache.get(i+':true')
+ const src=hecha||(hd&&ready17.has(i)?'mini/'+i+'.webp':'')
+ return src?'style="background:url('+src+') center/contain no-repeat" ':''
+}
+function lista56(el){
+ el.onload=null;el.classList.remove('espera56');el.style.background=''
+}
 function recolor(el,i,large,hd){
  const item=db[i];if(!item||el.dataset.ready)return
- el.dataset.ready='1';el.onload=null
+ el.dataset.ready='1';el.onload=()=>lista56(el)
  const cache=large?fullPhotos:fabricCache,key=i+':'+hd
  if(cache.has(key)){el.src=cache.get(key);return}
  const scale=large||!hd?1:Math.min(1,310/Math.max(el.naturalWidth,el.naturalHeight))
  const w=Math.round(el.naturalWidth*scale),h=Math.round(el.naturalHeight*scale),cv=document.createElement('canvas')
  cv.width=w;cv.height=h
- const ctx=cv.getContext('2d');if(!ctx)return;ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,w,h)
+ const ctx=cv.getContext('2d');if(!ctx)return lista56(el);ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,w,h)
  const img=ctx.getImageData(0,0,w,h)
  // El contorno se busca en la foto de origen, antes de aclararla.
  const fondo=hd&&claro34(i)?fondo34(img.data,w,h):[]
@@ -190,7 +199,7 @@ function recolor(el,i,large,hd){
  ctx.putImageData(img,0,0)
  const src=cv.toDataURL('image/png')
  cv.width=cv.height=1
- if(!src.startsWith('data:image/png')||src.length<200)return
+ if(!src.startsWith('data:image/png')||src.length<200)return lista56(el)
  if(cache.size>=(large?8:135))cache.delete(cache.keys().next().value)
  cache.set(key,src);el.src=src
 }
@@ -201,8 +210,9 @@ function photo(i,large=false,hd=true){
  const mini=!claro&&!paleTops.has(m)&&!large&&hd&&typeof ready17!=='undefined'&&ready17.has(i)
  const cached=(large?fullPhotos:fabricCache).get(i+':'+hd)
  const src=mini?'mini/'+i+'.webp':cached||((hd?'hd/':'')+file)
- const attrs=(large||claro?'class="'+[large&&'enlarge',claro&&'claro34'].filter(Boolean).join(' ')+'" ':'')+(large?'':'loading="lazy" decoding="async" ')
- const load=mini||cached||!claro&&original20(i)?'':'onload="recolor(this,'+i+','+large+','+hd+')" '
+ const previa=large&&!cached?previa56(i,hd):'',espera=large&&!cached&&!previa
+ const attrs=(large||claro?'class="'+[large&&'enlarge',claro&&'claro34',espera&&'espera56'].filter(Boolean).join(' ')+'" ':'')+previa+(large?'':'loading="lazy" decoding="async" ')
+ const load=mini||cached||!claro&&original20(i)?(large&&!cached?'onload="lista56(this)" ':''):'onload="recolor(this,'+i+','+large+','+hd+')" '
  return '<img '+attrs+'alt="'+info(i)+'" '+load+'onerror="recover17(this,'+i+','+large+','+hd+')" src="'+src+'">'
 }
 function recover17(el,i,large,hd){
@@ -217,7 +227,7 @@ function recover17(el,i,large,hd){
   if(!el.dataset.ready)el.onload=()=>recolor(el,i,large,false)
   el.src=file
  }else{
-  el.onerror=null
+  el.onerror=null;el.classList.remove('espera56')
   el.alt='Imagen no disponible · '+info(i)
  }
 }

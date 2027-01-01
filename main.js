@@ -312,9 +312,16 @@ function list(){
  if($('grid').dataset)$('grid').dataset.key=key
  $('grid').innerHTML=a.map(i=>'<div class="product"><button class="tile '+(look.includes(i)?'sel':'')+'" aria-haspopup="dialog" onclick="detail('+i+')"><div class="photo">'+pic(i)+'</div><b>'+label(i)+'</b>'+chip12(i)+(look.includes(i)?badge(i):'')+'</button>'+(!homeOnly&&canTint16(model(i))?'<div class="tones">'+swatches(model(i),i)+'</div>':'')+(style18[model(i)][db[i].c]<7?'<small class="warn22">Poco habitual en esta prenda</small>':'')+outfitButton(i)+examplesBtn20(i)+homeButton(i)+'</div>').join('')||(homeOnly&&!owned.size?'<div style="grid-column:1/-1"><p>Marca las prendas que tienes en casa con «+ La tengo» en el color que corresponda.</p><button class="second" onclick="switchHome(false)">Ver catálogo</button></div>':busqueda32($('query').value)||'<div class="aviso32"><p>No hay prendas con esas palabras.</p><button class="second full" onclick="abrirBuscador39($(\'query\').value)">Buscar en toda la aplicación</button></div>')
 }
-function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();$('grid').scrollTop=0}
+function filter(t){tab=t;$('query').value='';Array.from($('cats').children).forEach((el,i)=>el.classList.toggle('active',t===i));const c=$('cats'),b=c.children[t];c.scrollLeft=b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2;list();subirPrendas56()}
 $('cats').innerHTML=[...tabs,'Estampados','Cantábrico'].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')
-$('query').oninput=()=>{list();$('grid').scrollTop=0}
+$('query').oninput=()=>{list();subirPrendas56()}
+// En el móvil las prendas se desplazan con la página entera. En pantallas grandes, dentro de su panel.
+const enPagina56=()=>matchMedia('(max-width:650px)').matches
+function subirPrendas56(){
+ if(!enPagina56())return $('grid').scrollTop=0
+ const y=$('grid').getBoundingClientRect().top+scrollY-$('cats').offsetHeight-parseFloat(getComputedStyle($('cats')).top)-8
+ if(scrollY>y)scrollTo(0,y)
+}
 const cuts=[[10,9.5,9.5,8.5,7,7,4,3,2,5],[10,10,9.5,9,9,8.5,9.5,9.5,9,8],[9.5,9,9,8.5,8.5,8,6,5,9,8.5],[9.5,9.5,9,9,8.5,8.5,6,5,3,2],[9,9,9,9,8.5,9,8.5,8.5],[10,10,9.5,9.5,9,9,9,8.5,8.5,5],[9.5,9.5,9.5,9,9,9,9,5,7,9],Array(10).fill(8.5),[8,9,4,9,9,9,9.5,10]]
 const cut=i=>cuts[Math.floor(i/10)][i%10],tone=i=>[9,9.7,9.5,8.4,9.4,9.2,8.9,9,9.4,9,6.2,6.4,8.3,9][db[i].c]
 function form(i){if([9,19,39,67].includes(i))return 0;if([20,21,23,27,28,31,42,43,45,56,58,65,86].includes(i))return 3;if(i<10||[30,36,37,38,40,54,55,59,60,63,66,68,81].includes(i))return 1;return 2}
@@ -676,7 +683,8 @@ function chooseOutfit(i,button){
  toggle(i)
  const next=$('outfit15-'+i)
  if(!next)return
- $('grid').scrollTop+=next.getBoundingClientRect().top-y
+ const caja=enPagina56()?document.scrollingElement:$('grid')
+ caja.scrollTop+=next.getBoundingClientRect().top-y
  if(focused)next.focus({preventScroll:true})
 }
 function toggle(i){
